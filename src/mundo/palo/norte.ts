@@ -114,8 +114,9 @@ function terrazaLavadero(m: Malla, d: Malla, suelo: Suelo, seg: Segmento[]) {
     m.con(MAT.madera, () => { S.caja(m, s0 - 0.35, s1 + 0.35, T - 0.6, T - 0.36, -0.4, 0.03, '#3f2f25'); S.caja(m, -0.05, S.L + 0.05, T - 0.2, T, -0.1, 0.12, '#4a2f2c'); }); barandilla(m, d, a, b, T, T, 1, '#2b2b2d'); seg.push([a[0], a[1], b[0], b[1]]);
   });
   // Fondo de los bajos, con la puerta de arco que se ve dentro, y suelo de tierra.
-  const y0 = suelo(...D) - 0.5; K.muro(D, C, y0, y0, T, T, '#8a7a5c', 2, [1, 0, -0.2]); K.muro(D, A, y0, suelo(...A) - 0.5, T, T, '#8a7a5c', 2, [0, 0, -1]);
-  const F = new Plano(D, C, 0), f = suelo(38, -50) + 0.02, arco: P2[] = [[1.15, f], [2.05, f], [2.05, f + 1.5]]; for (let k = 1; k < 8; k++) arco.push([1.6 + 0.45 * Math.cos((Math.PI * k) / 8), f + 1.5 + 0.45 * Math.sin((Math.PI * k) / 8)]); arco.push([1.15, f + 1.5]); const q = F.n[0] > 0 ? 0.03 : -0.03; m.con(MAT.madera, () => F.pano(m, arco, [], q, '#2a201a'));
+  const y0 = suelo(...D) - 0.5; K.muro([35.47, -48.05], [34.78, -51.27], y0, y0, T, T, '#8a7a5c', 2, [1, 0, -0.2]); K.muro(D, A, y0, suelo(...A) - 0.5, T, T, '#8a7a5c', 2, [0, 0, -1]); K.muro([34.71, -51.26], [39.91, -52.86], suelo(...C) - 0.5, suelo(39.9, -52.9) - 0.5, T, T, '#8a7a5c', 2, [0.294, 0, 0.956]); // la torre, de piedra bajo la terraza: el enfoscado solo se ve por encima
+ 
+  const F = new Plano(D, C, 0), f = suelo(38, -50) + 0.02, arco: P2[] = [[1.15, f], [2.05, f], [2.05, f + 1.5]]; for (let k = 1; k < 8; k++) arco.push([1.6 + 0.45 * Math.cos((Math.PI * k) / 8), f + 1.5 + 0.45 * Math.sin((Math.PI * k) / 8)]); arco.push([1.15, f + 1.5]); const q = F.n[0] > 0 ? 0.11 : -0.11; m.con(MAT.madera, () => F.pano(m, arco, [], q, '#2a201a'));
   m.con(MAT.hormigon, () => { m.quad(v(A, T), v(B, T), v(C, T), v(D, T), '#a9a093', ARRIBA); m.quad(v(A, T - 0.2), v(B, T - 0.2), v(C, T - 0.2), v(D, T - 0.2), '#8a5f3c', [0, -1, 0]); });
   for (const p of [entre(A, B, 0.1), entre(A, B, 0.93), entre(B, C, 0.45)]) { const c = entre(p, [37.6, -50.2], 0.12); prisma(m, c[0], c[1], 1, 0, 0.42, 0.42, T, T + 0.38, '#3a3b3d'); arbusto(d, c[0], T + 0.66, c[1], 0.4, ['#2f4a24', '#3f5f2e', '#54783c'], 0.85); }
 }

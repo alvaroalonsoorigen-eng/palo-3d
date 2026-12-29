@@ -336,11 +336,13 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
         // Una pared de varias plantas con huecos leídos solo es medianera si está tapada de punta a punta: con el centro tapado se quedaba ciega entera.
         const leida = anillo === ext && [{ frente: f.frente, h: f.h }, ...(f.otras ?? [])].some(({ frente: l, h }) => l && h?.includes('/') && Math.min(Math.hypot(l[0] - p[0], l[1] - p[1]) + Math.hypot(l[2] - q[0], l[3] - q[1]), Math.hypot(l[2] - p[0], l[3] - p[1]) + Math.hypot(l[0] - q[0], l[1] - q[1])) < 0.6);
         const en = (t: number): P2 => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
-        const medianera = anillo === ext && esMedianera(idx, p, q) && (!leida || (esMedianera(idx, p, en(0.3)) && esMedianera(idx, en(0.7), q)));
+        // `vista: 1` en la ficha: lado que se ve en foto aunque el Catastro ponga delante un cuerpo bajo o dé la casa por ruina.
+        const vista = anillo === ext && !!(a === principal ? f.vista : f.otras?.find(({ frente: l }) => Math.min(Math.hypot(l[0] - p[0], l[1] - p[1]) + Math.hypot(l[2] - q[0], l[3] - q[1]), Math.hypot(l[2] - p[0], l[3] - p[1]) + Math.hypot(l[0] - q[0], l[1] - q[1])) < 0.6)?.vista);
+        const medianera = !vista && anillo === ext && esMedianera(idx, p, q) && (!leida || (esMedianera(idx, p, en(0.3)) && esMedianera(idx, en(0.7), q)));
         Object.assign(ctx, deCasa); ctx.hueco = null; ctx.cortes = []; ctx.cont = [];
         const la = anillo === ext ? pintaLado(f, p, q, ctx, { cFach, cAlta, cZoc, cPied, tipo, tipo2, hz }, yPiso, a === principal) : { f, cFach, cAlta, cZoc, tipo, tipo2, hz };
         const aMedida = anillo === ext && a === principal ? medida : undefined;
-        const conFachada = anillo === ext && !ruina && !medianera;
+        const conFachada = anillo === ext && (!ruina || vista) && !medianera;
         const P = new Pared(p[0], p[1], ux, uz, L);
         if (aMedida) aMedida.fachada(m, P, { g: (sv) => suelo(p[0] + ux * sv + uz * 0.6, p[1] + uz * sv - ux * 0.6), ale });
         else if (conFachada && a === principal && decorada) decorada(m, dm, P, suelo(p[0] + ux * L / 2 + uz * 0.6, p[1] + uz * L / 2 - ux * 0.6), ale, ctx.cortes, f.c);

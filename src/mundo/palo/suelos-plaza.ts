@@ -23,7 +23,9 @@ const zonaDe = (x: number, z: number): Zona => (z > 10.2 && z < FB && x < xB(z) 
 /** Cota de lo pisable en la plaza. */
 function cota(d: Datos, x: number, z: number, q = zonaDe(x, z)): number {
   const M = perfil(COTA_M, z), D = perfil(COTA_D, z), U = perfil(COTA_U, z);
-  let y = q === 'U' ? U : q === 'D' ? D : z > FA ? M + (D - M) * suaviza((x + 20.5) / 5.5) : M;
+  let y = q === 'U' ? U : q === 'D' ? D : z >= FA ? M + (D - M) * suaviza((x + 20.5) / 5.5) : M;
+  // La calle baja sube hasta encontrarse con la plaza donde acaba el muro bajo.
+  if (q === 'D' && z > FA - 5) y += (M + (D - M) * suaviza((x + 20.5) / 5.5) - D) * suaviza((z - FA + 5) / 5);
   if (q === 'M' && z > FB) y += (Math.max(0, -23.6 - x) * 0.1) * suaviza((50 - z) / 6);
   // En los bordes se funde con el terreno de alrededor.
   let w = 0; if (z < -2) w = Math.max(w, suaviza((-2 - z) / 4)); if (z > 46) w = Math.max(w, suaviza((z - 46) / 5)); if (q === 'U') w = Math.max(w, suaviza((-37.5 - x) / 4)); if (q === 'D' && z < 15 && z > 8) w = Math.max(w, suaviza((x + 15.2) / 2.4) * suaviza((z - 10) / 2));

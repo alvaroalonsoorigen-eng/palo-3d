@@ -8,6 +8,8 @@ export type Edificio = {
 export type Fachada = {
   /** sp: color de la piedra de zócalo y esquinas, si no es el corriente. */
   sp?: string;
+  /** Lado visto en foto que el motor daría por tapado o por ruina: se dibujan sus huecos. */
+  vista?: number;
   /** kg: color del portón cuando no es el de las ventanas. */
   kg?: string;
   m: string; c: string; k: string; b?: number; arco?: number; z?: number; e?: string; frente?: number[]; h?: string;
