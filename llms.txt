@@ -18,6 +18,7 @@
 - Calle San Victorián: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#calle-san-victorian
 - Lavadero: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#lavadero
 - Casa Viú: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#casa-viu
+- Piscinas municipales y pista de pádel: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#piscinas-y-padel
 - Ermita de San Clemente: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#ermita-de-san-clemente
 - Santuario de Nuestra Señora de Bruis: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#santuario-de-bruis
 - Ermita de Santa Brígida: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#ermita-de-santa-brigida
@@ -48,11 +49,14 @@ En coche, por la A-138 desde Barbastro hasta Ligüerre de Cinca y, desde allí, 
 ### ¿Qué ver cerca de Palo?
 El congosto del Entremón, el embalse de Mediano y el santuario de Bruis. Por el Entremón hay una ruta a pie señalizada de 10 km entre ida y vuelta. Tiene un tramo colgado sobre el río que no conviene a quien tenga vértigo.
 
+### ¿Hay piscina en Palo?
+Sí. Palo tiene piscina municipal, que abre en verano, y una pista de pádel que se reserva por internet. Las dos están en la calle Nueva. Consulta fechas, horarios y precios con el Ayuntamiento.
+
 ### ¿Cómo se ve Palo en 3D?
 Entra en Palo 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes andar por las calles, mirar alrededor, ver el pueblo desde el aire y elegir dónde bajar. Es gratis y no hay que instalar nada.
 
 ### ¿Qué se puede visitar en el paseo virtual?
-La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero, el lavadero y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco. El modelo sigue en construcción.
+La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero, el lavadero, las piscinas y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco, y el embalse de Mediano. El modelo sigue en construcción.
 
 ### ¿Es una web oficial?
 No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. La web del Ayuntamiento es palo.es: consulta allí horarios y visitas.
