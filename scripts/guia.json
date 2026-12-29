@@ -4,8 +4,8 @@
  "color": "#7a5a3a",
  "carpeta": "que-ver-en-palo",
  "titulo": "Qué ver en Palo (Huesca): guía con paseo virtual en 3D",
- "descripcion": "Qué ver en Palo, pueblo del Sobrarbe (Huesca): iglesia de San Martín, crucero, ermita de San Clemente, santuario de Bruis, fiestas y paseo en 3D.",
- "entradilla": "Palo es un pueblo de la comarca del Sobrarbe, en la provincia de Huesca, cerca del embalse de Mediano y del estrecho de Entremón. Estos son sus lugares principales. Los que tienen enlace te dejan delante, en el paseo en 3D, desde el móvil o el ordenador.",
+ "descripcion": "Qué ver en Palo, en el Sobrarbe (Huesca): iglesia de San Martín, lavadero, ermitas, santuario de Bruis, el Entremón, fiestas, cómo llegar y paseo en 3D.",
+ "entradilla": "Palo es un pueblo de La Fueva, en el sur de la comarca del Sobrarbe (Huesca). Está en la ladera del Tozal de Santa Bárbara, cerca del embalse de Mediano y del estrecho de Entremón. Estos son sus lugares principales. Los que tienen enlace te dejan delante, en el paseo en 3D, desde el móvil o el ordenador.",
  "lugares": [
   {
    "id": "iglesia-de-san-martin",
@@ -16,6 +16,7 @@
    "t": [
     "Está en la parte alta del pueblo. Se levantó en la década de 1630: el contrato con el cantero Claudio Casales, de 1630, se conserva en el Archivo Histórico Provincial de Huesca. La Diputación de Huesca, en cambio, la fecha en el siglo XVI.",
     "Tiene una sola nave con capillas a los lados y bóvedas de crucería en forma de estrella. La torre, de tres cuerpos, mide unos 20 metros. El pórtico, con tres arcos y el coro encima, parece bastante posterior a la iglesia. La puerta lleva grabado el año 1804.",
+    "La sacristía está pegada al lado sur de la cabecera. El dintel de su puerta lleva la fecha de 1597, anterior al contrato de la iglesia. Había otra sacristía al norte, que se quitó en la restauración de 1985 a 1990.",
     "En el paseo en 3D se ve por fuera."
    ],
    "corto": "San Martín"
@@ -39,7 +40,8 @@
    "alt": "Plaza Mayor y Ayuntamiento de Palo recreados en 3D",
    "tipo": "CityHall",
    "t": [
-    "El Ayuntamiento está en la plaza Mayor, en el centro del pueblo. Su teléfono es el 974 507 052."
+    "El Ayuntamiento está en la plaza Mayor, en el centro del pueblo. En su web figura el teléfono 974 507 038.",
+    "En la plaza está también Casa Boticario, una casa grande de cuatro plantas. Sobre su puerta hay un pequeño escudo con la fecha de 1821 y, encima, la cara de un hombre con barba tallada en piedra."
    ],
    "corto": "Plaza Mayor"
   },
@@ -66,13 +68,25 @@
    "corto": "San Victorián"
   },
   {
+   "id": "lavadero",
+   "h": "Lavadero",
+   "pos": "57,-64.5,0&yaw=-58&pitch=4",
+   "alt": "Lavadero cubierto de Palo recreado en 3D",
+   "tipo": "TouristAttraction",
+   "t": [
+    "Está en el extremo noreste del pueblo, al final de la calle Lavadero. Es del siglo XX y se restauró a principios del XXI.",
+    "Lo cubre un tejado de teja a dos aguas, con vigas de madera, sobre pilares de piedra y sin paredes. La pila mide unos 3 por 5 metros y por dentro está forrada de azulejo azul."
+   ],
+   "corto": "Lavadero"
+  },
+  {
    "id": "ermita-de-san-clemente",
    "h": "Ermita de San Clemente",
    "pos": "-577,-112,0&yaw=-45&pitch=10",
    "alt": "Ermita románica de San Clemente recreada en 3D",
    "tipo": "Church",
    "t": [
-    "Ermita románica de mediados del siglo XI, al noroeste del pueblo. Se llega a pie, por una senda que sale de detrás de la iglesia.",
+    "Ermita románica de mediados del siglo XI, en un collado al noroeste del pueblo. Se llega a pie, por una senda que sale de detrás de la iglesia. El Ayuntamiento calcula una media hora de camino.",
     "Tiene una nave y un ábside semicircular, decorado por fuera con arquillos ciegos al estilo lombardo. Sirvió de refugio a pastores y carboneros. Se restauró entre 2009 y 2010."
    ],
    "corto": "San Clemente"
@@ -84,8 +98,9 @@
    "alt": "Santuario de Nuestra Señora de Bruis recreado en 3D",
    "tipo": "Church",
    "t": [
-    "Está a un kilómetro del pueblo en línea recta. Lo forman una iglesia y una gran casa, las dos del siglo XVI. Una puerta de la casa lleva la fecha de 1573, y en una esquina hay una torre redonda.",
-    "Las dos torres de la fachada son de 1885. En el siglo XVIII fue colegiata y cobraba rentas de todos los pueblos de La Fueva. En los años sesenta del siglo XX la casa se adaptó para alojar grupos."
+    "Está a un kilómetro del pueblo en línea recta. Lo forman una iglesia y una gran casa, las dos del siglo XVI. Según el Ayuntamiento, la parte principal del templo es de 1513. Una puerta de la casa lleva la fecha de 1573, y en una esquina hay una torre redonda.",
+    "Las dos torres de la fachada son de 1885. En el siglo XVIII fue colegiata y cobraba rentas de todos los pueblos de La Fueva. Guarda una talla de la Virgen de los siglos XII o XIII. La romería es el último domingo de mayo.",
+    "En los años sesenta del siglo XX la casa se adaptó para alojar grupos. Hoy es un albergue que gestiona Cáritas."
    ],
    "corto": "Bruis"
   },
@@ -97,7 +112,7 @@
    "tipo": "Church",
    "t": [
     "Ermita pequeña del siglo XVIII, junto a la carretera de Ligüerre de Cinca, donde acaba el término de Palo. Es de piedra, con tejado de losa y un pórtico corto delante de la puerta.",
-    "Cada 8 de mayo se iba en romería. Esa costumbre se ha perdido."
+    "Su romería es la del 8 de mayo. El censo del patrimonio la da por perdida y el Ayuntamiento cuenta que se conserva, así que conviene preguntar antes de ir."
    ],
    "corto": "Santa Brígida"
   },
@@ -108,27 +123,113 @@
    "alt": "Ermita de San Pedro y Santa Bárbara recreada en 3D",
    "tipo": "Church",
    "t": [
-    "Ermita del siglo XVIII en un monte al oeste de Palo, en la sierra que separa La Fueva del valle del Cinca. Se sube por una pista para todoterrenos que sale del pueblo.",
+    "Ermita del siglo XVIII en lo alto del Tozal de Santa Bárbara, a 1.173 metros, al oeste de Palo. Ese monte separa La Fueva del valle del Cinca. Se sube por una pista para todoterrenos que sale del pueblo.",
     "Del edificio original queda solo la cabecera. Su romería era el 29 de abril, día de san Pedro de Verona. Se perdió y se ha recuperado."
    ],
    "corto": "Santa Bárbara"
   },
   {
+   "id": "ermita-de-san-agustin",
+   "h": "Ermita de San Agustín",
+   "pos": "",
+   "alt": "",
+   "tipo": "Church",
+   "t": [
+    "Está fuera del casco, junto a un cruce de carreteras donde se tocan los términos de Palo, Morillo de Monclús y Formigales. Es un edificio largo de piedra y teja, con la fecha de 1688 en el arco de la puerta.",
+    "Los vecinos de los tres pueblos van en romería el primer domingo de septiembre. La tradición cuenta que se levantó allí para protegerlos de las plagas de langosta.",
+    "Todavía no está en el paseo en 3D."
+   ],
+   "corto": "San Agustín"
+  },
+  {
+   "id": "casa-viu",
+   "h": "Casa Viú",
+   "pos": "",
+   "alt": "",
+   "tipo": "LandmarksOrHistoricalBuildings",
+   "t": [
+    "Casa de familia infanzona, construida entre los siglos XVI y XVII y ampliada a finales del XIX. Tiene una puerta en arco y, encima, un escudo del siglo XVIII con las armas de los Viú. Un paso cubierto la une con los edificios de enfrente.",
+    "Es una casa particular: se mira desde la calle."
+   ],
+   "corto": "Casa Viú"
+  },
+  {
    "id": "cuevas-de-la-miranda",
    "h": "Cuevas de Miranda",
    "pos": "",
-   "alt": "Cuevas de Miranda, en Palo",
+   "alt": "",
    "tipo": "TouristAttraction",
    "t": [
-    "En ellas se han encontrado restos de un asentamiento neolítico, según la Diputación de Huesca."
+    "En ellas se han encontrado restos de un asentamiento neolítico, según la Diputación de Huesca. Los arqueólogos la llaman Cueva de la Miranda.",
+    "Allí se recogieron trozos de cerámica con decoración impresa, del Neolítico, mezclados con otros que podrían ser del comienzo de la Edad del Bronce. La cueva no conserva sedimento, así que no se pudo excavar por capas."
    ],
    "corto": "Miranda"
+  },
+  {
+   "id": "congosto-del-entremon",
+   "h": "Ruta a pie por el congosto del Entremón",
+   "pos": "",
+   "alt": "",
+   "tipo": "",
+   "t": [
+    "El Entremón es el desfiladero del río Cinca entre la presa de Mediano y el puente de Ligüerre. Sus paredes de roca caliza suben más de 400 metros sobre el río.",
+    "El Geoparque Sobrarbe-Pirineos tiene aquí su Geo-Ruta 4. Sale de un apartadero en el kilómetro 18 de la A-2206, entre Ligüerre de Cinca y Palo, y llega hasta la presa. Son 10 km entre ida y vuelta, con 200 metros de desnivel, y se tarda alrededor de una hora y media en cada sentido.",
+    "La dificultad es media. Hay un tramo colgado sobre el río que puede costar a quien tenga vértigo. De diciembre a mayo crían las aves: no salgas de la senda ni hagas ruido."
+   ],
+   "corto": "Entremón"
+  },
+  {
+   "id": "embalse-de-mediano",
+   "h": "Embalse de Mediano",
+   "pos": "",
+   "alt": "",
+   "tipo": "",
+   "t": [
+    "Embalse del río Cinca, cerca de Palo. Caben unos 440 hectómetros cúbicos de agua. La presa se empezó en 1929 y se terminó en los años sesenta. El nivel cambia mucho a lo largo del año.",
+    "El agua cubrió el antiguo pueblo de Mediano. Desde la presa se ve asomar el campanario de su iglesia."
+   ],
+   "corto": "Mediano"
+  },
+  {
+   "id": "geoparque",
+   "h": "La Fueva y el Geoparque Sobrarbe-Pirineos",
+   "pos": "",
+   "alt": "",
+   "tipo": "",
+   "t": [
+    "Palo está en el valle de La Fueva. Desde el pueblo se ven el valle y el macizo de Cotiella, de 2.912 metros. Todo el municipio pertenece al Geoparque Mundial de la UNESCO Sobrarbe-Pirineos, que tiene una red de rutas a pie con folletos para descargar."
+   ],
+   "corto": "Geoparque"
+  },
+  {
+   "id": "historia-de-palo",
+   "h": "Un poco de historia",
+   "pos": "",
+   "alt": "",
+   "tipo": "",
+   "t": [
+    "El primer documento que nombra a Palo es una donación de Sancho III el Mayor, rey de Pamplona, a la catedral de Roda, entre 1017 y 1034. Desde mediados del siglo XIX se buscó carbón en su término. A partir de los años cincuenta del siglo XX perdió muchos vecinos, como tantos pueblos de Aragón."
+   ],
+   "corto": "Historia"
+  },
+  {
+   "id": "como-llegar",
+   "h": "Cómo llegar a Palo",
+   "pos": "",
+   "alt": "",
+   "tipo": "",
+   "t": [
+    "Desde Barbastro son 44 km. Se va por la A-138 hacia Aínsa y, a la altura de Ligüerre de Cinca, se gira a la derecha por la A-2206, que lleva a Palo y a Tierrantona.",
+    "Desde Aínsa se toma la N-260 hacia Campo. A unos 10 km está el desvío al valle de La Fueva, que también llega a Palo.",
+    "En transporte público, confirma líneas, días y horarios antes de viajar."
+   ],
+   "corto": "Cómo llegar"
   }
  ],
  "preguntas": [
   [
    "¿Dónde está Palo?",
-   "En la provincia de Huesca (Aragón), en la comarca del Sobrarbe, a unos 140 km de Huesca. El código postal es 22337."
+   "En la provincia de Huesca (Aragón), en el sur de la comarca del Sobrarbe y en el valle de La Fueva. Está a 739 metros de altitud y a 44 km de Barbastro. El código postal es 22337."
   ],
   [
    "¿Cuántos habitantes tiene Palo?",
@@ -136,7 +237,15 @@
   ],
   [
    "¿Cuándo son las fiestas de Palo?",
-   "Las fiestas mayores son el 15 de agosto, en honor a la Virgen de la Asunción, y las menores el 23 de abril, por San Jorge, según la Diputación de Huesca."
+   "Las mayores son el 15 de agosto, por la Virgen de la Asunción, y las menores el 23 de abril, por San Jorge. Además, la romería de Bruis es el último domingo de mayo y la de San Agustín, el primer domingo de septiembre. Consulta el programa de cada año con el Ayuntamiento."
+  ],
+  [
+   "¿Cómo se llega a Palo?",
+   "En coche, por la A-138 desde Barbastro hasta Ligüerre de Cinca y, desde allí, por la A-2206. Son 44 km. También se llega desde Aínsa, por la N-260 y el desvío al valle de La Fueva."
+  ],
+  [
+   "¿Qué ver cerca de Palo?",
+   "El congosto del Entremón, el embalse de Mediano y el santuario de Bruis. Por el Entremón hay una ruta a pie señalizada de 10 km entre ida y vuelta. Tiene un tramo colgado sobre el río que no conviene a quien tenga vértigo."
   ],
   [
    "¿Cómo se ve Palo en 3D?",
@@ -144,14 +253,30 @@
   ],
   [
    "¿Qué se puede visitar en el paseo virtual?",
-   "La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco."
+   "La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero, el lavadero y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco. El modelo sigue en construcción."
   ],
   [
    "¿Es una web oficial?",
-   "No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento."
+   "No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. La web del Ayuntamiento es palo.es: consulta allí horarios y visitas."
   ]
  ],
  "fuentes": [
+  [
+   "Ayuntamiento de Palo: patrimonio",
+   "https://www.palo.es/patrimonio"
+  ],
+  [
+   "Ayuntamiento de Palo: datos geográficos y accesos",
+   "https://www.palo.es/datos-geogr%C3%A1ficos"
+  ],
+  [
+   "Ayuntamiento de Palo: fiestas",
+   "https://www.palo.es/fiestas-y-carnaval"
+  ],
+  [
+   "Ayuntamiento de Palo: historia",
+   "https://www.palo.es/historia"
+  ],
   [
    "Diputación Provincial de Huesca: Palo",
    "https://www.dphuesca.es/municipios/-/asset_publisher/1MqCjfRbkjQT/content/id/360222"
@@ -185,6 +310,30 @@
    "http://www.sipca.es/censo/1-INM-HUE-003-168-004/a.html"
   ],
   [
+   "SIPCA (Sistema de Información del Patrimonio Cultural Aragonés): lavadero",
+   "http://www.sipca.es/censo/1-INM-HUE-003-168-022/a.html"
+  ],
+  [
+   "SIPCA (Sistema de Información del Patrimonio Cultural Aragonés): ermita de San Agustín",
+   "http://www.sipca.es/censo/1-INM-HUE-003-168-011/a.html"
+  ],
+  [
+   "SIPCA (Sistema de Información del Patrimonio Cultural Aragonés): Casa Viú",
+   "http://www.sipca.es/censo/1-INM-HUE-003-168-001/a.html"
+  ],
+  [
+   "SIPCA (Sistema de Información del Patrimonio Cultural Aragonés): Casa Boticario",
+   "http://www.sipca.es/censo/1-INM-HUE-003-168-007/a.html"
+  ],
+  [
+   "Geoparque Sobrarbe-Pirineos: Geo-Ruta 4, congosto del Entremón",
+   "https://geoparquepirineos.com/descargas/gr4_web.pdf"
+  ],
+  [
+   "Vicente Baldellou, revista Bolskan: origen de la agricultura en el Alto Aragón (Cueva de la Miranda)",
+   "https://revistas.iea.es/index.php/BLK/article/view/863"
+  ],
+  [
    "Wikipedia: Palo (Huesca)",
    "https://es.wikipedia.org/wiki/Palo_(Huesca)"
   ],
@@ -200,7 +349,8 @@
  "region": "Huesca",
  "mismo": [
   "https://es.wikipedia.org/wiki/Palo_(Huesca)",
-  "https://www.wikidata.org/wiki/Q1995192"
+  "https://www.wikidata.org/wiki/Q1995192",
+  "https://www.palo.es"
  ],
  "datos": [
   [
@@ -213,11 +363,11 @@
   ],
   [
    "Fiestas",
-   "15 de agosto"
+   "23 de abril y 15 de agosto"
   ],
   [
-   "Desde Huesca",
-   "140 km"
+   "Desde Barbastro",
+   "44 km"
   ]
  ],
  "comarca": "Sobrarbe, Huesca",
@@ -236,7 +386,8 @@
   "h": "Palo en 3D: así es el paseo virtual",
   "t": [
    "Palo 3D es un paseo virtual gratuito por Palo (Huesca). Se recorre a pie, a la altura de los ojos, o se ve desde el aire, en el navegador del móvil o del ordenador y sin instalar nada.",
-   "Las plantas de los edificios son las del Catastro, y las alturas y el relieve salen del Instituto Geográfico Nacional. Los materiales, colores, puertas y ventanas se toman de fotos del Catastro y de vistas de calle de abril de 2025. El modelo sigue en construcción: los lados que no salen en ninguna imagen se dejan sin huecos."
+   "Las plantas de los edificios son las del Catastro, y las alturas y el relieve salen del Instituto Geográfico Nacional. Los materiales, colores, puertas y ventanas se toman de fotos del Catastro y de vistas de calle de abril de 2025.",
+   "El modelo sigue en construcción. De momento, casi todas las fachadas son sencillas y se irán detallando. Los lados que no salen en ninguna imagen se dejan sin huecos, y fuera del casco el terreno está simplificado."
   ],
   "ficha": [
    [
@@ -266,9 +417,9 @@
   ]
  },
  "seo": {
-  "titulo": "Palo en 3D: paseo virtual por el pueblo (Huesca)",
+  "titulo": "Palo en 3D: paseo virtual por el pueblo (Sobrarbe, Huesca)",
   "h1": "Palo en 3D: un paseo virtual por el pueblo, en Huesca",
-  "descripcion": "Palo en 3D: pasea a pie por este pueblo del Sobrarbe (Huesca) desde el móvil o el ordenador, con su iglesia y su plaza Mayor. Gratis y sin instalar.",
+  "descripcion": "Palo en 3D: pasea a pie por este pueblo del Sobrarbe (Huesca) desde el móvil o el ordenador: iglesia, plaza Mayor, lavadero y Bruis. Gratis, sin instalar.",
   "publicado": "2026-12-29"
  }
 }

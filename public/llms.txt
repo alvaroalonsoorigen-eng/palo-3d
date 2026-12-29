@@ -16,27 +16,41 @@
 - Plaza Mayor y Ayuntamiento: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#plaza-mayor
 - Fuente de la plaza: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#fuente-de-la-plaza
 - Calle San Victorián: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#calle-san-victorian
+- Lavadero: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#lavadero
 - Ermita de San Clemente: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#ermita-de-san-clemente
 - Santuario de Nuestra Señora de Bruis: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#santuario-de-bruis
 - Ermita de Santa Brígida: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#ermita-de-santa-brigida
 - Ermita de San Pedro y Santa Bárbara: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#ermita-de-santa-barbara
+- Ermita de San Agustín: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#ermita-de-san-agustin
+- Casa Viú: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#casa-viu
 - Cuevas de Miranda: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#cuevas-de-la-miranda
+- Ruta a pie por el congosto del Entremón: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#congosto-del-entremon
+- Embalse de Mediano: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#embalse-de-mediano
+- La Fueva y el Geoparque Sobrarbe-Pirineos: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#geoparque
+- Un poco de historia: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#historia-de-palo
+- Cómo llegar a Palo: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#como-llegar
 
 ## Preguntas frecuentes
 ### ¿Dónde está Palo?
-En la provincia de Huesca (Aragón), en la comarca del Sobrarbe, a unos 140 km de Huesca. El código postal es 22337.
+En la provincia de Huesca (Aragón), en el sur de la comarca del Sobrarbe y en el valle de La Fueva. Está a 739 metros de altitud y a 44 km de Barbastro. El código postal es 22337.
 
 ### ¿Cuántos habitantes tiene Palo?
 29 habitantes a 1 de enero de 2026, según el INE (Instituto Nacional de Estadística).
 
 ### ¿Cuándo son las fiestas de Palo?
-Las fiestas mayores son el 15 de agosto, en honor a la Virgen de la Asunción, y las menores el 23 de abril, por San Jorge, según la Diputación de Huesca.
+Las mayores son el 15 de agosto, por la Virgen de la Asunción, y las menores el 23 de abril, por San Jorge. Además, la romería de Bruis es el último domingo de mayo y la de San Agustín, el primer domingo de septiembre. Consulta el programa de cada año con el Ayuntamiento.
+
+### ¿Cómo se llega a Palo?
+En coche, por la A-138 desde Barbastro hasta Ligüerre de Cinca y, desde allí, por la A-2206. Son 44 km. También se llega desde Aínsa, por la N-260 y el desvío al valle de La Fueva.
+
+### ¿Qué ver cerca de Palo?
+El congosto del Entremón, el embalse de Mediano y el santuario de Bruis. Por el Entremón hay una ruta a pie señalizada de 10 km entre ida y vuelta. Tiene un tramo colgado sobre el río que no conviene a quien tenga vértigo.
 
 ### ¿Cómo se ve Palo en 3D?
 Entra en Palo 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes andar por las calles, mirar alrededor, ver el pueblo desde el aire y elegir dónde bajar. Es gratis y no hay que instalar nada.
 
 ### ¿Qué se puede visitar en el paseo virtual?
-La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco.
+La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero, el lavadero y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco. El modelo sigue en construcción.
 
 ### ¿Es una web oficial?
-No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento.
+No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. La web del Ayuntamiento es palo.es: consulta allí horarios y visitas.
