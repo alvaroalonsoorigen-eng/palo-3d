@@ -1198,6 +1198,21 @@
     "k": "#a5703a",
     "c": "#a99a7a",
     "m": "m"
+   },
+   {
+    "frente": [
+     11.4,
+     -14.4,
+     18,
+     -15.2
+    ],
+    "h": "V@4.65:1.10::2.4:4.4 V@3.15:0.55::5.4:6.2 V@4.55:1.10::5.3:6.6 V@3.10:0.50::7.0:7.5",
+    "m": "r",
+    "m2": "r",
+    "c": "#e6e4de",
+    "c2": "#e6e4de",
+    "k": "#5a4636",
+    "n": "Costado blanco sobre el huerto, detrás del muro de la calle Baja (Street View, abril de 2025). La puerta da al huerto, más alto que la calle; alturas aproximadas"
    }
   ]
  },
@@ -1360,7 +1375,24 @@
   "np": 1,
   "al": "",
   "at": 6.8,
-  "n": "Street View de abril de 2025: torre de mampostería con tres ventanas y hueco alto"
+  "n": "Street View de abril de 2025: torre de mampostería con tres ventanas y hueco alto",
+  "otras": [
+   {
+    "frente": [
+     34.7,
+     -51.3,
+     39.9,
+     -52.9
+    ],
+    "h": "V@2.50:1.10::4.5:5.2",
+    "m": "r",
+    "m2": "m",
+    "yh": 6.0,
+    "c": "#ddd3bd",
+    "c2": "#998a6b",
+    "n": "Costado sobre la terraza, enfoscado abajo (Street View, abril de 2025)"
+   }
+  ]
  },
  "3095602BG7829N_part4": {
   "frente": [
@@ -1391,7 +1423,7 @@
   "m": "r",
   "c": "#ddd3bd",
   "k": "#4a3428",
-  "h": "V@0.95:0.85::3.2:4.2 V@2.30:0.85::3.2:4.2",
+  "h": "V@1.60:0.80::6.1:7.05 V@2.70:0.70::6.1:7.05 V@1.80:0.70::3.9:4.8",
   "n": "Street View de abril de 2025: casa clara tras la terraza",
   "frente": [
    35.4,
@@ -1401,7 +1433,7 @@
   ],
   "ps": 0.98,
   "kp": "#4a3428",
-  "at": 5.2,
+  "at": 7.6,
   "al": ""
  },
  "3095602BG7829N_part5": {

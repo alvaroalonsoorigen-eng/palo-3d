@@ -47,11 +47,11 @@ export function mallaIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) =
   // ==================== nave ====================
   const NO: P2 = [-127.3, 15.4], SO: P2 = [-127.4, 25.1], SE: P2 = [-107.15, 25.3], NE: P2 = [-106.85, 16.2], AL = 30.62, BAJO = 20.6;
   {
-    const W = pl(NO, SO), S = pl(SO, SE), E = pl(SE, NE), N = pl(NE, NO), ve = cuadro(5.7, 6.13, 29.93, 30.38), sa = cuadro(6.5, 6.64, 29.6, 30.15), oc = arco(2.95, 29.82, 0.42, 0, Math.PI * 2, 20).slice(0, 20);
-    piedra(W, cuadro(0, W.L, BAJO, AL), [ve], PIEDRA_O, 0.35); piedra(S, cuadro(0, S.L, BAJO, AL), [sa], PIEDRA, 0.35); piedra(E, cuadro(0, E.L, BAJO, AL), [oc], PIEDRA_B, 0.4); piedra(N, cuadro(0, N.L, BAJO, AL), [], PIEDRA_O);
-    negro(W, ve, -0.34); negro(S, sa, -0.34); m.con(MAT.vidrio, () => E.fondo(m, oc, -0.38, '#57606a'));
+    const W = pl(NO, SO), S = pl(SO, SE), E = pl(SE, NE), N = pl(NE, NO), ve = cuadro(5.7, 6.13, 29.93, 30.38), sa = cuadro(6.5, 6.64, 29.6, 30.15), oc = arco(2.95, 29.82, 0.42, 0, Math.PI * 2, 20).slice(0, 20), oN = arco(5.5, 29.82, 0.42, 0, Math.PI * 2, 20).slice(0, 20);
+    piedra(W, cuadro(0, W.L, BAJO, AL), [ve], PIEDRA_O, 0.35); piedra(S, cuadro(0, S.L, BAJO, AL), [sa], PIEDRA, 0.35); piedra(E, cuadro(0, E.L, BAJO, AL), [oc, oN], PIEDRA_B, 0.4); piedra(N, cuadro(0, N.L, BAJO, AL), [], PIEDRA_O);
+    negro(W, ve, -0.34); negro(S, sa, -0.34); m.con(MAT.vidrio, () => { for (const q of [oc, oN]) E.fondo(m, q, -0.38, '#57606a'); }); // el del norte se ve desde dentro en la ficha SIPCA
     // Medio cerco de ladrillo sobre el óculo.
-    E.con(m, LABRADA, () => { for (let k = 0; k < 11; k++) E.moldura(m, arco(2.95, 29.82, 0.42, (Math.PI * (k + 1)) / 11 - 0.02, (Math.PI * k) / 11 + 0.02, 2), [[0, 0], [0.02, 0], [0.02, 0.24], [0, 0.24]], tono('#9d7c5c', al(k * 3.1), 0.14)); });
+    E.con(m, LABRADA, () => { for (const o of [2.95, 5.5]) for (let k = 0; k < 11; k++) E.moldura(m, arco(o, 29.82, 0.42, (Math.PI * (k + 1)) / 11 - 0.02, (Math.PI * k) / 11 + 0.02, 2), [[0, 0], [0.02, 0], [0.02, 0.24], [0, 0.24]], tono('#9d7c5c', al(k * 3.1), 0.14)); });
     // Cornisa moldurada de la fachada este; en los demás lados el alero apoya en una hilada saliente.
     E.con(m, APLANTILLADO, () => E.moldura(m, [[1.2, AL - 0.42], [E.L, AL - 0.42]], [[0, 0], [0.05, 0], [0.05, 0.09], [0.1, 0.12], [0.16, 0.22], [0.16, 0.27], [0.24, 0.3], [0.3, 0.38], [0.3, 0.46], [0, 0.48]], '#96805f', { esq1: 1, tapas: true }));
     for (const P of [W, S, N]) P.con(m, LABRADA, () => P.caja(m, 0, P.L, AL - 0.12, AL + 0.05, 0, 0.14, LAJA));
@@ -93,7 +93,7 @@ export function mallaIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) =
     const mech = (n: number, s0: number, s1: number, h: number) => Array.from({ length: n }, (_, k) => { const s = s0 + ((s1 - s0) * k) / (n - 1), w = 0.09 + 0.05 * al(k * 3.7 + h); return cuadro(s - w, s + w, h - 0.02, h + 0.11 + 0.04 * al(k * 1.7)); });
     const mW = mech(8, 0.62, 5.1, 42), mE = mech(7, 0.85, 5.35, 41.95), A = tramo(0.09, C3, TOP, { W: [...mW, cuadro(1.27, 1.35, 42.62, 42.85), cuadro(4.5, 4.62, 42.62, 42.88)], E: mE }, 0.3, ['#978a76', PIEDRA_O, '#a99a80', '#978a76']);
     mW.forEach((q) => negro(A.W, q, -0.28)); mE.forEach((q) => negro(A.E, q, -0.28));
-    A.W.con(m, LABRADA, () => A.W.caja(m, 0.4, 5.35, 41.93, 41.98, 0, 0.07, '#a7a092'));
+    A.W.con(m, LABRADA, () => A.W.caja(m, 0.4, 5.35, 41.93, 41.98, 0, 0.05, '#857c6c'));
     {
       const r = lado(0.45), f = lado(0.06), [no, so, se, ne] = r;
       // Por dentro, las saeteras de poniente siguen caladas.
@@ -106,10 +106,10 @@ export function mallaIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) =
       D.forEach((p, k) => piedra(pl(p, D[(k + 1) % 4]), cuadro(0, 1.6, C3, 44.1), [], '#a08f74'));
       const n = 9;
       for (let i = 0; i < n; i++) {
-        const r = 0.86 - 0.68 * (i / n) ** 0.9, r2 = 0.86 - 0.68 * ((i + 1) / n) ** 0.9, y = 44.06 + i * 0.15, a = q(r), b = q(r2), c = tono('#b3a68e', al(i * 2.9), 0.14);
+        const r = 0.86 - 0.68 * (i / n) ** 0.9, r2 = 0.86 - 0.68 * ((i + 1) / n) ** 0.9, y = 44.06 + i * 0.15, a = q(r), b = q(r2), c = tono('#978b76', al(i * 2.9), 0.14);
         a.forEach((p, k) => { const o = a[(k + 1) % 4], P = pl(p, o); P.con(m, LABRADA, () => { P.rect(m, 0, P.L, y, y + 0.13, 0, c); m.quad(v3(p, y + 0.13), v3(o, y + 0.13), v3(b[(k + 1) % 4], y + 0.155), v3(b[k], y + 0.155), c, ARRIBA); if (!i) m.tri(v3(p, y), v3(o, y), [cx, y, cz], c, [0, -1, 0]); }); });
       }
-      m.con(MAT.piedra, () => torno(m, [cx, 45.4, cz], [[0.17, 0], [0.14, 0.07], [0.04, 0.12], [0.001, 0.13]], 8, '#aaa08e'));
+      m.con(MAT.piedra, () => torno(m, [cx, 45.4, cz], [[0.17, 0], [0.14, 0.07], [0.04, 0.12], [0.001, 0.13]], 8, '#8f8572'));
       m.con(MAT.metal, () => {
         const p = (z: number, y: number): V3 => [cx, y, cz + z];
         tubo(m, [p(0, 45.45), p(0, 46.98)], 0.016, HIERRO, 5); tubo(m, [p(-0.2, 46.78), p(0.2, 46.78)], 0.014, HIERRO, 5);
@@ -117,9 +117,16 @@ export function mallaIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) =
         for (const x of [1, -1]) m.quad([cx + x * 0.004, 46.2, cz], [cx + x * 0.004, 46.2, cz - 0.27], [cx + x * 0.004, 46.36, cz - 0.27], [cx + x * 0.004, 46.36, cz], '#7a2f22', [x, 0, 0]);
       });
     }
-    // Mata nacida en el antepecho, por el sur (fotos de 2010 y 2015).
-    m.con(MAT.hoja, () => hojas(m, 1100, 5.1, 0.13, ['#5d8236', '#74983f', '#4c6e2b'], (a, b) => { const t = a * 6.283, k = Math.sqrt(Math.max(0, 1 - (b * 2 - 1) ** 2)), n: V3 = [Math.cos(t) * k, b * 2 - 1, Math.sin(t) * k], r = 0.72 + 0.28 * al(a * 91 + b * 17); return { p: [-111.9 + n[0] * 0.95 * r, 41.6 + n[1] * 1.45 * r, 30.55 + n[2] * 0.75 * r], n }; }));
-    m.con(MAT.madera, () => { for (const [x, y, z] of [[-112.3, 42.3, 30.6], [-111.6, 42.5, 30.7], [-111.9, 41.2, 30.8]]) tubo(m, [[-112, 40.9, 29.9], [-112, 41.3, 30.3], [x, y, z]], 0.035, '#77695a', 4, 0.012); });
+    // Mata nacida en la imposta alta, por el sur (fotos de 2010, SIPCA y 2015, esta sin hoja): cada lóbulo arranca de la pared y cuelga de una rama con raíz en la piedra.
+    {
+      const zp = Z1 - 0.06, LOB: [number, number, number, number, number, number][] = [[-111.5, 41.7, 0.3, 0.95, 0.75, 0.5], [-110.7, 41.9, 0.22, 0.75, 0.6, 0.4], [-112.2, 41.3, 0.45, 0.75, 0.75, 0.6], [-111.7, 42.2, 0.6, 0.6, 0.45, 0.5], [-112.0, 41.6, 0.95, 0.5, 0.5, 0.45], [-111.3, 40.7, 0.25, 0.65, 0.65, 0.38], [-112.3, 40.3, 0.3, 0.45, 0.6, 0.35], [-110.2, 41.4, 0.12, 0.45, 0.5, 0.25]];
+      m.con(MAT.hoja, () => hojas(m, 1500, 5.1, 0.13, ['#5d8236', '#74983f', '#4c6e2b'], (a, b) => {
+        const l = LOB[Math.min(LOB.length - 1, Math.floor(al(a * 57 + b * 31) ** 1.25 * LOB.length))], t = a * 6.283, k = Math.sqrt(Math.max(0, 1 - (b * 2 - 1) ** 2)), n: V3 = [Math.cos(t) * k, b * 2 - 1, Math.sin(t) * k], r = 0.45 + 0.62 * al(a * 91 + b * 17), z = l[2] + n[2] * l[5] * r;
+        return { p: [l[0] + n[0] * l[3] * r, l[1] + n[1] * l[4] * r, zp + (z < 0.04 ? 0.04 + 0.1 * al(a * 13 + b * 7) : z)], n: z < 0.04 ? [n[0] * 0.4, n[1] * 0.4, 1] : n };
+      }));
+      const raiz: V3 = [-111.5, C3 + 0.12, zp - 0.12];
+      m.con(MAT.madera, () => { tubo(m, [raiz, [-111.5, C3 + 0.2, zp + 0.12], [-111.55, C3 + 0.55, zp + 0.2]], 0.06, '#77695a', 6, 0.045); for (const l of LOB) tubo(m, [[-111.52, C3 + 0.3, zp + 0.15], [(l[0] - 111.5) / 2, (l[1] + C3 + 0.3) / 2 + 0.08, zp + 0.1 + l[2] * 0.5], [l[0], l[1], zp + l[2]]], 0.028, '#77695a', 4, 0.01); });
+    }
     choca([X0, Z0], [X0, Z1], [X1, Z1], [X1, Z0]);
     O.farolPared(B.E, 0.6, 25.23, 0.8);
   }

@@ -1,12 +1,13 @@
 /** Pórtico de San Martín de Palo, con su portada, sus bancos y el cuerpo de piedra que asoma tras el arco norte.
  *  Medidas: rayos desde la cámara resuelta de la foto libre de 2010, contrastados con la planta del Catastro; colores y desconchados, foto del Catastro de 2015.
+ *  Puerta de 1804: foto de detalle de la ficha SIPCA 1-INM-HUE-003-168-003; el eje de la puerta sale de la planta de esa ficha.
  *  SIN FOTO: la cara norte por fuera (se deja sin pilastras), la mitad norte de la portada (se repite la del sur) y el techo de dentro (encalado liso). */
 import { MAT, type Malla, type V3 } from '../malla';
 import type { Segmento } from '../edificios';
 import { al, ARRIBA, arco, cuadro, obra, type P2, Plano, TABLON, tono } from '../obra';
 import { CAL, faldon, lima, TEJA_B, TEJAS, Y0 } from './iglesia';
 
-const AMARILLO = '#e2c799', ROJO = '#8f5c60', FILO = '#74404a', PELADO = '#c4b7a3', PELADO_B = '#aea08c', MADERA = '#5c3826', LILA = '#9b8e9e', PIEDRA_G = '#a39c8c', BANCO = '#a7a8a6';
+const AMARILLO = '#e2c799', ROJO = '#8f5c60', FILO = '#74404a', PELADO = '#c4b7a3', PELADO_B = '#aea08c', MADERA = '#59413a', LILA = '#9b8e9e', PIEDRA_G = '#a39c8c', BANCO = '#a7a8a6';
 
 export function mallaPorticoIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) => number): Segmento[] {
   const seg: Segmento[] = [], O = obra(m, d), xz = (v: V3): P2 => [v[0], v[2]], pl = (a: P2, b: P2) => new Plano(a, b, 0, Math.min(suelo(...a), suelo(...b)));
@@ -37,13 +38,14 @@ export function mallaPorticoIglesia(m: Malla, d: Malla, suelo: (x: number, z: nu
         const x = s - g * a, lim = g > 0 ? Math.max(0.005, x - 0.33) : Math.min(P.L - 0.005, x + 0.33);
         m.quad(P.en(x + g * 0.006, Y0 - 0.3, 0), P.en(x + g * 0.006, Y0 - 0.3, -G), P.en(x + g * 0.006, YI - 0.2, -G), P.en(x + g * 0.006, YI - 0.2, 0), LILA, P.dir(g, 0, 0));
         // Imposta: faja lisa y bocel, que da la vuelta por la jamba.
-        const pieza = (v: number, h0: number, h1: number, bi: number, c = AMARILLO) => P.caja(m, Math.min(x + g * v, lim), Math.max(x + g * v, lim), h0, h1, -G - v, v, c, bi);
-        const rin = rincon[g > 0 ? 0 : 1], dentro = (v: number, h0: number, h1: number, bi: number) => P.caja(m, Math.min(lim, rin), Math.max(lim, rin), h0, h1, -G - v, -G + 0.02, AMARILLO, bi); if ((lim - rin) * g > 0.01) { dentro(0.03, YI - 0.25, YI - 0.11, 0); dentro(0.055, YI - 0.11, YI - 0.075, 0); dentro(0.085, YI - 0.075, YI - 0.005, 0); }
+        const pieza = (v: number, h0: number, h1: number, bi: number, c = AMARILLO) => P.caja(m, Math.min(x + g * v, lim), Math.max(x + g * v, lim), h0, h1, -G, v, c, bi);
+        const rin = rincon[g > 0 ? 0 : 1], u0 = P.L - Math.max(rin, x + g * 0.085), u1 = P.L - Math.min(rin, x + g * 0.085);
+        if ((x - rin) * g > 0.02) for (const [v, h0, h1, bi, c] of [[0.012, YI - 0.265, YI - 0.25, 0, FILO], [0.03, YI - 0.25, YI - 0.11, 0.004, AMARILLO], [0.055, YI - 0.11, YI - 0.075, 0.012, AMARILLO], [0.085, YI - 0.075, YI - 0.005, 0.025, AMARILLO]] as [number, number, number, number, string][]) I.caja(m, u0, u1, h0, h1, 0, v, c, bi);
         pieza(0.03, YI - 0.25, YI - 0.11, 0.004); pieza(0.055, YI - 0.11, YI - 0.075, 0.012); pieza(0.085, YI - 0.075, YI - 0.005, 0.025); pieza(0.012, YI - 0.265, YI - 0.25, 0, FILO);
         // Jamba desconchada por la cara y por el canto.
         const J = g > 0 ? pl(xz(P.en(x + 0.008, 0, 0)), xz(P.en(x + 0.008, 0, -G))) : pl(xz(P.en(x - 0.008, 0, -G)), xz(P.en(x - 0.008, 0, 0)));
-        pelado(J, 0, G, Y0 - 0.1, 22.55 + 0.25 * al(sem + g), 0.22, 0.002, sem + g * 2);
-        pelado(P, Math.min(x, lim), Math.max(x, lim), Y0 - 0.1, 22.6 + 0.35 * al(sem * 3 + g), 0.24, 0.006, sem + g * 5);
+        pelado(J, 0, G, Y0 - 0.1, (P === E && g < 0 ? 22.18 : 22.42) + 0.2 * al(sem + g), 0.24, 0.002, sem + g * 2);
+        pelado(P, Math.min(x, lim), Math.max(x, lim), Y0 - 0.1, (P === E && g < 0 ? 22.22 : 22.5) + 0.3 * al(sem * 3 + g), 0.26, 0.006, sem + g * 5);
       }
     });
   };
@@ -107,9 +109,35 @@ export function mallaPorticoIglesia(m: Malla, d: Malla, suelo: (x: number, z: nu
   // Bancos corridos: losa gris de canto redondo sobre murete.
   for (const [a, b] of [[G, p0 - 0.42], [p1 + 0.43, W.L - G]]) { W.con(m, 49, () => W.caja(m, a, b, Y0 - 0.1, 22.24, F, 0.36, PIEDRA_G)); m.con(MAT.hormigon, () => W.caja(m, a, b, 22.24, 22.33, F, 0.42, BANCO, 0.035)); }
   pelado(W, G, p0 - 0.4, 22.33, 22.6, 0.14, F + 0.004, 12); pelado(W, p1 + 0.42, W.L - G, 22.33, 22.55, 0.14, F + 0.004, 15);
-  // Dos hojas de tablones con clavos en hileras.
-  W.con(m, TABLON, () => { m.quad(W.en(p0, Y0, -0.1), W.en(p1, Y0, -0.1), W.en(p1, alto, -0.1), W.en(p0, alto, -0.1), '#20160f', W.n); const n = 10, w = (p1 - p0) / n; for (let k = 0; k < n; k++) W.caja(m, p0 + w * k + 0.004, p0 + w * (k + 1) - (k === 4 ? 0.009 : 0.004), Y0 + 0.05, alto - 0.01, -0.1, -0.055 + 0.004 * al(k * 9), tono(MADERA, al(k * 3.1), 0.16), 0.005); });
-  for (let k = 0; k < 9; k++) for (let i = 0; i < 6; i++) O.clavo(W, p0 + 0.09 + ((p1 - p0 - 0.18) * i) / 5, Y0 + 0.22 + k * 0.275, -0.052, 0.62);
+  // Dos hojas de tres tablones, con clavos de venera en las juntas, la cruz y la cartela «AÑO:1804» en resalte.
+  {
+    const c = (p0 + p1) / 2, w = (p1 - p0) / 6, V = -0.055, NEGRO = '#17110e';
+    W.con(m, TABLON, () => { m.quad(W.en(p0, Y0, -0.1), W.en(p1, Y0, -0.1), W.en(p1, alto, -0.1), W.en(p0, alto, -0.1), NEGRO, W.n); for (let k = 0; k < 6; k++) W.caja(m, p0 + w * k + 0.002, p0 + w * (k + 1) - (k === 2 ? 0.007 : 0.002), Y0 + 0.05, alto - 0.01, -0.1, V, tono(MADERA, al(k * 3.1), 0.08), 0.003); });
+    // Venera: nueve gajos en abanico, alternando cresta y valle.
+    const venera = (s: number, h: number, sem: number) => { const n = 9, R = 0.03, g = (al(sem) - 0.5) * 0.5; for (let k = 0; k < n * 2; k++) { const q = (i: number): V3 => { const a = g + (Math.PI * i) / n, b = i % 2 ? 0.86 : 1; return W.en(s + Math.cos(a) * R * b, h + Math.sin(a) * R * b, V + (i % 2 ? 0.002 : 0.006)); }, a = g + (Math.PI * (k + 0.5)) / n; d.tri(q(k), q(k + 1), W.en(s, h - 0.006, V + 0.019), k % 2 ? '#5c544a' : '#71675b', W.dir(Math.cos(a), Math.sin(a), 1.6)); } };
+    const x7 = [-3, -2, -1, 0, 1, 2, 3].map((k) => c + k * w * 0.955);
+    d.con(MAT.metal, () => { for (let k = 0; k < 9; k++) x7.forEach((s, i) => venera(s, Y0 + 0.22 + k * 0.275, k * 7 + i)); });
+    // Trazos en resalte: cordón de sección triangular, medido sobre la foto (1 unidad = 1 píxel; el tablón mide 255).
+    const e = w / 255, hR = Y0 + 0.22 + 5 * 0.275, T = (x: number, y: number): P2 => [c + (x - 278) * e, hR - (y - 272) * e];
+    const trazo = (q: P2[], g = 5) => { for (let k = 0; k + 1 < q.length; k++) { const [a, b] = [T(...q[k]), T(...q[k + 1])], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (-(b[1] - a[1]) / L) * g * e * 0.6, ny = ((b[0] - a[0]) / L) * g * e * 0.6; for (const o of [1, -1]) d.quad(W.en(a[0] + nx * o, a[1] + ny * o, V + 0.0005), W.en(b[0] + nx * o, b[1] + ny * o, V + 0.0005), W.en(b[0], b[1], V + 0.007), W.en(a[0], a[1], V + 0.007), ny * o > 0 || nx * o < 0 ? '#8a7466' : '#38271f', W.dir(nx * o, ny * o, 0.006)); } };
+    const ov = (x: number, y: number, a: number, b: number, t0 = 0, t1 = 360, n = 12): P2[] => Array.from({ length: n + 1 }, (_, k): P2 => { const t = ((t0 + ((t1 - t0) * k) / n) * Math.PI) / 180; return [x + Math.cos(t) * a, y + Math.sin(t) * b]; });
+    d.con(MAT.liso, () => {
+      // Cruz de remates trebolados sobre peana.
+      trazo([[410, 330], [410, 238], [378, 238]]); trazo([[423, 330], [423, 238], [455, 238]]); trazo([[378, 222], [407, 222], [407, 212]]); trazo([[455, 222], [426, 222], [426, 212]]);
+      trazo(ov(416, 202, 12, 11, 130, 410, 8)); trazo(ov(374, 230, 10, 9, 60, 300, 7)); trazo(ov(459, 230, 10, 9, -120, 120, 7)); trazo([[416, 191], [416, 182]]); trazo([[364, 230], [358, 230]]); trazo([[469, 230], [475, 230]]);
+      trazo(ov(416, 346, 21, 17, 180, 360, 8)); trazo([[393, 346], [440, 346]]); trazo([[393, 346], [382, 343], [374, 352]]); trazo([[440, 346], [450, 344], [457, 354]]);
+      // Cartela con volutas en los extremos.
+      trazo([[122, 390], [652, 390]], 6); trazo([[120, 459], [656, 459]], 7);
+      trazo([[122, 390], [122, 402], [112, 414], [101, 420], [112, 432], [120, 446], [120, 459]]); trazo([[652, 390], [654, 404], [664, 416], [678, 420], [666, 432], [657, 446], [656, 459]]);
+      trazo([[101, 420], [106, 406], [94, 396], [78, 398], [71, 408], [82, 408]]); trazo([[101, 420], [100, 436], [84, 440], [76, 430]]); trazo([[678, 420], [672, 410], [682, 402], [696, 406], [700, 414]]); trazo([[678, 420], [690, 424], [704, 420], [718, 426]]); trazo([[690, 424], [688, 438], [698, 442]]);
+      // Letras: la A no lleva travesaño y la N va inclinada, como en la puerta.
+      trazo([[144, 456], [176, 398], [206, 456]], 7); trazo([[228, 456], [246, 398], [268, 456], [290, 398]], 7); trazo([[263, 366], [272, 362], [284, 369], [298, 364]]);
+      trazo(ov(346, 424, 22, 23), 7); for (const y of [408, 442]) trazo(ov(390, y, 3, 3, 0, 360, 5), 4); trazo([[414, 406], [422, 398], [422, 456]], 7);
+      trazo(ov(487, 412, 14, 14), 7); trazo(ov(487, 440, 17, 15), 7); trazo(ov(546, 424, 19, 24), 7); trazo([[618, 456], [618, 396], [582, 438], [626, 438]], 7);
+      // Ojo de la cerradura, en la junta de las dos hojas.
+      { const [s, h] = T(276, 190); W.rect(d, s - 0.005, s + 0.005, h - 0.016, h + 0.012, V + 0.002, NEGRO); }
+    });
+  }
 
   // ==================== cuerpo de piedra tras el arco norte ====================
   {
