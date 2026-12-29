@@ -170,3 +170,8 @@ kbd { font: 600 12px/1 ui-monospace, Menlo, monospace; display: inline-block; pa
 .con-dedos .flechas { bottom: calc(var(--aba) + 30px * var(--f, 1)); }
 @media (max-width: 640px) { .flechas button { font-size: 12px; gap: 5px; padding: 4px 8px 4px 6px; } .flechas small { font-size: 11px; } .flechas { max-width: calc(100vw - var(--joy, 112px) - 52px); } }
 @media (max-height: 480px) { .flechas { grid-template-columns: auto auto; gap: 5px; } .flechas button { font-size: 12.5px; } }
+
+/* cursor libre: se arrastra para mirar */
+.escena canvas, #root > div > canvas { cursor: grab; }
+.mirando, .mirando * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+#nueva { position: fixed; z-index: 50; left: 50%; top: 12px; transform: translateX(-50%); border: 0; border-radius: 8px; padding: 12px 18px; min-height: 46px; background: #fff; color: #1d1a16; font: 700 16px system-ui, sans-serif; box-shadow: 0 4px 20px rgba(0,0,0,.35); cursor: pointer; }

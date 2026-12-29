@@ -1,5 +1,6 @@
 /** Cotas y piezas propias del pueblo. */
 import { sueloIglesia } from './palo/iglesiaEntorno';
+import { sueloTrasera } from './palo/iglesiaTrasera';
 import { sueloCaminoAlto } from './palo/iglesiaDetalleAtrio';
 import { mallaPlaza, preparaPlaza } from './palo/suelos-plaza';
 import { mallaMarcas } from './palo/suelos-marcas';
@@ -22,7 +23,7 @@ import JUNTAS0 from './rendijas.json';
 const JUNTAS = JUNTAS0 as { ids: string[]; a: number[]; b: number[] }[];
 
 /** Suelos elevados propios del pueblo: se registran antes que nada. */
-export function suelosPropios(d: Datos) { suelosErmitas(d); suelosPiscinas(d); sueloIglesia(d); sueloCaminoAlto(d); preparaPlaza(d); }
+export function suelosPropios(d: Datos) { suelosErmitas(d); suelosPiscinas(d); sueloIglesia(d); sueloCaminoAlto(d); sueloTrasera(d); preparaPlaza(d); }
 
 let pendiente: (() => void) | null = null;
 /** Cables, farolas, placas y contenedores: se dibujan detrás de las fachadas, para conocer sus huecos. Lo llama mallaMobiliario. */
