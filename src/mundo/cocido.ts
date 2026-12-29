@@ -57,7 +57,7 @@ export async function cargarPueblo(): Promise<Pueblo> {
   const datos = { ...(i.datos as Datos), casco: conSalto(i.rejas[0], i.terreno[0]), entorno: conSalto(i.rejas[1], i.terreno[1]) } as unknown as Datos;
   for (const { r, v } of i.suelos) {
     const en = (x: number, z: number) => v[Math.round((z - r.z0) / r.paso) * r.nx + Math.round((x - r.x0) / r.paso)];
-    registrarSuelo(datos, { x0: r.x0, z0: r.z0, x1: r.x0 + (r.nx - 1) * r.paso, z1: r.z0 + (r.nz - 1) * r.paso, dentro: (x, z) => en(x, z) > -32768, y: (x, z) => en(x, z) / 200 });
+    registrarSuelo(datos, { x0: r.x0, z0: r.z0, x1: r.x0 + (r.nx - 1) * r.paso, z1: r.z0 + (r.nz - 1) * r.paso, dentro: (x, z) => en(x, z) > -32768, y: (x, z) => en(x, z) / 200 + ((r as { base?: number }).base ?? 0) });
   }
   // Cada mata guarda cuánto se levanta del suelo; su cota se calcula aquí con el mismo suelo que se pisa.
   const enSuelo = (m: Float32Array) => { for (let k = 0; k < m.length; k += 4) { m[k + 1] = m[k + 1] / 2 + alturaSuelo(datos, m[k], m[k + 2]); m[k + 3] /= 20; } return m; }, matas = enSuelo(i.matas);

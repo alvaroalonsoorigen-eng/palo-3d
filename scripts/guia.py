@@ -38,7 +38,7 @@ for n, l in enumerate(sitios, 1):
         if c: t, b = min(c, key=lambda q: q[0]); l['edif'] = b['p']
     t = t + 4 if t else 14
     l['x'], l['z'] = x + d[0] * t, z + d[1] * t
-MA = 70; xs = [l['x'] for l in sitios]; zs = [l['z'] for l in sitios]
+xs = [l['x'] for l in sitios]; zs = [l['z'] for l in sitios]; MA = max(70, .08 * max(max(xs) - min(xs), max(zs) - min(zs)))
 V = [min(xs) - MA, min(zs) - MA, max(xs) - min(xs) + 2 * MA, max(zs) - min(zs) + 2 * MA]
 FUERA = 420; dentro = lambda x, z: V[0] - FUERA < x < V[0] + V[2] + FUERA and V[1] - FUERA < z < V[1] + V[3] + FUERA
 def camino(p, paso, cerrar):

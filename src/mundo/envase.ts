@@ -7,7 +7,7 @@ import type { Datos } from '../datos';
 export type Saco = { capa: string; i: number; j: number; p: number[]; n: number[]; c: number[]; t: number[]; g: number[]; m: number[]; muro: boolean; /** Metros por paso, si no es el de su capa. */ paso?: number };
 type Punto = { x: number; z: number; yaw?: number };
 type Todo = {
-  d: Datos; suelo: (x: number, z: number) => number; sacos: Iterable<Saco>; finos: Map<string, Saco>; suelos: (Rejas & { v: Int16Array })[]; segs: Float32Array; cables: ArrayLike<number>; matas: Float32Array;
+  d: Datos; suelo: (x: number, z: number) => number; sacos: Iterable<Saco>; finos: Map<string, Saco>; suelos: (Rejas & { v: Int16Array; base?: number })[]; segs: Float32Array; cables: ArrayLike<number>; matas: Float32Array;
   lado: number; inicio: Punto; aviso: (t: string) => void;
 };
 /** Metros por paso de cada capa. Los detalles van a 0,6 mm; muros y calles, a 2,5 mm; lo lejano, a lo que ya traían los datos. */
@@ -146,5 +146,5 @@ export function empaqueta(q: Todo, web: Record<string, unknown>, escribe: (nombr
   let yerba = ''; if (otras.length) { const A = new Archivo(); numeros(A.e, otras, 4); yerba = escribe('m_lejos', A.cierra({ matas: otras.length })); }
   numeros(I.e, Array.from(q.cables, (v) => Math.round(v * 200)), 3);
   if (tierra) numeros(I.e, tonos, 3);
-  return escribe('inicio', I.cierra({ inicio: { datos, terreno: rejas, suelos: q.suelos.map(({ x0, z0, paso, nx, nz }) => ({ x0, z0, paso, nx, nz })), segs: q.segs.length, matas: matas.length, cables: q.cables.length, celdas, zonas, yerba, tierra } }));
+  return escribe('inicio', I.cierra({ inicio: { datos, terreno: rejas, suelos: q.suelos.map(({ x0, z0, paso, nx, nz, base }) => ({ x0, z0, paso, nx, nz, ...(base && { base }) })), segs: q.segs.length, matas: matas.length, cables: q.cables.length, celdas, zonas, yerba, tierra } }));
 }

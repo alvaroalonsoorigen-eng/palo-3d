@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import type { DirectionalLight } from 'three';
 import { alturaSuelo, dentro, type Datos } from '../datos';
-import { URL_, entrada, getUi, setUi } from '../entrada';
+import { LUGARES, URL_, entrada, getUi, setUi } from '../entrada';
 import { PUEBLO } from '../pueblo';
 import type { Paredes } from './colision';
 
@@ -93,7 +93,9 @@ export function Jugador({ datos, paredes, libre, sol }: {
   const reloj = useRef(0), rotulado = useRef([1e9, 0]);
   const limites = useMemo(() => {
     const c = datos.casco;
-    return { x0: c.x0 - 150, x1: c.x0 + (c.nx - 1) * c.paso + 150, z0: c.z0 - 150, z1: c.z0 + (c.nz - 1) * c.paso + 150 };
+    // El paseo llega también a los lugares del menú que caen lejos del casco (ermitas).
+    const X = LUGARES.map((l) => l.x), Z = LUGARES.map((l) => l.z);
+    return { x0: Math.min(c.x0, ...X) - 150, x1: Math.max(c.x0 + (c.nx - 1) * c.paso, ...X) + 150, z0: Math.min(c.z0, ...Z) - 150, z1: Math.max(c.z0 + (c.nz - 1) * c.paso, ...Z) + 150 };
   }, [datos]);
 
   useEffect(() => {

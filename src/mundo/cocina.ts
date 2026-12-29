@@ -65,8 +65,11 @@ export function cocer(d: Datos, aviso: (t: string) => void) {
   // Los suelos especiales (plaza, aceras, vasos) se guardan como una rejilla de alturas de 12 cm.
   const suelos = suelosExtra(d).map((s) => {
     const paso = 0.125, nx = Math.ceil((s.x1 - s.x0) / paso) + 1, nz = Math.ceil((s.z1 - s.z0) / paso) + 1, v = new Int16Array(nx * nz);
-    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = s.x0 + i * paso, z = s.z0 + j * paso; v[j * nx + i] = s.dentro(x, z) ? Math.round(s.y(x, z) * 200) : -32768; }
-    return { x0: s.x0, z0: s.z0, paso, nx, nz, v };
+    // Por encima de 160 m la cota no cabe en el número: esos suelos se guardan desde una cota base.
+    const cotas: number[] = []; for (let j = 0; j < nz; j += 8) for (let i = 0; i < nx; i += 8) { const x = s.x0 + i * paso, z = s.z0 + j * paso; if (s.dentro(x, z)) cotas.push(s.y(x, z)); }
+    const base = cotas.some((y) => Math.abs(y) > 150) ? Math.round(cotas.reduce((a, y) => a + y, 0) / cotas.length) : 0;
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const x = s.x0 + i * paso, z = s.z0 + j * paso; v[j * nx + i] = s.dentro(x, z) ? Math.round((s.y(x, z) - base) * 200) : -32768; }
+    return { x0: s.x0, z0: s.z0, paso, nx, nz, v, ...(base && { base }) };
   });
   // Ninguna mata a menos de 1,1 m de un muro: sus hojas lo atravesaban.
   const pegada = (x: number, z: number) => { for (let k = 0; k < segs.length; k += 4) { const ax = segs[k], az = segs[k + 1], ex = segs[k + 2] - ax, ez = segs[k + 3] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); if (Math.hypot(ax + ex * t - x, az + ez * t - z) < 1.1) return true; } return false; };

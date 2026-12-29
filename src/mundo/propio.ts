@@ -3,6 +3,8 @@ import { sueloIglesia } from './palo/iglesiaEntorno';
 import { mallaPlaza, preparaPlaza } from './palo/suelos-plaza';
 import { mallaMarcas } from './palo/suelos-marcas';
 import { mallaBarrio } from './palo/suelos-barrio';
+import { suelosErmitas } from './palo/ermitas-sur';
+import { mallaFase2 } from './palo/fase2';
 import { mallaMobiliarioPalo } from './palo/calle';
 import type { Datos } from '../datos';
 import type { Malla } from './malla';
@@ -18,7 +20,7 @@ import JUNTAS0 from './rendijas.json';
 const JUNTAS = JUNTAS0 as { ids: string[]; a: number[]; b: number[] }[];
 
 /** Suelos elevados propios del pueblo: se registran antes que nada. */
-export function suelosPropios(d: Datos) { sueloIglesia(d); preparaPlaza(d); }
+export function suelosPropios(d: Datos) { suelosErmitas(d); sueloIglesia(d); preparaPlaza(d); }
 
 let pendiente: (() => void) | null = null;
 /** Cables, farolas, placas y contenedores: se dibujan detrás de las fachadas, para conocer sus huecos. Lo llama mallaMobiliario. */
@@ -36,4 +38,4 @@ function rendijas(d: Datos, suelo: (x: number, z: number) => number, m: Malla, s
   } });
 }
 
-export function mallaPropia(d: Datos, suelo: (x: number, z: number) => number, m: Malla, segs: Segmento[]) { const K = detalles(suelo, m, segs, (x, z) => enCalle(d, x, z, 0.2)); mallaPlaza(d, m, segs); mallaBarrio(d, m, segs); mallaMarcas(K); mallaViario(d, suelo, m, segs, K); rendijas(d, suelo, m, segs); pendiente = () => { mallaCalle(d, suelo, m, segs, K); mallaMobiliarioPalo(d, suelo, m, segs, K); }; }
+export function mallaPropia(d: Datos, suelo: (x: number, z: number) => number, m: Malla, segs: Segmento[]) { const K = detalles(suelo, m, segs, (x, z) => enCalle(d, x, z, 0.2)); mallaPlaza(d, m, segs); mallaBarrio(d, m, segs); mallaMarcas(K); mallaFase2(m, suelo, segs); mallaViario(d, suelo, m, segs, K); rendijas(d, suelo, m, segs); pendiente = () => { mallaCalle(d, suelo, m, segs, K); mallaMobiliarioPalo(d, suelo, m, segs, K); }; }

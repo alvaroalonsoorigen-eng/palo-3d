@@ -12,10 +12,14 @@
 
 ## Lugares
 - Iglesia parroquial de San Martín: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#iglesia-de-san-martin
+- Crucero de Palo: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#crucero-de-palo
 - Plaza Mayor y Ayuntamiento: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#plaza-mayor
+- Fuente de la plaza: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#fuente-de-la-plaza
 - Calle San Victorián: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#calle-san-victorian
 - Ermita de San Clemente: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#ermita-de-san-clemente
-- Santuario de Bruis: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#santuario-de-bruis
+- Santuario de Nuestra Señora de Bruis: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#santuario-de-bruis
+- Ermita de Santa Brígida: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#ermita-de-santa-brigida
+- Ermita de San Pedro y Santa Bárbara: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#ermita-de-santa-barbara
 - Cuevas de Miranda: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#cuevas-de-la-miranda
 
 ## Preguntas frecuentes
@@ -32,7 +36,7 @@ Las fiestas mayores son el 15 de agosto, en honor a la Virgen de la Asunción, y
 Entra en Palo 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes andar por las calles, mirar alrededor, ver el pueblo desde el aire y elegir dónde bajar. Es gratis y no hay que instalar nada.
 
 ### ¿Qué se puede visitar en el paseo virtual?
-La plaza Mayor y el Ayuntamiento, el exterior de la iglesia de San Martín y las calles del pueblo.
+La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco.
 
 ### ¿Es una web oficial?
 No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento.
