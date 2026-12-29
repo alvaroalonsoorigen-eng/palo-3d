@@ -14,9 +14,9 @@
    "alt": "Iglesia parroquial de San Martín recreada en 3D",
    "tipo": "Church",
    "t": [
-    "Está en la parte alta del pueblo. Se levantó en la década de 1630: el contrato con el cantero Claudio Casales, de 1630, se conserva en el Archivo Histórico Provincial de Huesca. La Diputación de Huesca, en cambio, la fecha en el siglo XVI.",
+    "Está en la parte alta del pueblo. Su aspecto actual viene de una gran ampliación contratada en 1630 con el cantero Claudio Casales. De la iglesia anterior quedaron la torre y una capilla. Se cree que es la que está a los pies de la nave, con bóveda apuntada. El contrato se conserva en el Archivo Histórico Provincial de Huesca. La Diputación de Huesca, en cambio, fecha el templo en el siglo XVI.",
     "Tiene una sola nave con capillas a los lados y bóvedas de crucería en forma de estrella. La torre, de tres cuerpos, mide unos 20 metros. El pórtico, con tres arcos y el coro encima, parece bastante posterior a la iglesia. La puerta lleva grabado el año 1804.",
-    "La sacristía está pegada al lado sur de la cabecera. El dintel de su puerta lleva la fecha de 1597, anterior al contrato de la iglesia. Había otra sacristía al norte, que se quitó en la restauración de 1985 a 1990.",
+    "La sacristía está pegada al lado sur de la cabecera. El dintel de su puerta lleva la fecha de 1597: según el blog Historias de Palo, es de una sacristía anterior y se aprovechó en la obra. Había otra sacristía al norte, que se quitó en la restauración de 1985 a 1990.",
     "En el paseo en 3D se ve por fuera."
    ],
    "corto": "San Martín"
@@ -41,7 +41,8 @@
    "tipo": "CityHall",
    "t": [
     "El Ayuntamiento está en la plaza Mayor, en el centro del pueblo. En su web figura el teléfono 974 507 038.",
-    "En la plaza está también Casa Boticario, una casa grande de cuatro plantas. Sobre su puerta hay un pequeño escudo con la fecha de 1821 y, encima, la cara de un hombre con barba tallada en piedra."
+    "En la plaza está también Casa Boticario, una casa grande de cuatro plantas. Sobre su puerta hay un pequeño escudo con la fecha de 1821 y, encima, la cara de un hombre con barba tallada en piedra.",
+    "Un pasadizo cubierto, el cobertizo, unía las dos plazas del pueblo. Era lugar de reunión de los vecinos. Un documento de 1595 cuenta que el concejo se juntaba en el cobertizo de la plaza, que podría ser el mismo. Ya no existe."
    ],
    "corto": "Plaza Mayor"
   },
@@ -52,7 +53,8 @@
    "alt": "Fuente de piedra de la plaza de Palo recreada en 3D",
    "tipo": "TouristAttraction",
    "t": [
-    "Fuente de piedra tallada del siglo XX, en la plaza del pueblo. Es redonda y maciza. En el centro se levanta un pilar cuadrado con un grifo, rematado por una media bola de piedra. Al lado hay un abrevadero, un banco corrido y un ciruelo de hoja roja."
+    "Fuente de piedra tallada del siglo XX, en la plaza del pueblo. Es redonda y maciza. En el centro se levanta un pilar cuadrado con un grifo, rematado por una media bola de piedra. Al lado hay un abrevadero, un banco corrido y un ciruelo de hoja roja.",
+    "En 1949 el pueblo tenía tres fuentes. El agua llegaba por tubería desde la fuente de Fondinero, según escribió entonces el maestro."
    ],
    "corto": "Fuente"
   },
@@ -112,7 +114,7 @@
    "tipo": "Church",
    "t": [
     "Ermita pequeña del siglo XVIII, junto a la carretera de Ligüerre de Cinca, donde acaba el término de Palo. Es de piedra, con tejado de losa y un pórtico corto delante de la puerta.",
-    "Su romería es la del 8 de mayo. El censo del patrimonio la da por perdida y el Ayuntamiento cuenta que se conserva, así que conviene preguntar antes de ir."
+    "Su romería es la del 8 de mayo, según el Ayuntamiento. El blog Historias de Palo contaba en 2015 que se seguía celebrando, pero en otra fecha. El censo del patrimonio da la ermita por perdida y el Ayuntamiento cuenta que se conserva, así que conviene preguntar antes de ir."
    ],
    "corto": "Santa Brígida"
   },
@@ -136,10 +138,22 @@
    "tipo": "Church",
    "t": [
     "Está fuera del casco, junto a un cruce de carreteras donde se tocan los términos de Palo, Morillo de Monclús y Formigales. Es un edificio largo de piedra y teja, con la fecha de 1688 en el arco de la puerta.",
-    "Los vecinos de los tres pueblos van en romería el primer domingo de septiembre. La tradición cuenta que se levantó allí para protegerlos de las plagas de langosta.",
+    "Los vecinos de los tres pueblos van en romería el primer domingo de septiembre, según el Ayuntamiento. En el siglo XVIII se hacía el 28 de agosto. La tradición cuenta que se levantó allí para protegerlos de las plagas de langosta.",
     "Todavía no está en el paseo en 3D."
    ],
    "corto": "San Agustín"
+  },
+  {
+   "id": "ermita-de-san-salvador",
+   "h": "Ermita de San Salvador",
+   "pos": "",
+   "alt": "",
+   "tipo": "LandmarksOrHistoricalBuildings",
+   "t": [
+    "Resto de una ermita pequeña de piedra, medio enterrado en una loma a unos 250 metros al este del santuario de Bruis. Está en mal estado, aunque conserva parte de la bóveda.",
+    "No se sabe cuándo se construyó. Ya aparece en la visita del obispo de Barbastro de 1624, que mandó ponerle cerradura. Todavía no está en el paseo en 3D."
+   ],
+   "corto": "San Salvador"
   },
   {
    "id": "casa-viu",
@@ -148,7 +162,8 @@
    "alt": "",
    "tipo": "LandmarksOrHistoricalBuildings",
    "t": [
-    "Casa de familia infanzona, construida entre los siglos XVI y XVII y ampliada a finales del XIX. Tiene una puerta en arco y, encima, un escudo del siglo XVIII con las armas de los Viú. Un paso cubierto la une con los edificios de enfrente.",
+    "Casa de familia infanzona, construida entre los siglos XVI y XVII y ampliada a finales del XIX. Tiene una puerta en arco y, encima, un escudo del siglo XVIII con las armas de los Viú. En el pueblo hay otra casa con escudo de familia, Casa Cavero.",
+    "Un paso elevado cruza la calle sobre un arco muy bajo y une la casa con los edificios de enfrente. Domingo de Viu pidió permiso para hacerlo el 24 de febrero de 1768 y el Ayuntamiento se lo dio ese mismo día. Quería poner al otro lado la cocina, el horno, un pozo y los corrales.",
     "Es una casa particular: se mira desde la calle."
    ],
    "corto": "Casa Viú"
@@ -164,6 +179,18 @@
     "Allí se recogieron trozos de cerámica con decoración impresa, del Neolítico, mezclados con otros que podrían ser del comienzo de la Edad del Bronce. La cueva no conserva sedimento, así que no se pudo excavar por capas."
    ],
    "corto": "Miranda"
+  },
+  {
+   "id": "mina-de-palo",
+   "h": "Mina de carbón",
+   "pos": "",
+   "alt": "",
+   "tipo": "",
+   "t": [
+    "Antigua mina al sureste del pueblo, cerca del límite con el antiguo término de Trillo. Se volvió a encontrar al limpiar y señalizar los caminos, según contó en 2019 el blog Historias de Palo. En la zona quedan restos de una caseta de piedra.",
+    "El primer intento conocido de sacar carbón en Palo fue en 1864. En 1900 se registraron otras tres concesiones y ninguna prosperó. No se sabe de cuál de esos intentos es la mina."
+   ],
+   "corto": "Mina"
   },
   {
    "id": "congosto-del-entremon",
@@ -208,7 +235,9 @@
    "alt": "",
    "tipo": "",
    "t": [
-    "El primer documento que nombra a Palo es una donación de Sancho III el Mayor, rey de Pamplona, a la catedral de Roda, entre 1017 y 1034. Desde mediados del siglo XIX se buscó carbón en su término. A partir de los años cincuenta del siglo XX perdió muchos vecinos, como tantos pueblos de Aragón."
+    "El primer documento que nombra a Palo es una donación de Sancho III el Mayor, rey de Pamplona, a la catedral de Roda, entre 1017 y 1034. El rey Ramiro II de Aragón estuvo en Palo en febrero de 1135, según el blog Historias de Palo.",
+    "En 1460 el rey Juan II vendió Palo y otros lugares a Rodrigo de Rebolledo. Con ellos se formó en 1465 la Baronía de Monclús, un señorío contra el que sus vecinos se levantaron varias veces. En 1585 volvió a la Corona.",
+    "A partir de los años cincuenta del siglo XX, y sobre todo en los sesenta, Palo perdió muchos vecinos, como tantos pueblos de Aragón."
    ],
    "corto": "Historia"
   },
@@ -332,6 +361,38 @@
   [
    "Vicente Baldellou, revista Bolskan: origen de la agricultura en el Alto Aragón (Cueva de la Miranda)",
    "https://revistas.iea.es/index.php/BLK/article/view/863"
+  ],
+  [
+   "Historias de Palo, blog de Chema Vías",
+   "https://historiasdepalo.blogspot.com/"
+  ],
+  [
+   "Historias de Palo: historia de Palo",
+   "https://historiasdepalo.blogspot.com/p/historia.html"
+  ],
+  [
+   "Historias de Palo: la construcción de la iglesia de San Martín",
+   "https://historiasdepalo.blogspot.com/2017/07/la-construccion-de-la-iglesia-de-san.html"
+  ],
+  [
+   "Historias de Palo: el paso elevado de Casa Viu",
+   "https://historiasdepalo.blogspot.com/2022/05/el-paso-elevado-de-casa-viu-de-palo.html"
+  ],
+  [
+   "Historias de Palo: la antigua ermita de San Salvador",
+   "https://historiasdepalo.blogspot.com/2015/02/la-antigua-ermita-de-san-salvador.html"
+  ],
+  [
+   "Historias de Palo: la mina de Palo",
+   "https://historiasdepalo.blogspot.com/2019/04/la-mina-de-palo.html"
+  ],
+  [
+   "Historias de Palo: Palo, 1949 (monografía del maestro Fernando Tomás)",
+   "https://historiasdepalo.blogspot.com/2018/08/palo1949.html"
+  ],
+  [
+   "Historias de Palo: la romería de San Agustín",
+   "https://historiasdepalo.blogspot.com/2015/09/la-romeria-de-san-agustin-y-sus-excesos.html"
   ],
   [
    "Wikipedia: Palo (Huesca)",

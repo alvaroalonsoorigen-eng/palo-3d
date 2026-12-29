@@ -69,6 +69,7 @@ for j in range(cas['nz']):
         if o > 12: continue
         e = max(0, min(1, (z - 41) / 4, (160 - z) / 6)); b0 = O[k] / 10 if (x, z) not in {(u, v) for u, v, _ in PLAZA} else V[k] / 10
         lo = q[2] + (b0 - q[2]) * max(0, min(1, (o - 12) / 1.5)); hi = q[2] + q[3]; hi += (b0 - hi) * max(0, min(1, o / 6))
+        if z <= 45: lo = min(lo, b0)  # bajo la plaza manda su propio suelo: si no, asoma tierra
         lo, hi = b0 + (lo - b0) * e, b0 + (hi - b0) * e; V[k] = round((hi if alto else lo) * 10)
         if o < 12: nod.append([k, round(hi * 10), round(lo * 10)])
 d['terreno']['muro'] = {'p': [v for q in MB for v in q[:2]], 'nodos': nod}
