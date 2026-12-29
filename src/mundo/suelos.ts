@@ -13,4 +13,7 @@ export const RELLENOS: number[][] = [
   [18.8, -13, 19, -22, 24.5, -28.5, 32, -23.5, 30.4, -16, 32, -11.5, 24, -7.5, 19, -5], // ensanche de la calle Baja
   [1, 114, 3.8, 116.8, 11.2, 114.5, 11, 131, 6, 130, 1.5, 122], // hormigón ante el parque infantil
   [2, 211.6, 12, 210.5, 14, 212, 14, 217.4, 1, 217], // aparcamiento de la pista
+  [-50.3, 16.7, -40.5, 13.6, -39.6, 18.6, -45, 19, -52, 18.8], // adoquín hasta la portada de 2994901 (Street View P04)
+  [-33.1, -8.4, -38.7, -16.8, -38.6, -20.7, -35.3, -20.1, -31, -12.5], // losas ante la casa blanca de La Virgen (Street View P05)
+  [38.4, -57.5, 40, -52.9, 39.6, -47.4, 42.5, -45.5, 49, -54.5, 45.6, -59], // pavimento hasta la fachada de Lavadero 1 (Street View P13)
 ];

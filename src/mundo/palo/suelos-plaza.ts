@@ -14,7 +14,7 @@ export const MURO_A: P2[] = [[-23, 5.4], [-22.3, 8], [-21.3, 13.8], [-20.3, 19.6
 const inv = (l: P2[]): T => l.map(([x, z]) => [z, x]), XB: T = [[9.87, -35.97], ...inv(MURO_B)], XA = inv(MURO_A), xB = (z: number) => perfil(XB, z), xA = (z: number) => perfil(XA, z);
 const N = -6, S = 51, FA = 25.3, FB = 42;
 /** Bordes oeste y este del suelo dibujado; donde hay casa se meten 30 cm debajo. */
-const OESTE_U: T = [[10.2, -39.6], [14, -41.5], [22, -41.5], [25.5, -40.5], [28.5, -36], [40, -29.9], [46, -27.4]], OESTE_M: T = [[-6, -32.8], [-3.3, -32.1], [8.6, -29.6], [10.2, -35.9]], OESTE_S: T = [[42, -29.1], [46, -27.4], [48, -25.2], [51, -24]];
+const OESTE_U: T = [[10.2, -39.6], [14, -41.5], [22, -41.5], [25.5, -40.5], [28.5, -36], [40, -29.9], [46, -27.4]], OESTE_M: T = [[-6, -32.8], [-3.3, -32.1], [8.6, -29.6], [10.2, -35.9]], OESTE_S: T = [[42, -29.1], [45.6, -27.1], [48.3, -25.4], [51, -23.7]];
 const ESTE_N: T = [[-6, -26.2], [-3, -25.5], [5.4, -23.4]], ESTE_D: T = [[2, -12.8], [11, -12.6], [14.5, -13.7], [24, -13.2], [26, -14.4], [39.4, -14.5]], ESTE_R: T = [[39.4, -16.7], [42.3, -15.2], [45, -13.8], [46.6, -11.5], [47.4, -11.4], [48.4, -14], [50.2, -17.4], [51, -17.2]];
 const COTA_U: T = [[17, 7.9], [22, 7.45], [28, 6.5], [34, 5.55], [39, 4.6], [43, 3.95]], COTA_M: T = [[-6, 4.9], [-3.3, 4.8], [4.7, 4.42], [8.6, 4.32], [16, 4.2], [25, 4.05], [34, 3.95], [43, 3.75], [51, 3.3]], COTA_D: T = [[4, 2.65], [10, 2.5], [15, 2.45], [20, 2.75], [25.3, 3.2], [31, 3.3], [38, 3.15], [45, 2.95], [51, 2.9]];
 const suaviza = (t: number) => { const q = Math.max(0, Math.min(1, t)); return q * q * (3 - 2 * q); };
@@ -79,6 +79,8 @@ export function mallaPlaza(d: Datos, m: Malla, segs: Segmento[]) {
   reparte(MURO_A, 5, 0.12, 0.95, (p, t, n) => mueble(p[0] + n[0] * 0.14, p[1] + n[1] * 0.14, t, media(p[1]) + 0.68, 0.8, 0.2, 0.18, '#b5583a', MAT.liso));
   reparte(MURO_B, 3, 0.2, 0.7, (p, t, n) => mueble(p[0] + n[0] * 0.14, p[1] + n[1] * 0.14, t, alta(p[1]) + 0.78, 0.8, 0.2, 0.18, '#b5583a', MAT.liso));
   reparte(MURO_A, 4, 0.1, 0.9, (p, t, n) => { const x = p[0] - n[0] * 0.7, z = p[1] - n[1] * 0.7, y = media(p[1]); mueble(x, z, t, y + 0.42, 1.7, 0.36, 0.05, '#26282a', MAT.metal); for (const s of [-0.65, 0.65]) mueble(x + t[0] * s, z + t[1] * s, t, y, 0.05, 0.3, 0.42, '#26282a', MAT.metal); });
+  // ---- Umbral de hormigón ante la portada de La Iglesia 1 (2994901), visto en Street View: salva el desnivel del adoquín bajo la puerta ----
+  { const top = alturaTerreno(d, -43.8, 15) + 0.17; mueble(-43, 14.66, [0.966, -0.26], top - 0.5, 2.1, 0.55, 0.5, '#98928a', MAT.hormigon); }
   // ---- Parque de la fuente: suelo y muro de mampostería sobre la calle Baja ----
   m.con(MAT.hormigon, () => { const c = PARQUE.reduce((o, p) => [o[0] + p[0] / PARQUE.length, o[1] + p[1] / PARQUE.length] as P2, [0, 0] as P2); PARQUE.forEach((a, k) => { const b = PARQUE[(k + 1) % PARQUE.length]; m.tri([c[0], ALTO_P, c[1]], [a[0], ALTO_P, a[1]], [b[0], ALTO_P, b[1]], '#8f897c', ARRIBA); }); });
   murete(m, segs, [...MURO_P, [-3, -7.5], [-9, -7.5], [-12.8, -4]], (q) => alturaTerreno(d, q.p[0] + q.n[0] * 0.4, q.p[1] + q.n[1] * 0.4), () => ALTO_P + 0.12, 0.4, '#a8906f', 2, '#8f8674', () => ALTO_P); baranda(m, segs, MURO_P, () => ALTO_P + 0.16, 0.85);
