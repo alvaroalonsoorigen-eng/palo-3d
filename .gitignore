@@ -1,0 +1,8 @@
+.DS_Store
+node_modules
+dist/
+data/raw/
+__pycache__/
+*.tsbuildinfo
+versiones/
+Palo 3D.html

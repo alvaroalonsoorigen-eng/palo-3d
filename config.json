@@ -1,0 +1,19 @@
+{
+  "nombre": "Palo",
+  "casco": {
+    "sur": 42.3184,
+    "norte": 42.328,
+    "oeste": 0.2375,
+    "este": 0.2505
+  },
+  "entorno": {
+    "sur": 42.2872,
+    "norte": 42.3592,
+    "oeste": 0.196,
+    "este": 0.292
+  },
+  "origen": {
+    "lat": 42.3232,
+    "lon": 0.244
+  }
+}

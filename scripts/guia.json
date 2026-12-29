@@ -1,0 +1,195 @@
+{
+ "nombre": "Palo",
+ "clave": "palo-3d",
+ "color": "#7a5a3a",
+ "carpeta": "que-ver-en-palo",
+ "titulo": "Qué ver en Palo (Huesca): guía con paseo virtual en 3D",
+ "descripcion": "Qué ver en Palo, pueblo del Sobrarbe (Huesca): iglesia de San Martín, ermita de San Clemente, santuario de Bruis, fiestas y paseo en 3D.",
+ "entradilla": "Palo es un pueblo de la comarca del Sobrarbe, en la provincia de Huesca, cerca del embalse de Mediano y del estrecho de Entremón. Estos son sus lugares principales. Los que tienen enlace te dejan delante, en el paseo en 3D, desde el móvil o el ordenador.",
+ "lugares": [
+  {
+   "id": "iglesia-de-san-martin",
+   "h": "Iglesia parroquial de San Martín",
+   "pos": "-93,27,0&yaw=73&pitch=14",
+   "alt": "Iglesia parroquial de San Martín recreado en 3D",
+   "tipo": "Church",
+   "t": [
+    "Es la iglesia parroquial de Palo. La Diputación de Huesca la fecha en el siglo XVI e indica que ha sido rehabilitada; otras fuentes la sitúan entre los siglos XVI y XVII."
+   ],
+   "corto": "San Martín"
+  },
+  {
+   "id": "plaza-mayor",
+   "h": "Plaza Mayor y Ayuntamiento",
+   "pos": "-24,16,0&yaw=53&pitch=8",
+   "alt": "Plaza Mayor y Ayuntamiento recreado en 3D",
+   "tipo": "CityHall",
+   "t": [
+    "El Ayuntamiento está en la plaza Mayor, en el centro del pueblo. Su teléfono es el 974 507 052."
+   ],
+   "corto": "Plaza Mayor"
+  },
+  {
+   "id": "calle-san-victorian",
+   "h": "Calle San Victorián",
+   "pos": "-29,-24,0&yaw=5&pitch=4",
+   "alt": "Calle San Victorián recreado en 3D",
+   "tipo": "TouristAttraction",
+   "t": [
+    "Sube desde la plaza hacia la parte norte del casco."
+   ],
+   "corto": "San Victorián"
+  },
+  {
+   "id": "ermita-de-san-clemente",
+   "h": "Ermita de San Clemente",
+   "pos": "",
+   "alt": "Ermita de San Clemente recreado en 3D",
+   "tipo": "Church",
+   "t": [
+    "Ermita románica del siglo XI, la construcción más antigua del municipio. La Diputación de Huesca la atribuye a maestros lombardos."
+   ],
+   "corto": "San Clemente"
+  },
+  {
+   "id": "santuario-de-bruis",
+   "h": "Santuario de Bruis",
+   "pos": "",
+   "alt": "Santuario de Bruis recreado en 3D",
+   "tipo": "Church",
+   "t": [
+    "Obra del siglo XVI, en las inmediaciones de Palo."
+   ],
+   "corto": "Bruis"
+  },
+  {
+   "id": "cuevas-de-la-miranda",
+   "h": "Cuevas de Miranda",
+   "pos": "",
+   "alt": "Cuevas de Miranda recreado en 3D",
+   "tipo": "TouristAttraction",
+   "t": [
+    "En ellas se han encontrado restos de un asentamiento neolítico, según la Diputación de Huesca."
+   ],
+   "corto": "Miranda"
+  }
+ ],
+ "preguntas": [
+  [
+   "¿Dónde está Palo?",
+   "En la provincia de Huesca (Aragón), en la comarca del Sobrarbe, a unos 140 km de Huesca. El código postal es 22337."
+  ],
+  [
+   "¿Cuántos habitantes tiene Palo?",
+   "29 habitantes a 1 de enero de 2026, según el INE (Instituto Nacional de Estadística)."
+  ],
+  [
+   "¿Cuándo son las fiestas de Palo?",
+   "Las fiestas mayores son el 15 de agosto, en honor a la Virgen de la Asunción, y las menores el 23 de abril, por San Jorge, según la Diputación de Huesca."
+  ],
+  [
+   "¿Cómo se ve Palo en 3D?",
+   "Entra en Palo 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes andar por las calles, mirar alrededor, ver el pueblo desde el aire y elegir dónde bajar. Es gratis y no hay que instalar nada."
+  ],
+  [
+   "¿Qué se puede visitar en el paseo virtual?",
+   "La plaza Mayor y el Ayuntamiento, el exterior de la iglesia de San Martín y las calles del pueblo."
+  ],
+  [
+   "¿Es una web oficial?",
+   "No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento."
+  ]
+ ],
+ "fuentes": [
+  [
+   "Diputación Provincial de Huesca: Palo",
+   "https://www.dphuesca.es/municipios/-/asset_publisher/1MqCjfRbkjQT/content/id/360222"
+  ],
+  [
+   "Wikipedia: Palo (Huesca)",
+   "https://es.wikipedia.org/wiki/Palo_(Huesca)"
+  ],
+  [
+   "INE: población por municipio, 1 de enero de 2026",
+   "https://www.ine.es/jaxiT3/Tabla.htm?t=2875"
+  ]
+ ],
+ "geo": [
+  42.3232,
+  0.244
+ ],
+ "region": "Huesca",
+ "mismo": [
+  "https://es.wikipedia.org/wiki/Palo_(Huesca)",
+  "https://www.wikidata.org/wiki/Q1995192"
+ ],
+ "datos": [
+  [
+   "Habitantes",
+   "29"
+  ],
+  [
+   "Altitud",
+   "739 m"
+  ],
+  [
+   "Fiestas",
+   "15 de agosto"
+  ],
+  [
+   "Desde Huesca",
+   "140 km"
+  ]
+ ],
+ "comarca": "Sobrarbe, Huesca",
+ "autor": {
+  "@type": "Person",
+  "@id": "https://alvaroalonsoorigen-eng.github.io/#alvaro-alonso",
+  "name": "Álvaro Alonso Candial",
+  "url": "https://www.linkedin.com/in/alvaroalonso227",
+  "sameAs": [
+   "https://www.linkedin.com/in/alvaroalonso227",
+   "https://github.com/alvaroalonsoorigen-eng"
+  ]
+ },
+ "proyecto": {
+  "id": "palo-en-3d",
+  "h": "Palo en 3D: así es el paseo virtual",
+  "t": [
+   "Palo 3D es un paseo virtual gratuito por Palo (Huesca). Se recorre a pie, a la altura de los ojos, o se ve desde el aire, en el navegador del móvil o del ordenador y sin instalar nada.",
+   "Las plantas de los edificios son las del Catastro, y las alturas y el relieve salen del Instituto Geográfico Nacional. Es una primera versión: las fachadas son orientativas y se irán detallando."
+  ],
+  "ficha": [
+   [
+    "Qué es",
+    "Recreación en 3D del pueblo, para recorrer a pie"
+   ],
+   [
+    "Precio",
+    "Gratis, sin registro"
+   ],
+   [
+    "Funciona en",
+    "Navegador de móvil, tableta y ordenador"
+   ],
+   [
+    "Publicado",
+    "29 de diciembre de 2026"
+   ],
+   [
+    "Autor",
+    "Álvaro Alonso Candial"
+   ],
+   [
+    "Datos",
+    "Catastro, Instituto Geográfico Nacional y OpenStreetMap"
+   ]
+  ]
+ },
+ "seo": {
+  "titulo": "Palo en 3D: paseo virtual por el pueblo (Huesca)",
+  "h1": "Palo en 3D: un paseo virtual por el pueblo, en Huesca",
+  "descripcion": "Palo en 3D: pasea a pie por este pueblo del Sobrarbe (Huesca) desde el móvil o el ordenador, con su iglesia y su plaza Mayor. Gratis y sin instalar.",
+  "publicado": "2026-12-29"
+ }
+}
