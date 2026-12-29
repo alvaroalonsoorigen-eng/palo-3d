@@ -82,6 +82,19 @@
    "corto": "Lavadero"
   },
   {
+   "id": "casa-viu",
+   "h": "Casa Viú",
+   "pos": "20.2,-20.8,0&yaw=27&pitch=10",
+   "alt": "Casa Viú y su paso elevado sobre la calle, recreados en 3D",
+   "tipo": "LandmarksOrHistoricalBuildings",
+   "t": [
+    "Está en la calle La Meca. Es una casa de familia infanzona, construida entre los siglos XVI y XVII y ampliada a finales del XIX. Tiene una puerta en arco y, encima, un escudo del siglo XVIII con las armas de los Viú. En el pueblo hay otra casa con escudo de familia, Casa Cavero.",
+    "Un paso elevado cruza la calle sobre un arco muy bajo y une la casa con los edificios de enfrente. Domingo de Viu pidió permiso para hacerlo el 24 de febrero de 1768 y el Ayuntamiento se lo dio ese mismo día. Quería poner al otro lado la cocina, el horno, un pozo y los corrales.",
+    "Es una casa particular: se mira desde la calle."
+   ],
+   "corto": "Casa Viú"
+  },
+  {
    "id": "ermita-de-san-clemente",
    "h": "Ermita de San Clemente",
    "pos": "-577,-112,0&yaw=-45&pitch=10",
@@ -154,19 +167,6 @@
     "No se sabe cuándo se construyó. Ya aparece en la visita del obispo de Barbastro de 1624, que mandó ponerle cerradura. Todavía no está en el paseo en 3D."
    ],
    "corto": "San Salvador"
-  },
-  {
-   "id": "casa-viu",
-   "h": "Casa Viú",
-   "pos": "",
-   "alt": "",
-   "tipo": "LandmarksOrHistoricalBuildings",
-   "t": [
-    "Casa de familia infanzona, construida entre los siglos XVI y XVII y ampliada a finales del XIX. Tiene una puerta en arco y, encima, un escudo del siglo XVIII con las armas de los Viú. En el pueblo hay otra casa con escudo de familia, Casa Cavero.",
-    "Un paso elevado cruza la calle sobre un arco muy bajo y une la casa con los edificios de enfrente. Domingo de Viu pidió permiso para hacerlo el 24 de febrero de 1768 y el Ayuntamiento se lo dio ese mismo día. Quería poner al otro lado la cocina, el horno, un pozo y los corrales.",
-    "Es una casa particular: se mira desde la calle."
-   ],
-   "corto": "Casa Viú"
   },
   {
    "id": "cuevas-de-la-miranda",

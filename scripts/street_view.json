@@ -1309,7 +1309,7 @@
    13.3,
    -37
   ],
-  "h": "V@3.09:1.43::5.44:6.86 V@6.25:1.41::5.46:6.81 V@10.29:1.78::5.52:6.90 V@14.17:1.53::5.37:6.75 B@3.47:1.80:2.76:2.66:4.73 V@6.84:1.34::3.27:4.62 V@11.08:1.36::3.22:4.63 N@1.76:0.58::1.33:2.11 A@5.85:1.65::0.00:2.50",
+  "h": "V@3.09:1.43::5.44:6.86 V@6.25:1.41::5.46:6.81 V@10.29:1.78::5.52:6.90 V@14.17:1.53::5.37:6.75 B@2.75:1.1:2.76:2.66:4.73 V@6.84:1.34::3.27:4.62 V@11.08:1.36::3.22:4.63 N@1.5:0.58::1.33:2.11",
   "m": "m",
   "c": "#9c8a69",
   "k": "#6e4526",
@@ -1318,7 +1318,7 @@
   "np": 1,
   "al": "madera",
   "at": 8.0,
-  "n": "Foto del Catastro, La Meca 2 (parcela 08): mampostería, puerta de arco y dos filas de ventanas",
+  "n": "Casa Viú, La Meca 2 (parcela 08): foto del Catastro, Street View de abril de 2025 y fotos de 2021 del blog Historias de Palo. La portada, el escudo y el paso elevado se modelan en norte.ts",
   "otras": [
    {
     "frente": [
@@ -1552,7 +1552,27 @@
   "c": "#ab976f",
   "k": "#5a4636",
   "h": "_",
-  "n": "sin foto: paredes sin huecos"
+  "n": "sin foto: paredes sin huecos",
+  "otras": [
+   {
+    "frente": [
+     11.1,
+     -39.3,
+     15,
+     -37.7
+    ],
+    "h": "P@1.75:1.05::0:2.1",
+    "m": "r",
+    "m2": "r",
+    "c": "#e9e6df",
+    "c2": "#e9e6df",
+    "k": "#4a2c20",
+    "n": "Frente blanco al fondo del paso, con puerta oscura (Street View y foto de 2021)",
+    "z": 1,
+    "zc": "#6f7378",
+    "zh": 0.85
+   }
+  ]
  },
  "3095602BG7829N_part3": {
   "m": "r",
@@ -1580,42 +1600,18 @@
  },
  "3095603BG7829N_part1": {
   "frente": [
-   35,
-   -39.1,
-   35.6,
-   -42.1
+   18,
+   -31.2,
+   19.9,
+   -25.8
   ],
-  "h": "N@2.36:1.06::4.48:5.24",
+  "h": "P@4.45:1.40::0:2.05",
   "m": "m",
   "c": "#8f8064",
   "k": "#5a4636",
   "al": "",
-  "at": 5.4,
-  "n": "Foto del Catastro, calle Baja 5: mampostería y cobertizo",
-  "otras": [
-   {
-    "frente": [
-     19.9,
-     -25.8,
-     24.7,
-     -26.9
-    ],
-    "h": "N@2.49:1.40::2.88:3.14 V@2.58:0.86::2.04:2.74",
-    "kp": "#4fae98",
-    "np": ""
-   },
-   {
-    "frente": [
-     18,
-     -31.2,
-     19.9,
-     -25.8
-    ],
-    "h": "P@4.45:1.90::0:2.05",
-    "k": "#3d2b20",
-    "n": "Portón con dintel de madera, junto a la placa"
-   }
-  ]
+  "at": 4.8,
+  "n": "Edificio auxiliar de Casa Viú: se modela a mano (norte.ts)"
  },
  "3095603BG7829N_part2": {
   "m": "H",
