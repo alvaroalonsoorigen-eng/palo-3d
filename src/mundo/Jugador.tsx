@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import type { DirectionalLight } from 'three';
 import { alturaSuelo, dentro, type Datos } from '../datos';
-import { LUGARES, URL_, entrada, getUi, setUi } from '../entrada';
+import { LUGARES, URL_, entrada, getUi, setUi, type Lugar } from '../entrada';
 import { PUEBLO } from '../pueblo';
 import type { Paredes } from './colision';
 
@@ -82,6 +82,22 @@ function lugar(d: Datos, x: number, z: number): string {
   return mejor;
 }
 
+type Vuelo = { l: Lugar; s: number; T: number; x0: number; z0: number; y0: number; x1: number; z1: number; y1: number; yaw0: number; rumbo: number; yaw1: number; pitch0: number; pitch1: number; joroba: number; alto: number };
+const suave = (t: number) => { const s = Math.max(0, Math.min(1, t)); return s * s * (3 - 2 * s); };
+/** Lleva un ángulo a la vuelta más cercana de otro, para girar siempre por el lado corto. */
+const junto = (a: number, b: number) => a + Math.round((b - a) / (2 * Math.PI)) * 2 * Math.PI;
+
+/** Vuelo en arco hasta un lugar: pasa siempre por encima de los montes y acaba mirándolo de frente. */
+function trazar(d: Datos, l: Lugar, p: { x: number; z: number; y: number }): Vuelo {
+  const g = Math.PI / 180, yaw = l.yaw * g, atras = l.panorama ? 0 : 48, alto = l.panorama ? VUELO : 38;
+  const x1 = l.x + Math.sin(yaw) * atras, z1 = l.z + Math.cos(yaw) * atras, lejos = Math.hypot(x1 - p.x, z1 - p.z);
+  const y1 = Math.max(alturaSuelo(d, x1, z1), l.panorama ? -1e9 : alturaSuelo(d, l.x, l.z)) + OJOS + alto;
+  let joroba = Math.min(40, lejos * 0.1);
+  for (let k = 2; k < 39; k++) { const s = k / 40, y = p.y + (y1 - p.y) * s; joroba = Math.max(joroba, (alturaSuelo(d, p.x + (x1 - p.x) * s, p.z + (z1 - p.z) * s) + 45 - y) / (4 * s * (1 - s))); }
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, rumbo = junto(Math.atan2(-(x1 - p.x), -(z1 - p.z)), entrada.yaw);
+  return { l, s: 0, T: quieto ? 0.01 : Math.max(2.5, Math.min(9, lejos / 240)), x0: p.x, z0: p.z, y0: p.y, x1, z1, y1, yaw0: entrada.yaw, rumbo: lejos < 60 ? entrada.yaw : rumbo, yaw1: junto(yaw, lejos < 60 ? entrada.yaw : rumbo), pitch0: entrada.pitch, pitch1: l.panorama ? -0.28 : -0.62, joroba: Math.min(joroba, 500), alto };
+}
+
 export function Jugador({ datos, paredes, libre, sol }: {
   datos: Datos; paredes: Paredes; libre: (x: number, z: number) => [number, number];
   sol: React.RefObject<DirectionalLight | null>;
@@ -89,7 +105,7 @@ export function Jugador({ datos, paredes, libre, sol }: {
   const { camera, gl } = useThree();
   const sombra = useRef('');
   const pos = useRef({ x: 0, z: 0, y: 0, vuelo: 0, v: 0 });
-  const aterrizar = useRef(false);
+  const aterrizar = useRef(false), vuelo = useRef<Vuelo | null>(null), altura = useRef(VUELO);
   const reloj = useRef(0), rotulado = useRef([1e9, 0]);
   const limites = useMemo(() => {
     const c = datos.casco;
@@ -122,6 +138,8 @@ export function Jugador({ datos, paredes, libre, sol }: {
       let lado = (t.has('KeyD') || t.has('ArrowRight') ? 1 : 0) - (t.has('KeyA') || t.has('ArrowLeft') ? 1 : 0);
       fwd -= entrada.joyY; lado += entrada.joyX;
       const n = Math.hypot(fwd, lado);
+      // Tocar los mandos corta el vuelo y devuelve la altura de siempre.
+      if (n > 0.01) { vuelo.current = null; entrada.volando = entrada.sobre = null; altura.current = VUELO; }
       if (n > 1) { fwd /= n; lado /= n; }
       const joy = Math.hypot(entrada.joyX, entrada.joyY);
       const prisa = t.has('ShiftLeft') || t.has('ShiftRight') || joy > 0.92;
@@ -139,13 +157,25 @@ export function Jugador({ datos, paredes, libre, sol }: {
         p.z = Math.max(limites.z0, Math.min(limites.z1, p.z));
       }
     }
-    const vueloObj = entrada.aereo ? VUELO : (URL_.has('pos') ? p.vuelo : 0);
+    if (!entrada.aereo) { vuelo.current = null; altura.current = VUELO; }
+    else if (entrada.volar) { vuelo.current = trazar(datos, entrada.volar, p); entrada.volando = entrada.volar; entrada.volar = entrada.sobre = null; }
+    const w = vuelo.current;
+    if (w) {
+      w.s = Math.min(1, w.s + dt / w.T);
+      const s = suave(w.s);
+      p.x = w.x0 + (w.x1 - w.x0) * s; p.z = w.z0 + (w.z1 - w.z0) * s; p.y = w.y0 + (w.y1 - w.y0) * s + w.joroba * 4 * s * (1 - s);
+      p.v = p.y - alturaSuelo(datos, p.x, p.z) - OJOS;
+      entrada.yaw = w.yaw0 + (w.rumbo - w.yaw0) * suave(w.s / 0.3) + (w.yaw1 - w.rumbo) * suave((w.s - 0.62) / 0.38);
+      entrada.pitch = w.pitch0 + (-0.32 - w.pitch0) * suave(w.s / 0.3) + (w.pitch1 + 0.32) * suave((w.s - 0.62) / 0.38);
+      if (w.s >= 1) { altura.current = p.v; entrada.sobre = w.l; entrada.volando = null; vuelo.current = null; }
+    }
+    const vueloObj = entrada.aereo ? altura.current : (URL_.has('pos') ? p.vuelo : 0);
     if (!entrada.aereo && aterrizar.current) { [p.x, p.z] = libre(p.x, p.z); aterrizar.current = false; }
     if (entrada.aereo) aterrizar.current = true;
-    p.v += (vueloObj - p.v) * Math.min(1, dt * 2.5);
+    if (!w) p.v += (vueloObj - p.v) * Math.min(1, dt * 2.5);
     entrada.x = p.x; entrada.z = p.z;
     const objetivo = alturaSuelo(datos, p.x, p.z) + OJOS + p.v;
-    p.y += (objetivo - p.y) * Math.min(1, dt * (p.v > 2 ? 30 : 12));
+    if (!w) p.y += (objetivo - p.y) * Math.min(1, dt * (p.v > 2 ? 30 : 12));
     camera.position.set(p.x, p.y, p.z);
     camera.rotation.set(entrada.pitch, entrada.yaw, 0);
     // Desde el aire no hay nada a menos de un metro: con el plano cercano más lejos, los suelos casi coplanares no parpadean.

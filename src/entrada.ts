@@ -19,10 +19,17 @@ function esTactil() {
 }
 export const TACTIL = esTactil();
 
-export type Lugar = { nombre: string; que: string; x: number; z: number; yaw: number; pitch: number };
+/** panorama: sitio que se mira a lo lejos; al volar hasta él no se retrocede ni se baja. */
+export type Lugar = { nombre: string; que: string; x: number; z: number; yaw: number; pitch: number; panorama?: boolean };
 export const LUGARES: Lugar[] = PUEBLO.lugares;
+/** Lugares fuera del plano del pueblo: desde el cielo se llega a ellos con una flecha. */
+export const LEJANOS: Lugar[] = LUGARES.filter((l) => Math.hypot(l.x, l.z) > 400), PUEBLO_LUGAR: Lugar = LUGARES[0];
+export function volarA(l: Lugar) {
+  if (!entrada.aereo) return;
+  entrada.volar = l; // el ratón se queda suelto para poder pulsar la siguiente flecha
+}
 export function irA(l: Lugar) {
-  entrada.ir = l;
+  entrada.ir = l; entrada.sobre = null;
   if (entrada.aereo) alternarAereo();
   setUi({ mapa: false, menu: false });
 }
@@ -40,6 +47,8 @@ export const entrada = {
   x: 0, z: 0,
   /** Sitio al que saltar en el próximo fotograma. */
   ir: null as Lugar | null,
+  /** Sitio al que se acaba de pedir volar, sitio hacia el que se vuela y sitio sobre el que se ha llegado. */
+  volar: null as Lugar | null, volando: null as Lugar | null, sobre: null as Lugar | null,
 };
 
 /** Preferencias que se recuerdan entre visitas (si el navegador lo permite). */
@@ -93,6 +102,7 @@ addEventListener('keydown', (e) => {
   if (t?.tagName === 'TEXTAREA' || t?.tagName === 'INPUT') return;
   if (MOVIMIENTO.has(e.code)) { entrada.teclas.add(e.code); e.preventDefault(); }
   if (e.code === 'KeyV' && !e.repeat) alternarAereo();
+  if (entrada.aereo && /^Digit[1-9]$/.test(e.code) && !e.repeat && !ventanaAbierta()) { const l = [...LEJANOS, PUEBLO_LUGAR][+e.code.slice(5) - 1]; if (l) volarA(l); }
   if (e.code === 'KeyM' && !e.repeat) { const si = !ui.mapa; setUi({ mapa: si, menu: false }); if (si) document.exitPointerLock?.(); else capturarRaton(); }
   if (e.code === 'KeyR' && !e.repeat) alternarRapido();
   if (e.code === 'KeyL' && !e.repeat && ui.dentro) abrirMenu(!ui.menu);
@@ -125,7 +135,12 @@ export function alternarRapido() {
 export function alternarAereo() {
   entrada.aereo = !entrada.aereo;
   if (entrada.aereo) entrada.pitch = Math.min(entrada.pitch, -0.55);
-  else entrada.pitch = Math.max(entrada.pitch, -0.2);
+  else {
+    entrada.pitch = Math.max(entrada.pitch, -0.2);
+    // Al bajar justo después de un vuelo, se aterriza delante del sitio, no en mitad del monte.
+    if (entrada.sobre) entrada.ir = entrada.sobre;
+  }
+  entrada.volar = entrada.volando = entrada.sobre = null;
   setUi({ aereo: entrada.aereo });
 }
 addEventListener('keyup', (e) => entrada.teclas.delete(e.code));

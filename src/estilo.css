@@ -154,3 +154,19 @@ kbd { font: 600 12px/1 ui-monospace, Menlo, monospace; display: inline-block; pa
 
 /* Salto a un sitio que aún está bajando. */
 .llegando { position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; background: #c3d0dc; color: #2a2623; font-size: 1.15rem; font-weight: 600; pointer-events: none; transition: opacity .25s; }
+
+/* Flechas del cielo: a la izquierda, lejos del mando. */
+.flechas { position: fixed; left: var(--izq); bottom: calc(var(--aba) + 8px); z-index: 8; display: grid; gap: 6px; justify-items: start; }
+.flechas button { min-height: 40px; display: flex; align-items: center; gap: 9px; padding: 4px 12px 4px 9px; border: 0; border-radius: 8px; background: rgba(251, 248, 243, 0.94); color: var(--tinta); font: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
+.flechas button[hidden] { display: none; }
+.flechas button:hover { background: #fff; }
+.flechas button[data-volando] { background: var(--gules); color: #fff; }
+.flechas button:focus-visible { outline: 3px solid var(--gules); outline-offset: 2px; }
+.flechas svg { width: 20px; height: 20px; flex: none; fill: var(--gules); }
+.flechas button[data-volando] svg { fill: #fff; }
+.flechas small { font-size: 12px; font-weight: 500; opacity: 0.78; white-space: nowrap; }
+.ampliada .flechas { transform: scale(var(--f)); transform-origin: left bottom; }
+/* En móvil los créditos van abajo a la izquierda: las flechas se apoyan encima. */
+.con-dedos .flechas { bottom: calc(var(--aba) + 30px * var(--f, 1)); }
+@media (max-width: 640px) { .flechas button { font-size: 12px; gap: 5px; padding: 4px 8px 4px 6px; } .flechas small { font-size: 11px; } .flechas { max-width: calc(100vw - var(--joy, 112px) - 52px); } }
+@media (max-height: 480px) { .flechas { grid-template-columns: auto auto; gap: 5px; } .flechas button { font-size: 12.5px; } }

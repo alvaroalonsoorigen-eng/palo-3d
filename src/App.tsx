@@ -5,6 +5,7 @@ import { LUGARES, type Lugar, SENS_RATON, TACTIL, URL_, abrirAyuda, abrirMenu, a
 import type { Pueblo } from './mundo/cocido';
 import type { Materiales } from './mundo/aparejo';
 import { Mapa } from './ui/Mapa';
+import { Flechas } from './ui/Flechas';
 import { PUEBLO } from './pueblo';
 import { insiste } from './baja';
 import escudo from './escudo.webp?inline';
@@ -36,6 +37,7 @@ export default function App() {
       {tactil ? <MandosTactiles /> : <RatonEscritorio />}
       <Rotulo />
       {datos && <Mapa datos={datos} />}
+      {datos && <Flechas />}
       {datos && <Creditos texto={datos.attribution.texto} />}
       <Menu />
       <ComoJugar />
@@ -129,14 +131,14 @@ function ComoJugar() {
     ['Andar', 'Usa el mando redondo de abajo a la derecha. Cuanto más lo empujes, más rápido.'],
     ['Mirar', 'Arrastra el dedo por cualquier otra parte de la pantalla para girar la vista.'],
     ['Lugares', `Salta directamente a ${PUEBLO.saltos}.`],
-    ['Vista aérea', 'Sube por encima de los tejados. Pulsa «Bajar» para volver a la calle.'],
+    ['Vista aérea', 'Sube por encima de los tejados. Pulsa una flecha para volar a un sitio lejano y «Bajar» para volver al suelo.'],
     ['Ir rápido', 'Recorre el pueblo a más velocidad.'],
     ['Mapa', 'Toca el círculo para verlo entero.'],
   ] : [
     ['Andar', 'Teclas W, A, S, D o flechas. Con Mayús, corres.'],
     ['Mirar', 'Mueve el ratón. Con Esc lo sueltas.'],
     ['Lugares', `Tecla L: salta a ${PUEBLO.saltos}.`],
-    ['Vista aérea', 'Tecla V: sube por encima de los tejados y vuelve a bajar.'],
+    ['Vista aérea', 'Tecla V: sube por encima de los tejados. Con las flechas numeradas (1, 2, 3...) vuelas a los sitios lejanos.'],
     ['Ir rápido', 'Tecla R: recorre el pueblo a más velocidad.'],
     ['Mapa', 'Tecla M: lo abre entero.'],
   ];
