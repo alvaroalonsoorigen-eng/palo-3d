@@ -7,7 +7,7 @@ import type { Segmento } from '../edificios';
 import { al, ARRIBA, arco, cuadro, obra, type P2, Plano, TABLON, tono } from '../obra';
 import { CAL, faldon, lima, TEJA_B, TEJAS, Y0 } from './iglesia';
 
-const AMARILLO = '#e2c799', ROJO = '#8f5c60', FILO = '#74404a', PELADO = '#c4b7a3', PELADO_B = '#aea08c', MADERA = '#59413a', LILA = '#9b8e9e', PIEDRA_G = '#a39c8c', BANCO = '#a7a8a6';
+const AMARILLO = '#e0cda9', ROJO = '#a88482', FILO = '#94706f', PELADO = '#c4b7a3', PELADO_B = '#aea08c', MADERA = '#59413a', LILA = '#b3a6a4', PIEDRA_G = '#a39c8c', BANCO = '#a7a8a6';
 
 export function mallaPorticoIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) => number): Segmento[] {
   const seg: Segmento[] = [], O = obra(m, d), xz = (v: V3): P2 => [v[0], v[2]], pl = (a: P2, b: P2) => new Plano(a, b, 0, Math.min(suelo(...a), suelo(...b)));

@@ -11,7 +11,7 @@ import { teja } from '../carpinteria';
 import { al, APLANTILLADO, ARRIBA, arco, cuadro, HIERRO, LABRADA, obra, type P2, Plano, tono, torno, tubo, vano } from '../obra';
 
 export const TEJAS = ['#b89a78', '#c2a684', '#a98a6b', '#b48c68', '#c9b08e'], TEJA_B = '#a5876a';
-export const PIEDRA = '#b3a487', PIEDRA_B = '#bbad92', PIEDRA_O = '#9d9282', LAJA = '#8d8576', LILA = '#a3939d', AMARILLO = '#dcc887', CAL = '#e6dfd4', ROJO = '#b0696a', NOGAL = '#5f3a28', BRONCE = '#4d5a4c', OSCURO = '#2b2622';
+export const PIEDRA = '#b3a487', PIEDRA_B = '#bbad92', PIEDRA_O = '#9d9282', LAJA = '#8d8576', LILA = '#b3a6a4', AMARILLO = '#dcc887', CAL = '#e6dfd4', ROJO = '#a88482', NOGAL = '#5f3a28', BRONCE = '#4d5a4c', OSCURO = '#2b2622';
 /** Cota de la explanada. */
 export const Y0 = 22;
 
