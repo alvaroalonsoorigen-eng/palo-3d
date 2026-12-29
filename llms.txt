@@ -1,0 +1,38 @@
+# Palo 3D (Palo en 3D)
+
+> Paseo virtual gratuito en 3D por Palo (Sobrarbe, Huesca, España). Se recorre a pie o se ve desde el aire, en el navegador del móvil o del ordenador, sin instalar nada.
+
+- Autor: Álvaro Alonso Candial. Proyecto personal, no oficial.
+- Publicado: 29 de diciembre de 2026. Última revisión: 29 de diciembre de 2026.
+- Datos: Catastro, Instituto Geográfico Nacional y OpenStreetMap. Las fachadas son orientativas.
+
+## Páginas
+- [Paseo en 3D](https://alvaroalonsoorigen-eng.github.io/palo-3d/): entrada al pueblo
+- [Qué ver en Palo](https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/): guía con plano, fichas, preguntas y fuentes
+
+## Lugares
+- Iglesia parroquial de San Martín: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#iglesia-de-san-martin
+- Plaza Mayor y Ayuntamiento: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#plaza-mayor
+- Calle San Victorián: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#calle-san-victorian
+- Ermita de San Clemente: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#ermita-de-san-clemente
+- Santuario de Bruis: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#santuario-de-bruis
+- Cuevas de Miranda: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#cuevas-de-la-miranda
+
+## Preguntas frecuentes
+### ¿Dónde está Palo?
+En la provincia de Huesca (Aragón), en la comarca del Sobrarbe, a unos 140 km de Huesca. El código postal es 22337.
+
+### ¿Cuántos habitantes tiene Palo?
+29 habitantes a 1 de enero de 2026, según el INE (Instituto Nacional de Estadística).
+
+### ¿Cuándo son las fiestas de Palo?
+Las fiestas mayores son el 15 de agosto, en honor a la Virgen de la Asunción, y las menores el 23 de abril, por San Jorge, según la Diputación de Huesca.
+
+### ¿Cómo se ve Palo en 3D?
+Entra en Palo 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes andar por las calles, mirar alrededor, ver el pueblo desde el aire y elegir dónde bajar. Es gratis y no hay que instalar nada.
+
+### ¿Qué se puede visitar en el paseo virtual?
+La plaza Mayor y el Ayuntamiento, el exterior de la iglesia de San Martín y las calles del pueblo.
+
+### ¿Es una web oficial?
+No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. Para horarios y visitas, consulta con el Ayuntamiento.
