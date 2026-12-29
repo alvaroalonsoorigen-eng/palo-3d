@@ -95,6 +95,18 @@
    "corto": "Casa Viú"
   },
   {
+   "id": "piscinas-y-padel",
+   "h": "Piscinas municipales y pista de pádel",
+   "pos": "-13.2,197,0&yaw=-35&pitch=-6",
+   "alt": "Piscinas municipales de Palo recreadas en 3D",
+   "tipo": "TouristAttraction",
+   "t": [
+    "Están al sur del pueblo, en la calle Nueva. Hay un vaso grande y otro pequeño, con zona de césped. Abren en verano: consulta las fechas y los horarios con el Ayuntamiento.",
+    "Al lado está la pista municipal de pádel, que se reserva por internet desde la web del Ayuntamiento."
+   ],
+   "corto": "Piscinas"
+  },
+  {
    "id": "ermita-de-san-clemente",
    "h": "Ermita de San Clemente",
    "pos": "-577,-112,0&yaw=-45&pitch=10",
@@ -277,12 +289,16 @@
    "El congosto del Entremón, el embalse de Mediano y el santuario de Bruis. Por el Entremón hay una ruta a pie señalizada de 10 km entre ida y vuelta. Tiene un tramo colgado sobre el río que no conviene a quien tenga vértigo."
   ],
   [
+   "¿Hay piscina en Palo?",
+   "Sí. Palo tiene piscina municipal, que abre en verano, y una pista de pádel que se reserva por internet. Las dos están en la calle Nueva. Consulta fechas, horarios y precios con el Ayuntamiento."
+  ],
+  [
    "¿Cómo se ve Palo en 3D?",
    "Entra en Palo 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes andar por las calles, mirar alrededor, ver el pueblo desde el aire y elegir dónde bajar. Es gratis y no hay que instalar nada."
   ],
   [
    "¿Qué se puede visitar en el paseo virtual?",
-   "La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero, el lavadero y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco. El modelo sigue en construcción."
+   "La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero, el lavadero, las piscinas y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco, y el embalse de Mediano. El modelo sigue en construcción."
   ],
   [
    "¿Es una web oficial?",
@@ -301,6 +317,10 @@
   [
    "Ayuntamiento de Palo: fiestas",
    "https://www.palo.es/fiestas-y-carnaval"
+  ],
+  [
+   "Ayuntamiento de Palo: instalaciones municipales",
+   "https://www.palo.es/instalaciones-municipales"
   ],
   [
    "Ayuntamiento de Palo: historia",
