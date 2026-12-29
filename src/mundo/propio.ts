@@ -4,6 +4,7 @@ import { sueloCaminoAlto } from './palo/iglesiaDetalleAtrio';
 import { mallaPlaza, preparaPlaza } from './palo/suelos-plaza';
 import { mallaMarcas } from './palo/suelos-marcas';
 import { mallaBarrio } from './palo/suelos-barrio';
+import { suelosPiscinas } from './palo/piscinas';
 import { suelosErmitas } from './palo/ermitas-sur';
 import { mallaFase2 } from './palo/fase2';
 import { mallaMobiliarioPalo } from './palo/calle';
@@ -21,7 +22,7 @@ import JUNTAS0 from './rendijas.json';
 const JUNTAS = JUNTAS0 as { ids: string[]; a: number[]; b: number[] }[];
 
 /** Suelos elevados propios del pueblo: se registran antes que nada. */
-export function suelosPropios(d: Datos) { suelosErmitas(d); sueloIglesia(d); sueloCaminoAlto(d); preparaPlaza(d); }
+export function suelosPropios(d: Datos) { suelosErmitas(d); suelosPiscinas(d); sueloIglesia(d); sueloCaminoAlto(d); preparaPlaza(d); }
 
 let pendiente: (() => void) | null = null;
 /** Cables, farolas, placas y contenedores: se dibujan detrás de las fachadas, para conocer sus huecos. Lo llama mallaMobiliario. */

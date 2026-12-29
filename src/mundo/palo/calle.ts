@@ -20,9 +20,9 @@ const FAROLES: [number, number, number, number, number][] = [
   [19.5, -3.5, -0.2, -1, 4], [18, -19.6, 1, 0, 3.5],
 ];
 /** Farolas de villa de pie. */
-const DE_PIE: P2[] = [[5.5, 134.3], [14.5, 132.1], [-4.8, 153.8], [-19, 122.7], [-14.9, 135.8], [64.8, -68.1], [69.8, 159.4], [87.3, 164.2]];
+const DE_PIE: P2[] = [[5.5, 134.3], [14.5, 132.1], [-4.8, 153.8], [-17.8, 122.7], [-14.4, 135.8], [65, -69.7], [69.8, 159.4], [87.3, 164.2]];
 /** Farolas altas de columna gris: luminaria arriba hacia (dx, dz) y campana más baja al lado contrario. */
-const ALTAS: [number, number, number, number][] = [[2.2, 143.4, -1, 0.1], [6, 163.5, -1, 0.3], [18.7, 247.2, -1, 0], [20.6, 284.1, -1, 0]];
+const ALTAS: [number, number, number, number][] = [[3.75, 143.4, -1, 0.1], [8.1, 164.7, -1, 0.3], [18.7, 247.2, -1, 0], [22.3, 284.1, -1, 0]];
 /** Placas azules: x, z, cara de la pared, alto y nombre. */
 const PLACAS: [number, number, number, number, number, string, string][] = [
   [-13.2, 15.2, -0.2, -1, 3.0, 'calle', 'Mayor'], [-12.5, 23.5, 0, 1, 3.0, 'calle', 'El Saco'], [-38.6, -17.9, 1, 0, 2.95, 'calle', 'La Virgen'], [-33.7, -7.9, 0.8, 0.5, 2.6, 'calle', 'S. Victorián'],
@@ -156,7 +156,7 @@ export function mallaMobiliarioPalo(d: Datos, suelo: Suelo, m: Malla, segs: Segm
   { // Poste de senderos: tablón con mapa y tablilla naranja.
     const x = -65.2, z = -80.6, P = mira(x, z, 0.95, 0.32), y = suelo(x, z); m.con(MAT.madera, () => P.caja(m, -0.06, 0.06, y - 0.3, y + 2.35, -0.06, 0.06, '#7a4a30')); m.con(MAT.plastico, () => { P.caja(m, -0.24, 0.24, y + 1.15, y + 1.85, 0.06, 0.09, '#8a6a3a'); P.plano(m, -0.21, 0.21, y + 1.18, y + 1.82, 0.094, '#cdbf6a'); P.caja(m, -0.08, 0.5, y + 2.05, y + 2.23, 0.06, 0.08, '#e29a35'); P.caja(m, -0.1, 0.1, y + 0.9, y + 1.08, 0.06, 0.07, '#e9dfd6'); }); tope(x, z); }
   { // Poste con las dos placas del cruce de calle Nueva.
-    const x = 5.1, z = 165.3, y = suelo(x, z), P = mira(x, z, -0.6, -0.8); palo(x, z, 2.55); for (const s of [-1, 1]) caja(P, s > 0 ? 0.04 : -0.6, s > 0 ? 0.6 : -0.04, y + 2.2, y + 2.45, -0.015, 0.015, AZUL, MAT.plastico); }
+    const x = 9.2, z = 168.4, y = suelo(x, z), P = mira(x, z, -0.6, -0.8); palo(x, z, 2.55); for (const s of [-1, 1]) caja(P, s > 0 ? 0.04 : -0.6, s > 0 ? 0.6 : -0.04, y + 2.2, y + 2.45, -0.015, 0.015, AZUL, MAT.plastico); }
   { // Panel de obra pública: fondo claro con la franja de banderas; el texto no se lee en las fotos.
     const x = 82.6, z = 184.6, P = mira(x, z, 0.28, -0.96), y = suelo(x, z) + 1.6; for (const s of [-0.75, 0.75]) { const [a, , b] = P.en(s, 0, 0); palo(a, b, y + 1.2 - suelo(a, b), 0.08); } m.con(MAT.metal, () => P.caja(m, -1, 1, y, y + 1.4, 0.04, 0.07, '#dcdfdc')); m.con(MAT.plastico, () => { P.plano(m, -0.5, 0.05, y + 1.02, y + 1.36, 0.075, '#23408f'); for (let k = 0; k < 9; k++) P.plano(m, 0.2, 0.75, y + 1.02 + k * 0.038, y + 1.02 + (k + 1) * 0.038, 0.075, k % 2 ? '#c2262d' : '#e8b52e'); for (const h of [0.8, 0.62, 0.44]) P.plano(m, -0.85, 0.6, y + h, y + h + 0.05, 0.075, '#8b918f'); }); }
   { const [x, z] = [82.7, 164], y = suelo(x, z); m.con(MAT.metal, () => torno(x, y, z, [[0.14, -0.1], [0.14, 0.08], [0.09, 0.12], [0.09, 0.62], [0.13, 0.66], [0.11, 0.78], [0.001, 0.84]], '#b5573c', 10)); tope(x, z, 0.12); } // boca de riego

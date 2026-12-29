@@ -8,6 +8,7 @@ import { ventanaR, type Hueco } from '../carpinteria';
 import { torno, tubo } from '../taller';
 import { hojas, prisma } from '../piezas';
 import type { Segmento } from '../edificios';
+import { mallaPiscinas } from './piscinas';
 import { BARRIO_SUSTITUIDAS, mallaBarrio } from './surBarrio';
 
 type P2 = [number, number];
@@ -266,20 +267,8 @@ export function mallaSur(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
     maceta(m, d, c.xz(1.6, -0.45), c.u, 1.1, suelo, 77);
     const CL = '#c3a067', fi = [0.28, 0.58, 0.88]; T.cerca([[15.6, 276.2], [15.85, 279.3]], CL, fi, 1.0); T.verja([15.85, 279.3], [16.1, 283.3], 1.05, 2, '#4b4d50'); T.cerca([[16.1, 283.3], [16.95, 294.4]], CL, fi, 1.0);
   }
-  piscina(m, suelo);
+  segs.push(...mallaPiscinas(m, d, suelo));
   return [...segs, ...mallaBarrio(m, d, suelo)];
-}
-
-/** Piscina municipal: vaso de adultos e infantil, con el borde a ras de la playa de losa. Contorno de la foto aérea. */
-function piscina(m: Malla, suelo: Suelo) {
-  const Y = Math.max(suelo(-11, 173.5), suelo(-2, 173.5), suelo(-8.5, 186), suelo(0, 183.5), suelo(-5, 192)) + 0.06, vaso = (c: P2, u: P2, l: number, a: number, b: number) => {
-    const v: P2 = [-u[1], u[0]], p = (s: number, t: number, y: number): V3 => [c[0] + u[0] * s + v[0] * t, Y + y, c[1] + u[1] * s + v[1] * t], q = (h: number, k: number, y: number) => ([[-h, -k], [h, -k], [h, k], [-h, k]] as P2[]).map(([s, t]) => p(s, t, y));
-    const I = q(l / 2, a / 2, 0), W = q(l / 2, a / 2, -0.12), E = q(l / 2 + b, a / 2 + b, 0), B = q(l / 2 + b, a / 2 + b, -2.2);
-    m.con(MAT.agua, () => m.quad(W[0], W[1], W[2], W[3], '#58b4cf', ARRIBA));
-    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, n: V3 = [E[i][0] + E[j][0] - 2 * c[0], 0, E[i][2] + E[j][2] - 2 * c[1]]; m.con(MAT.losa, () => m.quad(I[i], I[j], E[j], E[i], '#cfc6b4', ARRIBA)); m.con(MAT.enfoscado, () => { m.quad(I[i], I[j], W[j], W[i], '#d9e6e8', [-n[0], 0, -n[2]]); m.quad(E[i], E[j], B[j], B[i], '#b9b0a0', n); }); }
-  };
-  vaso([-6, 178.8], [0.3, 0.954], 12, 6.1, 1.7);
-  vaso([-3.2, 191.6], [0.958, -0.287], 4.2, 3.4, 1.1);
 }
 
 /** Jardinera de hormigón blanco con repisa, tierra y mata baja. */
