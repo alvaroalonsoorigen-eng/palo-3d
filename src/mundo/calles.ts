@@ -5,6 +5,7 @@ import { Malla, MAT, matiz, type V3 } from './malla';
 export function estiloFirme(c: Calle): { color: string; sobre: number; mat: number } {
   const n = c.nombre ?? '', f = PUEBLO.firmes.find(([r]) => r.test(n));
   if (f) return { ...f[1], mat: MAT[f[1].mat] };
+  if (c.firme === 'paving_stones' || c.firme === 'slabs') return { color: '#87847e', sobre: 0.13, mat: c.firme === 'slabs' ? MAT.losa : MAT.adoquin };
   if (c.firme === 'asphalt' || c.tipo === 'primary' || c.tipo === 'tertiary') return { color: '#6f6d6a', sobre: 0.15, mat: MAT.asfalto };
   if (c.tipo === 'residential' || c.tipo === 'living_street' || c.tipo === 'pedestrian' || c.tipo === 'unclassified') return { color: '#8f8579', sobre: 0.13, mat: MAT.hormigon }; // mismo tono que las calles con nombre: es el mismo hormigón
   if (c.tipo === 'service') return { color: '#91877a', sobre: 0.12, mat: MAT.hormigon };
@@ -16,7 +17,7 @@ type Tramo = { c: number; ax: number; az: number; bx: number; bz: number; r: num
 const ARRIBA: V3 = [0, 1, 0], LEJOS = 1e3;
 /** Grupos de firme, por orden de prioridad: donde coinciden dos, el primero corta al segundo. */
 const ASFALTO = 0, HORMIGON = 1, TIERRA = 2;
-const SOBRE = [0.13, 0.13, 0.05], COLOR = ['#6f6d6a', '#8c8377', '#bfa780'], ARCEN = ['#80766a', '#80766a'];
+const SOBRE = [0.13, 0.13, 0.05], COLOR = ['#6f6e6c', '#8f8a80', '#a8987c'], ARCEN = ['#80766a', '#80766a'];
 const grupoDe = (c: Calle) => { const f = estiloFirme(c).mat; return f === MAT.asfalto ? ASFALTO : f === MAT.tierra ? TIERRA : HORMIGON; };
 
 import { RELLENOS } from './suelos';
@@ -119,7 +120,10 @@ export function mallaCalles(d: Datos): Malla {
       m.con(mats[g], () => { for (let k = 1; k + 1 < l.length; k++) m.triS(v(l[0]), v(l[k]), v(l[k + 1]), n(l[0]), n(l[k]), n(l[k + 1]), COLOR[g]); });
     }
   };
-  const lamina = (a: P2, b: P2, c: P2, g: number) => m.con(mats[g], () => m.triS(alza(a, g), alza(b, g), alza(c, g), luz(a), luz(b), luz(c), COLOR[g]));
+  // Calles de adoquín gris o losas (firme de la calle): mismo campo que el hormigón, con su material según la calle más próxima al centro del triángulo.
+  const adoq = d.calles.map((c) => { const v = estiloFirme(c).mat; return v === MAT.adoquin || v === MAT.losa ? v : 0; });
+  const deAdoquin = (x: number, z: number) => { let n = -1, D = LEJOS; for (const [k, v] of porCalle(x, z)) if (v < D) { D = v; n = k; } return n >= 0 ? adoq[n] : 0; };
+  const lamina = (a: P2, b: P2, c: P2, g: number) => { const q = g !== HORMIGON ? 0 : deAdoquin((a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3); m.con(q || mats[g], () => m.triS(alza(a, g), alza(b, g), alza(c, g), luz(a), luz(b), luz(c), q ? '#87847e' : COLOR[g])); };
   const parte = (a: P2, b: P2, c: P2, L: number) => {
     const ce: P2 = [(b[0] + c[0]) / 2, (b[1] + c[1]) / 2], R = L * 0.95, v = s(ce); // `a` es el ángulo recto; el centro de la hipotenusa equidista de los tres
     let g = 0; while (g < 3 && v[g] > R) g++;
@@ -181,7 +185,7 @@ export function mallaCalles(d: Datos): Malla {
   };
   d.calles.forEach((c, n) => {
     const semi = c.ancho / 2;
-    if (grupos[n] === HORMIGON && c.tipo !== 'service') {
+    if (grupos[n] === HORMIGON && c.tipo !== 'service' && !adoq[n]) {
       // Juntas de retracción del hormigón, enteras o ninguna: un trozo suelto parece una raya.
       const J = '#6d675d', l = muestra(c, 1), ok = l.map((p) => mia(n, p[0], p[1]));
       for (let k = 0; k + 1 < l.length;) { if (!ok[k]) { k++; continue; } let e = k; while (e + 1 < l.length && ok[e + 1]) e++; if (e - k >= 14) for (let q = k; q < e; q++) tira(l[q], l[q + 1], 0.024, J, 0.004, HORMIGON); k = e + 1; }

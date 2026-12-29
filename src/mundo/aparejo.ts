@@ -180,10 +180,39 @@ Sup mampuesto(vec3 c, vec4 a, vec3 w) {
   s.rel = vec3(0.5 - 0.17 * normalize(mr + 1e-4) * (1. - smoothstep(0.01, 0.06, dj)) * nit * vec2(-1.) * pz, 0.7 + 0.25 * pz); s.fuerza = 1.1;
   return s;
 }
+/** Sillarejo de la iglesia de Palo (tipo 49): hiladas de 15 a 25 cm, piezas de 25 a 70, arenisca ocre con piezas grises y juntas comidas. */
+Sup sillarejo(vec3 c, vec4 a) {
+  Sup s; s.met = 0.; s.rug = 0.95; float u = a.x, v = a.y, fb = max(fwidth(u), fwidth(v)) * 0.7; vec2 q = a.xy; s.uv = q / 1.6;
+  float vo = v + 0.02 * (ruido(q * vec2(0.9, 0.5)) - 0.5), par = floor(vo / 0.41), alt = 0.15 + 0.1 * h21(vec2(par, 5.)), vv = vo - par * 0.41, arriba = step(alt, vv);
+  float fila = par * 2. + arriba, hf = arriba > 0.5 ? 0.41 - alt : alt, y = arriba > 0.5 ? vv - alt : vv, an = 0.36 + 0.24 * h21(vec2(fila, 3.)), uu = u / an + 7. * h21(vec2(fila, 7.)), k = floor(uu);
+  float j0 = k + 0.62 * (h21(vec2(k, fila)) - 0.5), j1 = k + 1. + 0.62 * (h21(vec2(k + 1., fila)) - 0.5);
+  if (uu < j0) { k -= 1.; j1 = j0; j0 = k + 0.62 * (h21(vec2(k, fila)) - 0.5); } else if (uu > j1) { k += 1.; j0 = j1; j1 = k + 1. + 0.62 * (h21(vec2(k + 1., fila)) - 0.5); }
+  vec2 id = vec2(k, fila), xy = vec2((uu - j0) * an, y), tam = vec2((j1 - j0) * an, hf), bo = min(xy, tam - xy);
+  float r1 = h21(id + 1.7), r2 = h21(id + 9.3), r3 = h21(id + 4.1), nit = smoothstep(0.13, 0.03, fb), dj = min(bo.x, bo.y) + 0.014 * (ruido(q * 11.) - 0.5), ju = 0.003 + 0.007 * r3, pz = smoothstep(ju - fb, ju + 0.009 + fb, dj);
+  vec2 dx = dFdx(q) / 1.6, dy = dFdy(q) / 1.6; vec3 g = max(granoSillar(q / 1.6 + vec2(r2, r1) * 7., 0., dx, dy), vec3(0.4));
+  vec3 to = mix(vec3(0.82, 0.8, 0.77), vec3(1.12, 1.1, 1.05), r1); to = mix(to, vec3(0.8, 0.86, 0.98) * (0.8 + 0.3 * r1), step(0.8, r2)); to = mix(to, vec3(1.08, 0.97, 0.84), step(r2, 0.1));
+  float vieja = smoothstep(0.42, 0.7, nubes(q * 0.33 + 7.)), h = v - a.w;
+  vec3 cl = c * mix(vec3(1.), to, 0.3 + 0.6 * nit) * mix(vec3(1.), g, 0.75) * (0.86 + 0.26 * ruido(q * 4. + r2 * 30.)), mo = c * vec3(0.5, 0.47, 0.44);
+  s.c = mix(cl * 0.95, mix(mo, cl, pz), nit) * mix(vec3(1.05), vec3(0.82, 0.83, 0.85), vieja) * (0.86 + 0.26 * nubes(q * 0.6 + 19.));
+  s.c *= mix(1., 0.74, smoothstep(1.2, 0., h - 0.6 * nubes(q * 0.8)));
+  vec2 b = vec2(xy.x < tam.x * 0.5 ? -1. : 1., y < hf * 0.5 ? -1. : 1.) * step(bo, vec2(0.018)) * nit;
+  s.rel = vec3(0.5 + 0.32 * b + 0.12 * vec2(ruido(q * 24.) - 0.5, ruido(q * 24. + 9.) - 0.5), 0.9); s.fuerza = 1.;
+  return s;
+}
+/** Bloque visto del cementerio de Palo (tipo 50): piezas iguales de 40 x 20 cm, gris tostado, con la llaga algo más clara. */
+Sup bloque(vec3 c, vec4 a) {
+  Sup s; s.met = 0.; s.rug = 0.95; vec2 q = a.xy; s.uv = q / 1.6; float fb = max(fwidth(q.x), fwidth(q.y)) * 0.7, fila = floor(q.y / 0.2), uu = q.x / 0.4 + mod(fila, 2.) * 0.5; vec2 id = vec2(floor(uu), fila), xy = vec2(fract(uu) * 0.4, q.y - fila * 0.2), bo = min(xy, vec2(0.4, 0.2) - xy);
+  float r1 = h21(id + 2.3), nit = smoothstep(0.09, 0.02, fb), pz = smoothstep(0.003 - fb, 0.009 + fb, min(bo.x, bo.y)); vec2 dx = dFdx(q) / 1.6, dy = dFdy(q) / 1.6; vec3 g = max(granoSillar(q / 1.6 + r1 * 7., 0., dx, dy), vec3(0.45));
+  vec3 cl = c * (0.93 + 0.14 * r1) * mix(vec3(1.), vec3(dot(g, vec3(0.333))), 0.6) * (0.92 + 0.16 * nubes(q * 0.5 + 11.));
+  s.c = mix(cl, mix(c * vec3(1.12, 1.1, 1.08), cl, pz), nit * 0.8) * mix(0.82, 1., smoothstep(0., 0.6, q.y - a.w + 0.3 * nubes(q)));
+  s.rel = vec3(0.5 + 0.3 * vec2(xy.x < 0.2 ? -1. : 1., xy.y < 0.1 ? -1. : 1.) * step(bo, vec2(0.012)) * nit, 0.9); s.fuerza = 0.8; return s;
+}
 Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   Sup s; s.c = c; s.rel = vec3(0.5, 0.5, 0.9); s.fuerza = 0.; s.rug = 0.9; s.met = 0.; s.uv = vec2(0.);
   float tipo = floor(a.z + 0.5);
   if (tipo > 51.5) return mampuesto(c, a, w);
+  if (tipo > 48.5 && tipo < 49.5) return sillarejo(c, a);
+  if (tipo > 49.5 && tipo < 50.5) return bloque(c, a);
   if (tipo > 40.5) return iglesia(c, a, w, n, tipo);
   if (tipo > 0.5) {
     float u = a.x, v = a.y, pie = a.w, L = 1e3;
@@ -435,6 +464,7 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     s.c = mix(o, mix(o * 1.12, c, 0.14), cerca) * 0.95;
     s.c *= mix(1., 0.8 + 0.22 * nubes(w.xz * 0.9) + 0.2 * nubes(w.xz * 3.1 + 9.), cerca);
     { float l = dot(s.c, vec3(.3, .59, .11)); s.c *= 1. - 0.42 * smoothstep(.22, .6, l); s.c.b *= 1. - 0.1 * smoothstep(.22, .6, l); } // la foto aérea quema la tierra seca
+    { float l = dot(s.c, vec3(.3, .59, .11)); s.c = mix(vec3(l), s.c, 1.3) * vec3(.76, .77, .62); } // Palo: vuelo de verano, tierra casi blanca; en Street View es parda y verde
     float verde = smoothstep(0.0, 0.09, s.c.g - max(s.c.r, s.c.b) * 0.97);
     s.uv = w.xz / 2.;
     float lej = smoothstep(90., 10., distance(w, cameraPosition));

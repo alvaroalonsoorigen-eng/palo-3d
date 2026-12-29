@@ -1,10 +1,19 @@
 /** Edificios singulares hechos a mano. Vacío hasta que se modelen; un archivo por edificio. */
+import { mallaIglesia } from './palo/iglesia';
+import { mallaPorticoIglesia } from './palo/iglesiaPortico';
+import { mallaCampanarioIglesia } from './palo/iglesiaCampanario';
+import { mallaAtrioIglesia } from './palo/iglesiaAtrio';
+import { mallaCalleIglesia } from './palo/iglesiaCalle';
+import { mallaEntornoIglesia } from './palo/iglesiaEntorno';
+import { mallaPlazaPalo } from './palo/plaza';
+import { mallaNorte, SUSTITUIDAS_NORTE } from './palo/norte';
+import { mallaSur, SUR_SUSTITUIDAS } from './palo/sur';
 import type { Malla } from './malla';
 import type { Segmento } from './edificios';
 
 /** Parcelas del Catastro que se sustituyen por el modelo hecho a mano. */
-const SUSTITUIDAS = new Set<string>([]);
+const SUSTITUIDAS = new Set<string>(['2994201BG7829S', '22236A00100004', '2994601BG7829S', ...SUSTITUIDAS_NORTE, ...SUR_SUSTITUIDAS]);
 export const esMonumento = (id: string) => SUSTITUIDAS.has(id.split('_')[0]) || SUSTITUIDAS.has(id);
 type Hace = (m: Malla, d: Malla, suelo: (x: number, z: number) => number) => Segmento[];
-const HECHOS: Hace[] = [];
+const HECHOS: Hace[] = [mallaIglesia, mallaPorticoIglesia, mallaCampanarioIglesia, mallaAtrioIglesia, mallaEntornoIglesia, mallaCalleIglesia, mallaPlazaPalo, mallaNorte, mallaSur];
 export function mallaMonumentos(m: Malla, d: Malla, suelo: (x: number, z: number) => number, fino?: Malla): Segmento[] { return HECHOS.flatMap((hace) => hace(m, fino ?? d, suelo)); }

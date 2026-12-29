@@ -58,6 +58,10 @@ for ref, partes in json.load(open(R + '/scripts/street_view.json')).get('fundir'
         if e is None: print('no se puede fundir', ref); break
         r = funde(r, pts(e['p'])); queda.remove(e); d['edificios'].remove(e)
     base['p'] = [c for p in r for c in p]
+# Datos de una parcela corregidos con foto ("datos": id -> campos; null lo borra): planta, estado, uso o eje del tejado.
+for i_, v in t.get('datos', {}).items():
+    for e in d['edificios']:
+        if e['id'] == i_: e.update(v); [e.pop(k) for k, w in v.items() if w is None]
 # Cobertizos que enseña la foto aérea y no están en el Catastro ("volumenes").
 for v in t.get('volumenes', []): d['edificios'] = [e for e in d['edificios'] if e['id'] != v['id']] + [dict({'h0': 0, 'h1': 0}, **v, fuente='aerea') | {'fachada': dict(v['fachada'])}]
 # Casas escalonadas en la ladera: el cuerpo de la calle y el de atrás van a distinta cota (scripts/retoques.json, "corta": id -> línea).
@@ -434,6 +438,8 @@ def sinCalzada(q):
     if .1 < m[0] < 2.2: l = math.dist(q[:2], m[1:]) or 1; return [round(q[0] + (q[0] - m[1]) / l * m[0], 1), round(q[1] + (q[1] - m[2]) / l * m[0], 1), *q[2:]]
     return q
 d['arboles'] = [sinCalzada(q) for q in d['arboles']]
+# scripts/pueblo.json, "despeja": contornos sin árboles automáticos (explanadas, patios); los puestos a mano se quedan.
+d['arboles'] = [q for q in d['arboles'] if not any(dentro(q[0], q[1], pts(o)) for o in PC.get('despeja', []))]
 for q in map(sinCalzada, PC.get('arboles', [])):
     if all(math.dist(q[:2], w[:2]) > .5 for w in d['arboles']): d['arboles'].append(q)
 d['mobiliario'] = PC.get('mobiliario', []); d['viario'] = PC.get('viario', {'postes': [], 'cables': [], 'senales': []})

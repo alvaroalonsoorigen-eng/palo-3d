@@ -6,7 +6,7 @@ import { alturaSuelo, caja, dentro, type Datos } from '../datos';
 import { LUGARES, TACTIL, URL_, entrada, getUi } from '../entrada';
 import { Paredes } from './colision';
 import { Arboles } from './verde/Arboles';
-import { deMoyuela } from './verde/traduce';
+import { dePalo } from './palo/suelos-verde';
 import { cargarFina, cargarNitidas, comunes, materialMuros, type Materiales } from './aparejo';
 import type { Segmento } from './edificios';
 import { cargarCelda, cargarZona, malla, type Lejania, type Pieza, type Pueblo } from './cocido';
@@ -154,7 +154,7 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
     for (const p of pueblo.mallas) fijas.add(malla(p, p.capa === 'rio' ? rio : M[p.capa] ?? M.base, p.capa === 'muros' || p.capa === 'urbano'));
     const suelo = (x: number, z: number) => alturaSuelo(datos, x, z), segs: Segmento[] = [];
     for (let k = 0; k < pueblo.segs.length; k += 4) segs.push([pueblo.segs[k], pueblo.segs[k + 1], pueblo.segs[k + 2], pueblo.segs[k + 3]]);
-    const paredes = new Paredes(segs), plantas = datos.edificios.map((e) => ({ p: e.p, b: caja(e.p) }));
+    const paredes = new Paredes(segs), plantas = datos.edificios.filter((e) => !e.id.startsWith('22236A00100004') /* el cementerio es un recinto abierto */).map((e) => ({ p: e.p, b: caja(e.p) }));
     const enEdificio = (x: number, z: number) => plantas.some((q) => x >= q.b.x0 && x <= q.b.x1 && z >= q.b.z0 && z <= q.b.z1 && dentro(x, z, q.p));
     const libre = (x: number, z: number): [number, number] => {
       for (let r = 0; r < 60; r += 0.5) for (let a = 0; a < 16; a++) {
@@ -213,7 +213,7 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
     tira(); tira(); return () => { fin = true; clearInterval(vigila); llegando = false; pendiente = 0; aviso.remove(); };
   }, [fijas, M, pueblo, invalidate, camera, gl]);
 
-  const arboles = useMemo(() => deMoyuela(datos.arboles ?? []), [datos]);
+  const arboles = useMemo(() => dePalo(datos.arboles ?? []), [datos]);
 
   return (
     <>

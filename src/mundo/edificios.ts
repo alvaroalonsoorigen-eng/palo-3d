@@ -5,7 +5,7 @@ import { Malla, MAT, matiz, type V3 } from './malla';
 import { Pared } from './pared';
 import { anotaHueco } from './bordes';
 import { esMonumento, mallaMonumentos } from './monumentos';
-import { antena, baranda, pintarForja, elegirCochera, balconR, cables, contador, placa, portonR, puertaR, recercado, teja, ventanaR, type Hueco } from './carpinteria';
+import { antena, baranda, caja_, pintarForja, elegirCochera, balconR, cables, contador, placa, portonR, puertaR, recercado, teja, ventanaR, type Hueco } from './carpinteria';
 
 /** Casas hechas a mano: levantan ellas mismas su fachada principal. */
 type Casa = { id: string; fachada: (m: Malla, P: Pared, o: { g: (s: number) => number; ale: number }) => void; alero: (m: Malla, P: Pared, o: { ale: number; vuelo: number; pendiente: number }) => void };
@@ -280,7 +280,7 @@ export function mallaEdificios(eds: Edificio[], suelo: (x: number, z: number) =>
     const libreP = principal >= 0 && !esMedianera(idx, ext[principal], ext[(principal + 1) % ext.length]);
     let dirP: [number, number] | undefined;
     if (!nave && libreP) { const p = ext[principal], q = ext[(principal + 1) % ext.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > 1.5) dirP = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; }
-    const k = cumbrera(ext, nave ? undefined : f.gi ? undefined : e.eje ?? dirP);
+    const k = cumbrera(ext, nave ? undefined : f.gi ? undefined : f.eje ?? e.eje ?? dirP);
     // Tejado a un agua: `un` es un punto del lado alto.
     if (f.un) { k.centro += Math.sign(f.un[0] * k.tx + f.un[1] * k.tz - k.centro) * k.semi; k.semi *= 2; }
     const pendienteTejado = f.pd ?? (nave ? 0.2 : 0.32);
@@ -634,7 +634,14 @@ function compuesta(m: Malla, P: Pared, c: Ctx, h: string, g: (s: number) => numb
     const [a, b] = q.y!, gs = g(q.s), y0 = gs + a, y1 = gs + b;
     if (t === 'P') puertaCasa(m, P, q.s, gs, c, false, false, q.w, true, b);
     else if (t === 'G') porton(m, P, q.s, gs, q.w, b, f.kg ? new Color(f.kg) : c.carp, f.po === 'metal' || f.m === 'b', c);
-    else if (t !== '_') {
+    // «A» con alturas: arco de piedra a su medida. «N»: hueco abierto, sin carpintería; con «:1:» lleva barandilla.
+    else if (t === 'A') puertaCasa(m, P, q.s, gs, c, true, false, q.w * 2.5 / 1.7, true, b);
+    else if (t === 'N') {
+      const h: Hueco = { a: Math.max(0.15, q.s - q.w / 2), b: Math.min(L - 0.15, q.s + q.w / 2), y0, y1: Math.min(y1, Math.max(ale, c.techo(P.en(q.s, 0, 0)[0], P.en(q.s, 0, 0)[2])) - 0.2) };
+      if (h.y1 - h.y0 < 0.2 || h.b - h.a < 0.15 || c.cortes.some((k) => k.a < h.b && k.b > h.a && k.y0 < h.y1 && k.y1 > h.y0)) return;
+      c.cortes.push(h); caja_(c.mm, P, h, 0.42, col(c, y0), new Color('#1b1815'), MAT.liso);
+      if (q.b) baranda(m, P, h.a, h.b, h.y0, 0.95);
+    } else if (t !== '_') {
       const alta = t === 'B' || t === 'F', v = ventana(m, P, q.s, y0, y1, q.w, c, { reja: t === 'R', persiana: t !== 'v' && !f.np, alfeizar: !alta && t !== 'v', medida: true });
       if (v && t === 'B') { const h = q.b ? q.b / 2 - 0.28 : 0.5; balcon(m, P, q.s - h, q.s + h, v.y0, c.mm); }
       if (v && t === 'F') baranda(m, P, v.a, v.b, v.y0, Math.min(0.95, (v.y1 - v.y0) * 0.5));
@@ -704,7 +711,7 @@ function ventana(m: Malla, P: Pared, s: number, y0: number, y1: number, w: numbe
   if (rc) recercado(m, P, h, 0.14, rc, !o.alfeizar && y1 - y0 > 1.8);
   else if (c.piedra) m.con(MAT.piedra, () => P.caja(m, h.a - 0.16, h.b + 0.16, y1, y1 + 0.2, 0, 0.02, SILLAR_CLARO));
   ventanaR(c.mm, m, P, h, {
-    reja: o.reja, persiana: o.persiana ? (c.f.e === 'mal' && t < 0.3 ? 0 : t < 0.35 ? 0.98 : t < 0.8 ? 0.25 + t * 0.5 : 0.14) : 0, colorPersiana: pers,
+    reja: o.reja, persiana: o.persiana ? c.f.ps ?? (c.f.e === 'mal' && t < 0.3 ? 0 : t < 0.35 ? 0.98 : t < 0.8 ? 0.25 + t * 0.5 : 0.14) : 0, colorPersiana: pers,
     alfeizar: o.alfeizar ? c.alfeizar : undefined, carp: c.carp, pared: rc ? new Color(rc) : col(c, y0), prof: c.piedra ? 0.26 : 0.19, sem: P.x * 3 + P.z * 5 + s * 7 + y0,
     metal: c.f.pv === 1 || c.rnd('mt') < 0.35,
   });
@@ -715,8 +722,8 @@ function puertaCasa(m: Malla, P: Pared, s: number, g: number, c: Ctx, arco: bool
   if (escalinata) { gradas(m, P, s, g); g += 0.51; }
   const oscuro = c.puerta.clone().multiplyScalar(0.7);
   if (arco) {
-    const k = Math.max(0.68, Math.min(1, ancho / 2.5));
-    const R = 0.85 * k, T = 1.25 * k, yr = g + 3.0 * (0.3 + 0.7 * k) - R, D = 9;
+    const k = Math.max(exacto ? 0.5 : 0.68, Math.min(1, ancho / 2.5));
+    const R = 0.85 * k, T = 1.25 * k, yr = g + (exacto ? alto : 3.0 * (0.3 + 0.7 * k)) - R, D = 9;
     // Dovelas y jambas de sillar, cada pieza con su tono y su junta, y hoja de tablas de madera con clavos.
     m.con(MAT.piedra, () => {
       for (let i = 0; i < D; i++) { const a = (Math.PI * i) / D + 0.008, b = (Math.PI * (i + 1)) / D - 0.008, t = matiz(SILLAR_CLARO, azar(i * 7 + P.x), 0.08).getStyle(); for (let j = 0; j < 3; j++) { const u = a + ((b - a) * j) / 3, w = a + ((b - a) * (j + 1)) / 3, v = (r: number, q: number, d: number) => P.en(s + Math.cos(q) * r, yr + Math.sin(q) * r, d); m.quad(v(R, u, 0.05), v(T, u, 0.05), v(T, w, 0.05), v(R, w, 0.05), t, [P.nx, 0, P.nz]); m.quad(v(T, u, 0), v(T, u, 0.05), v(T, w, 0.05), v(T, w, 0), t, [P.ux * Math.cos(u), Math.sin(u), P.uz * Math.cos(u)]); m.quad(v(R, u, 0.01), v(R, u, 0.05), v(R, w, 0.05), v(R, w, 0.01), t, [-P.ux * Math.cos(u), -Math.sin(u), -P.uz * Math.cos(u)]); } }

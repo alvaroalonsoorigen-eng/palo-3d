@@ -10,7 +10,7 @@
   {
    "id": "iglesia-de-san-martin",
    "h": "Iglesia parroquial de San Martín",
-   "pos": "-93,27,0&yaw=73&pitch=14",
+   "pos": "-91,28,0&yaw=73&pitch=22",
    "alt": "Iglesia parroquial de San Martín recreado en 3D",
    "tipo": "Church",
    "t": [
@@ -21,7 +21,7 @@
   {
    "id": "plaza-mayor",
    "h": "Plaza Mayor y Ayuntamiento",
-   "pos": "-24,16,0&yaw=53&pitch=8",
+   "pos": "-15,15.3,0&yaw=53&pitch=6",
    "alt": "Plaza Mayor y Ayuntamiento recreado en 3D",
    "tipo": "CityHall",
    "t": [
@@ -157,7 +157,7 @@
   "h": "Palo en 3D: así es el paseo virtual",
   "t": [
    "Palo 3D es un paseo virtual gratuito por Palo (Huesca). Se recorre a pie, a la altura de los ojos, o se ve desde el aire, en el navegador del móvil o del ordenador y sin instalar nada.",
-   "Las plantas de los edificios son las del Catastro, y las alturas y el relieve salen del Instituto Geográfico Nacional. Es una primera versión: las fachadas son orientativas y se irán detallando."
+   "Las plantas de los edificios son las del Catastro, y las alturas y el relieve salen del Instituto Geográfico Nacional. Los materiales, colores, puertas y ventanas se toman de fotos del Catastro y de vistas de calle de abril de 2025. El modelo sigue en construcción: los lados que no salen en ninguna imagen se dejan sin huecos."
   ],
   "ficha": [
    [
