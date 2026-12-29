@@ -1,6 +1,7 @@
 import { Color, SRGBColorSpace } from 'three';
-import { ANCHO_BORDE, SALTO_ENTORNO, alturaPartida, alturaTerreno, ladoAlto, parteMuro, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
+import { ANCHO_BORDE, SALTO_ENTORNO, alturaPartida, alturaRejilla, alturaTerreno, ladoAlto, parteMuro, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
+import { cuadroConAgua, obrasEmbalse } from './palo/embalse';
 
 const SUELO: Record<string, string> = {
   tierra: '#b59a72',
@@ -126,11 +127,14 @@ export function mallaEntorno(d: Datos): Malla {
   const abajo = (v: number, o: number) => o + Math.floor((v - ANCHO_BORDE - o) / L) * L, arriba = (v: number, o: number) => o + Math.ceil((v + ANCHO_BORDE - o) / L) * L;
   const X0 = abajo(x0, r.x0), X1 = arriba(x1, r.x0), Z0 = abajo(z0, r.z0), Z1 = arriba(z1, r.z0);
   const v = (i: number, j: number): V3 => [r.x0 + i * r.paso, cota(r, i, j), r.z0 + j * r.paso];
+  const seco = (x: number, z: number) => alturaRejilla(r, x, z, s) ?? 0;
+  obrasEmbalse(m, seco);
   const ni = Math.floor((r.nx - 1) / s), nj = Math.floor((r.nz - 1) / s);
   for (let j = 0; j < nj; j++) {
     for (let i = 0; i < ni; i++) {
       const a = v(i * s, j * s), b = v((i + 1) * s, j * s), e = v(i * s, (j + 1) * s), f = v((i + 1) * s, (j + 1) * s);
       if (a[0] >= X0 && f[0] <= X1 && a[2] >= Z0 && f[2] <= Z1) continue;
+      if (cuadroConAgua(m, a[0], a[2], L, seco, colorCampo)) continue;
       m.tri(a, b, e, colorCampo(a, b, e), ARRIBA);
       m.tri(b, f, e, colorCampo(b, f, e), ARRIBA);
     }

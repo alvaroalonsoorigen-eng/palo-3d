@@ -26,6 +26,7 @@ export const PUEBLO: {
     { nombre: 'Ermita de San Clemente', que: 'Románica, del siglo XI', x: -577, z: -112, yaw: -45, pitch: 10 },
     { nombre: 'Ermita de Santa Brígida', que: 'Junto a la carretera de Ligüerre', x: -84.5, z: 1106, yaw: -106, pitch: 8 },
     { nombre: 'Ermita de Santa Bárbara', que: 'En el monte, al oeste', x: -1031.5, z: 483, yaw: -118, pitch: 12 },
+    { nombre: 'Embalse de Mediano', que: 'La presa y la torre sumergida, desde el monte', x: -2230, z: 830, yaw: 97, pitch: -12 },
     { nombre: 'Casa Viú', que: 'Escudo y paso elevado, calle La Meca', x: 20.2, z: -20.8, yaw: 27, pitch: 10 },
   ],
   fino: { calles: /^$/, puntos: [[-22, 16], [-91, 36.2], [57, -64.5], [-29, -24], [2, 120]] },

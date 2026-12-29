@@ -29,7 +29,8 @@ function materialCielo(cielo: Texture, brillo = 1, gris = 0) {
         vec2 uv = vec2(atan(d.z, d.x) / 6.2831853 + 0.5, asin(clamp(d.y, -1., 1.)) / 3.14159265 + 0.5);
         vec3 c = textureLod(t, uv, 0.).rgb;
         c = mix(bruma, c, smoothstep(-0.005, 0.09, d.y));
-        c = mix(suelo, c, smoothstep(-0.03, 0.0, d.y));
+        // Suelo cálido solo para la luz reflejada; a la vista, la misma bruma que cubre los montes lejanos.
+        c = gris > 0. ? mix(suelo, c, smoothstep(-0.03, 0.0, d.y)) : mix(bruma / k, c, smoothstep(-0.07, 0.01, d.y));
         c = mix(c, vec3(dot(c, vec3(0.3, 0.55, 0.15))), gris);
         gl_FragColor = vec4(c * k, 1.);
         #include <tonemapping_fragment>

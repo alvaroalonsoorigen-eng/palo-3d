@@ -398,6 +398,12 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
     s.c = c * mix(1., 0.9 + 0.1 * z.z, smoothstep(12., 3., dis)) * (0.82 + 0.1 * z.w) + ca * vec3(0.2, 0.27, 0.25);
     s.uv = w.xz; s.rel = vec3(0.5 + 0.13 * vec2(ruido(p * 2.3 + uT * 0.5) - 0.5, ruido(p * 2.1 - uT * 0.45 + 9.) - 0.5), 0.05); s.fuerza = 1.; s.rug = 0.07; return s;
   }
+  if (m == 27) {
+    // Embalse visto de lejos: color del vértice, vetas anchas de viento y un brillo suave del cielo, sin reflejos calculados.
+    float ve = nubes(w.xz * 0.012 + vec2(uT * 0.01, 0.)), on = smoothstep(500., 60., dis);
+    s.c = c * (0.9 + 0.2 * ve); vec2 p = w.xz * 0.6 + uT * 0.25;
+    s.uv = w.xz; s.rel = vec3(0.5 + 0.1 * vec2(ruido(p) - 0.5, ruido(p * 1.3 + 9.) - 0.5), 0.1); s.fuerza = on; s.rug = 0.32; return s;
+  }
   // Orilla del agua: el borde se deshace en manchas del propio terreno, sin línea recta.
   if (m == 22 && c.g - 0.3 > 0.5 * nubes(w.xz * 1.3) + 0.12 * ruido(w.xz * 7.)) { m = 9; c = vec3(0.4, 0.31, 0.23); s.c = c; }
   if (m == 22) {
