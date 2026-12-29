@@ -13,7 +13,7 @@ export function mallaCampanarioIglesia(m: Malla, d: Malla): Segmento[] {
   const lado = (g: number): [P2, P2, P2, P2] => [[X0 + g, Z0 + g], [X0 + g, Z1 - g], [X1 - g, Z1 - g], [X1 - g, Z0 + g]];
   const [NO, SO, SE, NE] = lado(0.06), K = { W: pl(NO, SO), S: pl(SO, SE), E: pl(SE, NE), N: pl(NE, NO) };
   // Hueco: cara, centro, ancho, base y clave.
-  const HU: [Cara, number, number, number, number][] = [['E', 1.72, 1.35, 36.78, 40.42], ['E', 4.15, 1.35, 36.78, 40.42], ['S', 1.82, 1.15, 36.78, 40.3], ['S', 3.9, 1.15, 36.78, 40.3], ['W', 3.04, 1.03, 36.72, 39.5]];
+  const HU: [Cara, number, number, number, number][] = [['E', 1.72, 1.35, 36.78, 40.42], ['E', 4.15, 1.35, 36.78, 40.42], ['S', 1.82, 1.15, 36.78, 40.3], ['S', 3.9, 1.15, 36.78, 40.3], ['W', 3.04, 1.03, 36.72, 39.5], ['N', 2.94, 1.35, 36.78, 40.42]];
   {
     const [no, so, se, ne] = lado(0.06 + G), I = { W: pl(so, no), S: pl(se, so), E: pl(ne, se), N: pl(no, ne) };
     for (const k of ['W', 'S', 'E', 'N'] as Cara[]) I[k].con(m, 49, () => I[k].pano(m, cuadro(0, I[k].L, C2, C3), HU.filter((h) => h[0] === k).map(([, s, w, a, b]) => vano(s, w, a, b).map(([x, y]): P2 => [I[k].L + G - x, y])), 0, '#6f6557'));

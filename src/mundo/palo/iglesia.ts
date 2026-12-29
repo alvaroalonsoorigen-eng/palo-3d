@@ -1,7 +1,9 @@
 /** Iglesia parroquial de San Martín de Palo.
  *  Referencias: foto del Catastro de 2015 (2994201BG7829S), dos fotos libres de Commons de 2010, planta del Catastro, vuelos PNOA de 2018, 2021 y 2024 y láser del IGN.
  *  Medidas: cámaras de las tres fotos resueltas sobre la planta (error de unos 20 cm) y alturas contrastadas con el láser.
- *  SIN FOTO (se deja ciego o se estima): cara norte de la torre y muro norte de la nave. Los tres contrafuertes del norte salen en la foto aérea; su altura se estima. */
+ *  Cuerpos bajos: sacristía y capillas del sur, y capillas del norte. Planta, del Catastro (partes 2 y 3); alturas, del láser. El alero de las capillas del sur asoma en la foto de 2010.
+ *  ESTIMADO: alturas de la sacristía y de las capillas del norte, teja de los tres cuerpos y altura de los contrafuertes del norte (se ven desde el aire).
+ *  DEDUCIDO: hueco de campanas del norte (lo cita la ficha de patrimonio; sin foto). */
 import { MAT, type Malla, type V3 } from '../malla';
 import type { Segmento } from '../edificios';
 import { hojas } from '../piezas';
@@ -68,8 +70,23 @@ export function mallaIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) =
       const n = 7; m.con(MAT.piedra, () => { for (let k = 0; k < n; k++) { const A = k / n, B = (k + 1) / n + 0.03, p = (t: number, dy: number, q: number): V3 => [x + q * (w / 2 + 0.07), h1 + (h0 - h1) * t + dy, z1 + s * 0.08 - s * (vuelo + 0.08) * t], c2 = tono(LAJA, al(k * 3.1 + x), 0.2), up = 0.09; m.quad(p(A, up, -1), p(A, up, 1), p(B, up - 0.02, 1), p(B, up - 0.02, -1), c2, ARRIBA); m.quad(p(A, 0, -1), p(A, 0, 1), p(A, up, 1), p(A, up, -1), c2, [0, 0, s]); for (const q of [-1, 1]) m.quad(p(A, 0, q), p(B, 0, q), p(B, up - 0.02, q), p(A, up, q), c2, [q, 0, 0]); } });
       choca([x - w / 2, z], [x - w / 2, z1], [x + w / 2, z1], [x + w / 2, z]);
     };
-    contra(-122.8, 25.15, 1, 1.75, 0.75, 29.65, 28.35, PIEDRA); contra(-118.9, 25.2, 1, 1.7, 0.75, 29.65, 28.35, PIEDRA);
-    for (const [x, z] of [[-120.5, 15.67], [-115.8, 15.85], [-111.2, 16.03]]) contra(x, z, -1, 1.4, 0.9, 28.4, 27.2, PIEDRA_O);
+    contra(-122.8, 25.15, 1, 1.75, 0.75, 29.65, 28.35, PIEDRA); contra(-118.9, 25.2, 1, 1.55, 0.75, 29.65, 28.35, PIEDRA);
+    for (const [x, z] of [[-120.5, 15.67], [-115.8, 15.85], [-111.2, 16.03]]) contra(x, z, -1, 1.3, 0.9, 29.65, 28.7, PIEDRA_O);
+    // Cuerpos bajos a un agua, apoyados en la nave. x0 y x1, extremos; s, lado; z0 y z1, muro de fuera en cada extremo; h0, tejado contra la nave; h1, en el muro de fuera; t0 y t1, extremo libre.
+    const cuerpo = (x0: number, x1: number, s: 1 | -1, z0: number, z1: number, h0: number, h1: number, t0: boolean, t1: boolean, c: string, sem: number) => {
+      const zn = (x: number) => (s > 0 ? 25.1 + ((x + 127.4) * 0.2) / 20.25 : 15.4 + ((x + 127.3) * 0.8) / 20.45), A: P2 = [x0, z0], B: P2 = [x1, z1], A0: P2 = [x0, zn(x0)], B0: P2 = [x1, zn(x1)], y0 = Math.min(...[A, B, A0, B0].map((p) => suelo(...p))) - 0.7;
+      const F = s > 0 ? pl(A, B) : pl(B, A); piedra(F, cuadro(0, F.L, y0, h1), [], c); F.con(m, LABRADA, () => F.caja(m, 0, F.L, h1 - 0.1, h1 + 0.03, 0, 0.1, LAJA));
+      for (const [p, q, o] of [[A0, A, 0], [B, B0, 1]] as [P2, P2, number][]) { const Q = s > 0 ? pl(p, q) : pl(q, p), alto0 = (o === 0) === (s > 0); piedra(Q, [[0, y0], [Q.L, y0], [Q.L, alto0 ? h1 : h0], [0, alto0 ? h0 : h1]], [], c); }
+      // Tejado con vuelo al frente y en los extremos libres; mete el borde alto en el muro y lo remata una junta de mortero.
+      const v = 0.2, a0 = x0 - (t0 ? 0.14 : 0), a1 = x1 + (t1 ? 0.14 : 0), k = (h0 - h1) / Math.abs(z0 - zn(x0)), up = 0.05, e0: V3 = [a0, h1 - k * v + up, z0 + s * v], e1: V3 = [a1, h1 - k * v + up, z1 + s * v], n0: V3 = [a0, h0 + up, zn(a0) - s * 0.02], n1: V3 = [a1, h0 + up, zn(a1) - s * 0.02], b = (p: V3): V3 => [p[0], p[1] - 0.07, p[2]];
+      if (s > 0) faldon(m, d, e0, e1, n1, n0, TEJAS, TEJA_B, sem); else faldon(m, d, e1, e0, n0, n1, TEJAS, TEJA_B, sem);
+      m.con(MAT.barro, () => { m.quad(b(e0), b(e1), e1, e0, '#8d705a', [0, 0, s]); m.quad(b(e0), b(e1), b(n1), b(n0), '#8d705a', [0, -1, 0]); for (const [p, q, g] of [[e0, n0, -1], [e1, n1, 1]] as [V3, V3, number][]) m.quad(b(p), b(q), q, p, '#8d705a', [g, 0, 0]); });
+      m.con(MAT.enfoscado, () => { const j = (p: V3, dz: number, dy: number): V3 => [p[0], p[1] + dy, p[2] + s * (0.02 + dz)]; m.quad(j(n0, 0.2, 0.1 - k * 0.2), j(n1, 0.2, 0.1 - k * 0.2), j(n1, 0.005, 0.24), j(n0, 0.005, 0.24), '#a89a85', [0, 0.7, s]); });
+      choca(A0, A, B, B0);
+    };
+    cuerpo(-127.4, -121.45, 1, 27.4, 27.5, 27.4, 26.7, true, true, PIEDRA, 5); // sacristía
+    cuerpo(-121.45, -112.8, 1, 26.8, 26.9, 28.1, 27.2, true, false, PIEDRA, 6); // capillas del sur, hasta la torre
+    cuerpo(-121.1, -106.87, -1, 14.2, 14.77, 28.6, 27.9, true, true, PIEDRA_O, 7); // capillas del norte
   }
 
   // ==================== torre ====================
@@ -87,7 +104,7 @@ export function mallaIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) =
     B.E.con(m, LABRADA, () => { B.E.caja(m, 3.29, 3.62, 26.46, 27.22, 0, 0.012, '#a18a66', 0.004); B.E.caja(m, 0.98, 1.16, 29.02, 29.3, 0, 0.02, '#d8d2c6', 0.005); B.E.caja(m, 1.0, 1.15, 28.72, 28.92, 0, 0.02, '#d2cbbd', 0.005); B.E.caja(m, 0, B.E.L, 21.7, Y0 + 0.14, 0, 0.16, LAJA, 0.02); });
     const M = tramo(0.03, C1, C2, { E: [a2] }, 0.4, col); negro(M.E, a2, -0.39);
     // Cuerpo de campanas: huecos de verdad y cámara por dentro.
-    const G = 0.95, ho: Partial<Record<Cara, P2[][]>> = { E: [vano(1.72, 1.35, 36.78, 40.42), vano(4.15, 1.35, 36.78, 40.42)], S: [vano(1.82, 1.15, 36.78, 40.3), vano(3.9, 1.15, 36.78, 40.3)], W: [vano(3.04, 1.03, 36.72, 39.5)] };
+    const G = 0.95, ho: Partial<Record<Cara, P2[][]>> = { E: [vano(1.72, 1.35, 36.78, 40.42), vano(4.15, 1.35, 36.78, 40.42)], S: [vano(1.82, 1.15, 36.78, 40.3), vano(3.9, 1.15, 36.78, 40.3)], W: [vano(3.04, 1.03, 36.72, 39.5)], N: [vano(2.94, 1.35, 36.78, 40.42)] };
     tramo(0.06, C2, C3, ho, G, col); // por dentro, dovelas y campanas: iglesiaCampanario.ts
     // Antepecho: mechinales en hilera y dos saeteras a poniente.
     const mech = (n: number, s0: number, s1: number, h: number) => Array.from({ length: n }, (_, k) => { const s = s0 + ((s1 - s0) * k) / (n - 1), w = 0.09 + 0.05 * al(k * 3.7 + h); return cuadro(s - w, s + w, h - 0.02, h + 0.11 + 0.04 * al(k * 1.7)); });

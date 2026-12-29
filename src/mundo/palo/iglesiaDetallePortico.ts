@@ -1,7 +1,7 @@
 /** Pórtico de San Martín de Palo, con su portada, sus bancos y el cuerpo de piedra que asoma tras el arco norte.
  *  Medidas: rayos desde la cámara resuelta de la foto libre de 2010, contrastados con la planta del Catastro; colores y desconchados, foto del Catastro de 2015.
  *  Puerta de 1804: foto de detalle de la ficha SIPCA 1-INM-HUE-003-168-003; el eje de la puerta sale de la planta de esa ficha.
- *  SIN FOTO: la cara norte por fuera (se deja sin pilastras), la mitad norte de la portada (se repite la del sur) y el techo de dentro (encalado liso). */
+ *  SIN FOTO: la cara norte por fuera (se deja sin pilastras), la mitad norte de la portada (se repite la del sur). Techo liso con rosetón: foto de septiembre de 2021. */
 import { MAT, type Malla, type V3 } from '../malla';
 import type { Segmento } from '../edificios';
 import { al, ARRIBA, arco, cuadro, obra, type P2, Plano, TABLON, tono } from '../obra';
@@ -106,6 +106,8 @@ export function mallaPorticoIglesia(m: Malla, d: Malla, suelo: (x: number, z: nu
     }
   });
   m.con(MAT.piedra, () => { for (const a of [p0 - 0.4, p1 + 0.12]) W.caja(m, a, a + 0.29, Y0 - 0.1, 22.4, F, F + 0.12, PIEDRA_G, 0.015); W.caja(m, p0 - 0.05, p1 + 0.05, Y0 - 0.1, Y0 + 0.045, -0.1, 0.2, '#9a9284', 0.015); });
+  // Rosetón granate pintado en el centro del techo (foto de usuario de septiembre de 2021; tamaño estimado).
+  m.con(MAT.enfoscado, () => { const n = 24, c: V3 = [(xO + xE - G) / 2, YT - 0.004, 21.24]; for (let k = 0; k < n; k++) { const q = (i: number): V3 => [c[0] + Math.cos((i * Math.PI * 2) / n) * 0.34, c[1], c[2] + Math.sin((i * Math.PI * 2) / n) * 0.34]; m.tri(c, q(k), q(k + 1), '#6e3a31', [0, -1, 0]); } });
   // Bancos corridos: losa gris de canto redondo sobre murete.
   for (const [a, b] of [[G, p0 - 0.42], [p1 + 0.43, W.L - G]]) { W.con(m, 49, () => W.caja(m, a, b, Y0 - 0.1, 22.24, F, 0.36, PIEDRA_G)); m.con(MAT.hormigon, () => W.caja(m, a, b, 22.24, 22.33, F, 0.42, BANCO, 0.035)); }
   pelado(W, G, p0 - 0.4, 22.33, 22.6, 0.14, F + 0.004, 12); pelado(W, p1 + 0.42, W.L - G, 22.33, 22.55, 0.14, F + 0.004, 15);

@@ -5,6 +5,7 @@
 import { MAT, type Malla, type V3 } from '../malla';
 import type { Segmento } from '../edificios';
 import { mata } from '../maceteros';
+import { mallaFuenteUltra } from './fuenteUltra';
 import { al, ARRIBA, esfera, type P2, Plano, tono, torno, tubo } from '../obra';
 
 type Suelo = (x: number, z: number) => number;
@@ -15,16 +16,28 @@ const TAU = Math.PI * 2, muroA = (z: number) => { let k = 0; while (k < 2 && z >
 
 export function mallaFuente(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
   const seg: Segmento[] = [], cerco = (p: P2[]) => p.forEach((a, i) => seg.push([...a, ...p[(i + 1) % p.length]]));
-  enlosado(m, suelo); pila(m, d, suelo, cerco); abrevadero(m, d, suelo, cerco, seg); poyo(m, d, suelo, cerco); pilas(m, d, suelo, cerco); arboles(m, d, suelo, cerco);
+  enlosado(m, suelo); pila(m, d, suelo, cerco); abrevadero(m, d, suelo, cerco, seg); poyo(m, suelo, cerco); pilas(m, d, suelo, cerco); arboles(m, d, suelo, cerco);
+  mallaFuenteUltra(d, suelo, muroA);
   return seg;
 }
 
-/** Losas irregulares de la calle baja: el rincón de la fuente, la faja que cruza hacia el templete y la entrada de la cochera. El resto es hormigón. */
+/** Losas irregulares de la calle baja, con la junta de mortero clara a la vista: el rincón de la fuente, la faja que cruza hacia el templete y la entrada de la cochera. El resto es hormigón. */
 function enlosado(m: Malla, suelo: Suelo) {
-  const paño = (z0: number, z1: number, a: (z: number) => number, b: (z: number) => number) => { const n = Math.ceil((z1 - z0) / 0.8); for (let j = 0; j < n; j++) { const p = z0 + ((z1 - z0) * j) / n, q = z0 + ((z1 - z0) * (j + 1)) / n, k = Math.ceil((b(p) - a(p)) / 0.9), V = (z: number, t: number): V3 => { const x = a(z) + (b(z) - a(z)) * t; return [x, suelo(x, z) + 0.045, z]; };
-    for (let i = 0; i < k; i++) m.quad(V(p, i / k), V(p, (i + 1) / k), V(q, (i + 1) / k), V(q, i / k), tono('#7d7565', al(i * 3.1 + j * 7.7 + z0), 0.07), ARRIBA); } };
-  const raya = (z: number) => -17.77 + (z - 7.47) * 0.203;
-  m.con(MAT.losa, () => { m.giro = 0.5; paño(6.7, 12, (z) => muroA(z) + 0.05, raya); paño(12, 13.9, (z) => muroA(z) + 0.05, () => -14.1); paño(4.75, 6.7, () => -17.95, () => -14); m.giro = 0; });
+  const raya = (z: number) => -17.77 + (z - 7.47) * 0.203, T = 0.6, CS = ['#7d7464', '#776f60', '#837866', '#736a5a', '#80705d', '#7a7365', '#7b7363'], sit = (i: number, j: number): P2 => [(i + 0.5 + 0.7 * (al(i * 7.1 + j * 13.3) - 0.5)) * T * 1.15, (j + 0.5 + 0.34 * (al(i * 3.7 + j * 17.9) - 0.5)) * T];
+  /** Recorta un polígono por la recta a-b y se queda con el lado izquierdo de las cotas negativas. */
+  const corta = (q: P2[], f: (p: P2) => number) => { const o: P2[] = []; q.forEach((p, k) => { const w = q[(k + 1) % q.length], u = f(p), v = f(w); if (u <= 0) o.push(p); if (u < 0 !== v < 0) { const e = u / (u - v); o.push([p[0] + (w[0] - p[0]) * e, p[1] + (w[1] - p[1]) * e]); } }); return o; };
+  const paño = (z0: number, z1: number, a: (z: number) => number, b: (z: number) => number) => {
+    const n = Math.ceil((z1 - z0) / 0.6), V = (x: number, z: number, h: number): V3 => [x, suelo(x, z) + h, z];
+    m.con(MAT.hormigon, () => { for (let j = 0; j < n; j++) { const p = z0 + ((z1 - z0) * j) / n, q = z0 + ((z1 - z0) * (j + 1)) / n, k = Math.ceil((b(p) - a(p)) / 0.7), X = (z: number, t: number) => a(z) + (b(z) - a(z)) * t; for (let i = 0; i < k; i++) m.quad(V(X(p, i / k), p, 0.038), V(X(p, (i + 1) / k), p, 0.038), V(X(q, (i + 1) / k), q, 0.038), V(X(q, i / k), q, 0.038), '#8f8676', ARRIBA); } });
+    const lado = (f: (z: number) => number, s: number) => (p: P2) => (p[0] - f(p[1])) * s;
+    m.con(MAT.piedra, () => { for (let j = Math.floor(z0 / T) - 1; j <= Math.ceil(z1 / T); j++) for (let i = Math.floor(-23 / T / 1.15) - 1; i <= Math.ceil(-13 / T / 1.15); i++) {
+      const c = sit(i, j); let q: P2[] = [[c[0] - 1, c[1] - 1], [c[0] + 1, c[1] - 1], [c[0] + 1, c[1] + 1], [c[0] - 1, c[1] + 1]];
+      for (let e = -2; e <= 2 && q.length > 2; e++) for (let h = -2; h <= 2; h++) { if (!e && !h) continue; const o = sit(i + e, j + h), dx = o[0] - c[0], dz = o[1] - c[1], l = Math.hypot(dx, dz), k = l / 2 - 0.009 - 0.009 * al(i * 3 + e + j * 5 + h); q = corta(q, (p) => ((p[0] - c[0]) * dx + (p[1] - c[1]) * dz) / l - k); if (q.length < 3) break; }
+      for (const f of [(p: P2) => z0 - p[1], (p: P2) => p[1] - z1, lado(a, -1), lado(b, 1)]) if (q.length > 2) q = corta(q, f);
+      if (q.length < 3) continue; const C = q.reduce((o, p): P2 => [o[0] + p[0] / q.length, o[1] + p[1] / q.length], [0, 0] as P2), col = tono(CS[Math.floor(al(i * 5.9 + j * 11.1) * CS.length)], al(i * 2.3 + j), 0.1); q.forEach((p, k) => { const w = q[(k + 1) % q.length]; m.tri(V(C[0], C[1], 0.053), V(p[0], p[1], 0.05), V(w[0], w[1], 0.05), col, ARRIBA); });
+    } });
+  };
+  paño(6.7, 12, (z) => muroA(z) + 0.05, raya); paño(12, 13.9, (z) => muroA(z) + 0.05, () => -14.1); paño(4.75, 6.7, () => -17.95, () => -14);
 }
 
 /** Superficie de revolución con el color por gajos: manchas de agua que bajan del borde. */
@@ -47,11 +60,9 @@ function pila(m: Malla, d: Malla, suelo: Suelo, cerco: (p: P2[]) => void) {
   m.con(MAT.piedra, () => redonda(m, c, [[0.24, 0.385, 0], [0.545, 0.385, 0], [0.57, 0.405, 0.05], [0.58, 0.5, 0.3], [0.585, 0.62, 0.6], [0.585, 0.735, 1], [0.572, 0.755, 1.2], [0.4, 0.763, 1.4], [0.14, 0.765, 1.8]], 44, (k, i, t) => (i < 1 ? '#3a372f' : t > 1.05 ? (al(Math.floor(k / 3) * 3.3 + i * 5.1) > 0.6 ? '#8f836e' : '#998d77') : T(k)), 0.03));
   // Pilar cuadrado de dos sillares, cornisa y bola.
   const u: P2 = [0.93, -0.368], v: P2 = [0.368, 0.93], caja = (r: number, y0: number, y1: number, b: number, col: string, r2 = r) => { for (const [e, f] of [[u, v], [v, [-u[0], -u[1]] as P2], [[-u[0], -u[1]] as P2, [-v[0], -v[1]] as P2], [[-v[0], -v[1]] as P2, u]] as [P2, P2][]) { const q = (s: number, R: number, y: number): V3 => [x + f[0] * R + e[0] * s, g + y, z + f[1] * R + e[1] * s], cc = tono(col, al(y0 * 31 + e[0] * 7), 0.09); m.quad(q(-r + b, r, y0), q(r - b, r, y0), q(r2 - b, r2, y1), q(-r2 + b, r2, y1), cc, [f[0], (r - r2) / (y1 - y0), f[1]]); if (b) m.quad(q(r - b, r, y0), [x + f[0] * (r - b) + e[0] * r, g + y0, z + f[1] * (r - b) + e[1] * r], [x + f[0] * (r2 - b) + e[0] * r2, g + y1, z + f[1] * (r2 - b) + e[1] * r2], q(r2 - b, r2, y1), cc, [f[0] + e[0], 0, f[1] + e[1]]); } }, tapa = (r: number, y: number, col: string) => { const q = (a: number, b: number): V3 => [x + u[0] * a + v[0] * b, g + y, z + u[1] * a + v[1] * b]; m.quad(q(-r, -r), q(r, -r), q(r, r), q(-r, r), col, ARRIBA); };
-  m.con(MAT.piedra, () => { caja(0.19, 0.765, 0.81, 0.012, OSCURA, 0.178); caja(0.176, 0.81, 0.935, 0.012, '#7a6c57'); caja(0.172, 0.943, 1.13, 0.012, '#80725b'); caja(0.166, 0.93, 0.945, 0, JUNTA); caja(0.176, 1.13, 1.165, 0, '#6d5e4a', 0.228); caja(0.236, 1.165, 1.215, 0.01, '#74664f'); tapa(0.236, 1.215, '#85755d'); torno(m, [x, g + 1.21, z], [[0.15, 0], [0.142, 0.025], [0.125, 0.03]], 16, OSCURA); esfera(m, [x, g + 1.235, z], 0.13, '#75674f', 14); });
+  m.con(MAT.piedra, () => { caja(0.19, 0.765, 0.81, 0.012, OSCURA, 0.178); caja(0.176, 0.81, 0.935, 0.012, '#7a6c57'); caja(0.172, 0.943, 1.13, 0.012, '#80725b'); caja(0.166, 0.93, 0.945, 0, JUNTA); caja(0.176, 1.13, 1.165, 0, '#6d5e4a', 0.228); caja(0.236, 1.165, 1.215, 0.01, '#74664f'); tapa(0.236, 1.215, '#85755d'); torno(m, [x, g + 1.21, z], [[0.15, 0], [0.142, 0.025], [0.125, 0.03]], 16, OSCURA); esfera(m, [x, g + 1.235, z], 0.13, '#5f5440', 16); });
   // Grifo de latón con mando claro, en la cara norte, bajo la cornisa.
   { const q = (f: number, y: number, s = 0): V3 => [x - v[0] * f + u[0] * s, g + y, z - v[1] * f + u[1] * s]; d.con(MAT.metal, () => { tubo(d, [q(0.165, 1.075), q(0.225, 1.075), q(0.238, 1.06), q(0.24, 1.035)], 0.011, '#a39a86', 7); tubo(d, [q(0.21, 1.075), q(0.21, 1.105)], 0.008, '#a39a86', 6); tubo(d, [q(0.21, 1.108, -0.022), q(0.21, 1.108, 0.022)], 0.007, '#c9d2d8', 6); }); }
-  // Liquen de la bola y la cornisa, y churretón del pilar.
-  d.con(MAT.liso, () => { for (let k = 0; k < 40; k++) { const a = al(k * 2.7) * TAU, e = al(k * 5.9) * 1.3, r = 0.132, n: V3 = [Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)], p: V3 = [x + n[0] * r, g + 1.235 + n[1] * r, z + n[2] * r], w = 0.005 + 0.008 * al(k * 8.1), t: V3 = [-Math.sin(a), 0, Math.cos(a)], b: V3 = [-Math.cos(a) * Math.sin(e), Math.cos(e), -Math.sin(a) * Math.sin(e)]; d.quad(...([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [p[0] + (t[0] * i + b[0] * j) * w, p[1] + (t[1] * i + b[1] * j) * w, p[2] + (t[2] * i + b[2] * j) * w]) as [V3, V3, V3, V3]), k % 3 ? '#a99a68' : '#5b523c', n); } });
   // Registro redondo de fundición al pie.
   { const tx = -18.58, tz = 10.62, y = suelo(tx, tz) + 0.05; m.con(MAT.metal, () => torno(m, [tx, y, tz], [[0.235, -0.01], [0.235, 0.004], [0.002, 0.004]], 22, '#4d3c37')); d.con(MAT.metal, () => { for (const r of [0.08, 0.15, 0.21]) torno(d, [tx, y + 0.003, tz], [[r + 0.008, 0], [r, 0.005], [r - 0.008, 0]], 20, '#5d4a43'); }); }
   cerco(Array.from({ length: 8 }, (_, k): P2 => [x + Math.cos((k * TAU) / 8) * 0.62, z + Math.sin((k * TAU) / 8) * 0.62]));
@@ -64,16 +75,13 @@ function abrevadero(m: Malla, d: Malla, suelo: Suelo, cerco: (p: P2[]) => void, 
   m.con(MAT.piedra, () => { const T = 0.12, L = 1.7, h = 0.55, y0 = 0.2; P.caja(m, 0, L, -0.15, h, -T, 0, '#7a705f', 0.035); for (const s of [0, L - T]) P.caja(m, s, s + T, -0.15, h, S, -T, '#7d7361', 0); m.quad(P.en(T, y0, -T), P.en(L - T, y0, -T), P.en(L - T, y0, S), P.en(T, y0, S), '#5d5748', ARRIBA);
     m.quad(P.en(T, y0, -T), P.en(L - T, y0, -T), P.en(L - T, h, -T), P.en(T, h, -T), '#6f6756', P.dir(0, 0, -1)); });
   // Respaldo: tres hiladas que se estrechan hasta la altura de la plaza.
-  const H: [number, number, number, number, string][] = [[-0.12, 1.42, -0.15, 0.93, '#7f7460'], [0.12, 1.02, 0.93, 1.3, '#7a6d58'], [0.4, 0.78, 1.3, 1.66, '#716a5b']];
+  const H: [number, number, number, number, string][] = [[-0.12, 1.42, -0.15, 0.93, '#857a68'], [0.12, 1.02, 0.93, 1.3, '#83786a'], [0.4, 0.78, 1.3, 1.66, '#7d7364']];
   m.con(MAT.piedra, () => { for (const [a, b, y0, y1, c] of H) P.caja(m, a, b, y0, y1, S - 0.2, S + 0.03, c, 0.015); });
-  d.con(MAT.liso, () => { for (const [s, y0, y1] of [[0.45, 0.57, 0.92], [1.0, 0.57, 0.92], [0.55, 0.94, 1.29]]) P.rect(d, s - 0.005, s + 0.005, y0, y1, S + 0.034, JUNTA); });
   // Muro que cierra la plaza por el norte y murete de la derecha, con sus desconchones.
   const E = en(-1.08, -S), W = new Plano(E, en(1.42, -S), g), R1 = 3.17, y1 = 1.74;
   m.con(MAT.enfoscado, () => { W.caja(m, -0.1, W.L, -0.15, y1, -0.2, 0, MURO); P.caja(m, 1.42, R1, -0.15, 1.22, S - 0.22, S, MURO, 0.01); P.caja(m, 1.42, R1 + 0.02, 1.22, 1.25, S - 0.24, S + 0.02, '#8d8172'); });
   // Relleno a la altura de la plaza entre ese muro y la casa.
   m.con(MAT.hormigon, () => m.quad(P.en(-1.3, y1, S), P.en(0.36, y1, S), P.en(0.36, y1, F), P.en(-1.6, y1, F), '#938d82', ARRIBA));
-  const roto = (Q: Plano, s: number, y: number, r: number, v: number, c: string, k: number) => { const n = 9, q = (i: number): V3 => { const a = (i / n) * TAU, e = r * (0.55 + 0.6 * al((i % n) * 3.1 + k)); return Q.en(s + Math.cos(a) * e, y + Math.sin(a) * e * 1.3, v); }; for (let i = 0; i < n; i++) d.tri(Q.en(s, y, v), q(i), q(i + 1), c, Q.n); };
-  d.con(MAT.enfoscado, () => { for (const [s, y, r, k] of [[1.75, 0.72, 0.12, 1], [2.0, 0.42, 0.07, 2], [2.35, 0.6, 0.15, 3], [2.62, 0.72, 0.11, 4], [3.0, 0.62, 0.1, 5], [1.72, 1.02, 0.08, 6]]) roto(P, s, y, r, S + 0.025, k % 2 ? '#8b7c6b' : '#93836f', k); for (const [s, y, r, k] of [[0.55, 0.95, 0.12, 7], [0.85, 0.75, 0.08, 8], [0.3, 1.3, 0.09, 9]]) roto(W, s, y, r, 0.006, '#8a7a68', k); });
   // Peldaños entre el murete y la casa: se ven el último y el pasamanos.
   m.con(MAT.piedra, () => { const n = 7, a = 0.35, L = R1 - a; for (let i = 0; i < n; i++) P.caja(m, a + (L * i) / n, i === n - 1 ? R1 : a + (L * (i + 1)) / n + 0.02, -0.15, y1 - ((y1 - 0.24) * i) / (n - 1), F, S - 0.22, tono('#857c6c', al(i * 3), 0.08)); });
   { const Q = new Plano(en(0.6, -F - 0.1), en(3.0, -F - 0.1), g); m.con(MAT.metal, () => { const a = Q.en(0.1, 2.35, 0), b = Q.en(2.5, 1.12, 0); tubo(m, [a, b], 0.02, '#4a443e', 6); for (const t of [0.08, 0.5, 0.92]) { const p = Q.en(0.1 + 2.4 * t, 2.35 - 1.23 * t, 0); tubo(m, [p, [p[0] - Q.n[0] * 0.09, p[1] - 0.03, p[2] - Q.n[2] * 0.09]], 0.01, '#4a443e', 4); } }); }
@@ -84,7 +92,7 @@ function abrevadero(m: Malla, d: Malla, suelo: Suelo, cerco: (p: P2[]) => void, 
 }
 
 /** Poyo corrido al pie del muro: mampuestos oscuros y losa con el canto redondeado, más ancho por el extremo sur. */
-function poyo(m: Malla, d: Malla, suelo: Suelo, cerco: (p: P2[]) => void) {
+function poyo(m: Malla, suelo: Suelo, cerco: (p: P2[]) => void) {
   const a: P2 = [-20.72, 10.5], b: P2 = [-21.14, 7.72], g = Math.min(suelo(...a), suelo(...b)) + 0.02, P = new Plano(b, a, g), Q = new Plano(a, [muroA(10.36) - 0.02, 10.36], g), fondo = (s: number) => { const p = P.en(s, 0, 0); return -(p[0] - muroA(p[2])) - 0.03; };
   // Plano mira al este: de norte (b) a sur (a).
   const cara = (X: Plano, L: number, v: number) => X.con(m, 2, () => X.rect(m, 0, L, -0.15, 0.4, v, '#6f685a'));
@@ -92,13 +100,12 @@ function poyo(m: Malla, d: Malla, suelo: Suelo, cerco: (p: P2[]) => void) {
   m.con(MAT.piedra, () => { const n = 5, V = (s: number, v: number, h: number): V3 => { const p = P.en(s, 0, 0); return [p[0] + v, g + h, p[2]]; }; for (let i = 0; i < n; i++) { const s0 = (P.L * i) / n + (i ? 0.006 : 0), s1 = (P.L * (i + 1)) / n - (i < n - 1 ? 0.006 : -0.03), c = tono('#77705f', al(i * 5.1), 0.1), f0 = fondo(s0), f1 = fondo(s1);
     m.quad(V(s0, 0.0, 0.5), V(s1, 0.0, 0.5), V(s1, f1, 0.5), V(s0, f0, 0.5), c, ARRIBA); m.quad(V(s0, 0.035, 0.47), V(s1, 0.035, 0.47), V(s1, 0, 0.5), V(s0, 0, 0.5), c, [1, 1, 0]); m.quad(V(s0, 0.035, 0.4), V(s1, 0.035, 0.4), V(s1, 0.035, 0.47), V(s0, 0.035, 0.47), c, [1, 0, 0]);
     if (i === n - 1) { m.quad(V(s1, 0.035, 0.4), V(s1, f1, 0.4), V(s1, f1, 0.47), V(s1, 0.035, 0.47), c, [0, 0, 1]); m.quad(V(s1, 0.035, 0.47), V(s1, f1, 0.47), V(s1 - 0.03, f1, 0.5), V(s1 - 0.03, 0, 0.5), c, [0, 1, 1]); } } });
-  d.con(MAT.liso, () => { for (let k = 0; k < 30; k++) { const s = P.L * al(k * 3.7), t = al(k * 6.1), w = 0.03 + 0.06 * al(k * 2.2), f = fondo(s) * t, p = P.en(s, 0, 0); if (f > -0.12) continue; const q = (i: number): V3 => { const an = i * 1.047, e = w * (0.6 + 0.6 * al(i * 2.1 + k)); return [p[0] + f + Math.cos(an) * e, g + 0.503, Math.min(a[1], p[2] + Math.sin(an) * e)]; }; for (let i = 0; i < 6; i++) d.tri([p[0] + f, g + 0.503, p[2]], q(i), q(i + 1), k % 3 ? '#6b6454' : '#827a69', ARRIBA); } });
   cerco([a, b, [muroA(7.72), 7.72], [muroA(10.36), 10.36]]);
 }
 
 /** Pila rectangular, tina troncocónica, piedra suelta y pila con plantas junto a la cochera. */
 function pilas(m: Malla, d: Malla, suelo: Suelo, cerco: (p: P2[]) => void) {
-  { const g = suelo(-20.6, 11.3) + 0.02, P = new Plano([-20.93, 11.62], [-20.2, 11.33], g), L = P.L, c = '#8d8372', e = 0.1; m.con(MAT.piedra, () => { P.caja(m, 0, L, -0.05, 0.3, -0.5, 0, c, 0.045); for (const [a, b, p, q] of [[0.03, L - 0.03, -0.12, -0.04], [0.03, L - 0.03, -0.5, -0.4], [0.03, 0.03 + e, -0.4, -0.12], [L - 0.03 - e, L - 0.03, -0.4, -0.12]]) P.caja(m, a, b, 0.3, 0.33, p, q, tono(c, al(a + p), 0.08), 0.01); m.quad(P.en(0.12, 0.306, -0.11), P.en(L - 0.12, 0.306, -0.11), P.en(L - 0.12, 0.306, -0.41), P.en(0.12, 0.306, -0.41), '#3b362c', ARRIBA); }); cerco([[-20.93, 11.62], [-20.2, 11.33], [-20.38, 10.87], [-21.1, 11.15]]); }
+  { const g = suelo(-20.6, 11.3) + 0.02, P = new Plano([-20.93, 11.62], [-20.2, 11.33], g), L = P.L, c = '#938a78', e = 0.1; m.con(MAT.piedra, () => { const y = 0.33, f = 0.13, ox = L - e - 0.03; P.caja(m, 0, L, -0.05, y, -e - 0.02, 0, c, 0.045); P.caja(m, 0, L, -0.05, y, -0.5, -0.4, c, 0.04); for (const [a, b] of [[0, e + 0.03], [ox, L]]) P.caja(m, a, b, -0.05, y - 0.004, -0.42, -0.1, tono(c, al(a), 0.06), 0.02); m.quad(P.en(e, f, -0.1), P.en(L - e, f, -0.1), P.en(L - e, f, -0.42), P.en(e, f, -0.42), '#6a6253', ARRIBA); m.quad(P.en(e, f, -e - 0.02), P.en(L - e, f, -e - 0.02), P.en(L - e, y, -e - 0.02), P.en(e, y, -e - 0.02), '#857b6a', P.dir(0, 0, -1)); m.quad(P.en(e, f, -0.4), P.en(L - e, f, -0.4), P.en(L - e, y, -0.4), P.en(e, y, -0.4), '#8b8170', P.n); }); cerco([[-20.93, 11.62], [-20.2, 11.33], [-20.38, 10.87], [-21.1, 11.15]]); }
   { const x = -21.05, z = 12.05, g = suelo(x, z) + 0.02; m.con(MAT.piedra, () => torno(m, [x, g, z], [[0.2, -0.05], [0.24, 0.02], [0.31, 0.44], [0.325, 0.47], [0.315, 0.5], [0.265, 0.5], [0.25, 0.38], [0.002, 0.38]], 20, '#7b6d58')); d.con(MAT.tierra, () => torno(d, [x, g, z], [[0.25, 0.385], [0.002, 0.39]], 14, '#4d4538')); cerco([[x - 0.3, z], [x, z + 0.3], [x + 0.3, z], [x, z - 0.3]]); }
   { const g = suelo(-21.2, 10.95) + 0.02; m.con(MAT.piedra, () => { torno(m, [-21.25, g, 10.95], [[0.36, -0.03], [0.34, 0.12], [0.26, 0.17], [0.002, 0.18]], 9, '#6a6355', 0.4); const P = new Plano([-21.35, 11.02], [-21.12, 10.94], g + 0.17); P.caja(m, 0, 0.22, 0, 0.05, -0.09, 0, '#ab9c7c', 0.015); }); }
   // Pila redondeada sobre dos tacos, con plantas; pegada a la pared, entre la cochera y la esquina.
