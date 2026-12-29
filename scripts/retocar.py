@@ -437,6 +437,7 @@ def sinCalzada(q):
             m = max(m, (c['ancho'] / 2 + .7 - math.dist(q[:2], (x, z)), x, z))
     if .1 < m[0] < 2.2: l = math.dist(q[:2], m[1:]) or 1; return [round(q[0] + (q[0] - m[1]) / l * m[0], 1), round(q[1] + (q[1] - m[2]) / l * m[0], 1), *q[2:]]
     return q
+d['arboles'] = [q for q in d['arboles'] if all(math.dist(q[:2], w) > .6 for w in t.get('sinArbol', []))]  # copas de la foto aérea que en Street View no están
 d['arboles'] = [sinCalzada(q) for q in d['arboles']]
 # scripts/pueblo.json, "despeja": contornos sin árboles automáticos (explanadas, patios); los puestos a mano se quedan.
 d['arboles'] = [q for q in d['arboles'] if not any(dentro(q[0], q[1], pts(o)) for o in PC.get('despeja', []))]

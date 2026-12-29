@@ -180,23 +180,29 @@ Sup mampuesto(vec3 c, vec4 a, vec3 w) {
   s.rel = vec3(0.5 - 0.17 * normalize(mr + 1e-4) * (1. - smoothstep(0.01, 0.06, dj)) * nit * vec2(-1.) * pz, 0.7 + 0.25 * pz); s.fuerza = 1.1;
   return s;
 }
-/** Sillarejo de la iglesia de Palo (tipo 49): hiladas de 15 a 25 cm, piezas de 25 a 70, arenisca ocre con piezas grises y juntas comidas. */
+/** Sillarejo de la iglesia de Palo (tipo 49): hiladas de 10 a 24 cm que ondulan, lajas partidas en dos, arenisca parda y gris, y mortero a ratos lavado y a ratos rebosante. a.y es la cota absoluta. */
 Sup sillarejo(vec3 c, vec4 a) {
   Sup s; s.met = 0.; s.rug = 0.95; float u = a.x, v = a.y, fb = max(fwidth(u), fwidth(v)) * 0.7; vec2 q = a.xy; s.uv = q / 1.6;
-  float vo = v + 0.02 * (ruido(q * vec2(0.9, 0.5)) - 0.5), par = floor(vo / 0.41), alt = 0.15 + 0.1 * h21(vec2(par, 5.)), vv = vo - par * 0.41, arriba = step(alt, vv);
-  float fila = par * 2. + arriba, hf = arriba > 0.5 ? 0.41 - alt : alt, y = arriba > 0.5 ? vv - alt : vv, an = 0.36 + 0.24 * h21(vec2(fila, 3.)), uu = u / an + 7. * h21(vec2(fila, 7.)), k = floor(uu);
-  float j0 = k + 0.62 * (h21(vec2(k, fila)) - 0.5), j1 = k + 1. + 0.62 * (h21(vec2(k + 1., fila)) - 0.5);
-  if (uu < j0) { k -= 1.; j1 = j0; j0 = k + 0.62 * (h21(vec2(k, fila)) - 0.5); } else if (uu > j1) { k += 1.; j0 = j1; j1 = k + 1. + 0.62 * (h21(vec2(k + 1., fila)) - 0.5); }
-  vec2 id = vec2(k, fila), xy = vec2((uu - j0) * an, y), tam = vec2((j1 - j0) * an, hf), bo = min(xy, tam - xy);
-  float r1 = h21(id + 1.7), r2 = h21(id + 9.3), r3 = h21(id + 4.1), nit = smoothstep(0.13, 0.03, fb), dj = min(bo.x, bo.y) + 0.014 * (ruido(q * 11.) - 0.5), ju = 0.003 + 0.007 * r3, pz = smoothstep(ju - fb, ju + 0.009 + fb, dj);
+  float vo = v + 0.075 * (ruido(q * vec2(0.6, 0.45)) - 0.5) + 0.016 * (ruido(q * vec2(3.1, 2.)) - 0.5), par = floor(vo / 0.37), alt = 0.11 + 0.14 * h21(vec2(par, 5.)), vv = vo - par * 0.37, arriba = step(alt, vv);
+  float fila = par * 2. + arriba, hf = arriba > 0.5 ? 0.37 - alt : alt, y = arriba > 0.5 ? vv - alt : vv, an = 0.3 + 0.22 * h21(vec2(fila, 3.)), uu = u / an + 7. * h21(vec2(fila, 7.)), k = floor(uu);
+  float j0 = k + 0.78 * (h21(vec2(k, fila)) - 0.5), j1 = k + 1. + 0.78 * (h21(vec2(k + 1., fila)) - 0.5);
+  if (uu < j0) { k -= 1.; j1 = j0; j0 = k + 0.78 * (h21(vec2(k, fila)) - 0.5); } else if (uu > j1) { k += 1.; j0 = j1; j1 = k + 1. + 0.78 * (h21(vec2(k + 1., fila)) - 0.5); }
+  vec2 id = vec2(k, fila); if (hf > 0.13 && h21(id + 6.6) > 0.6) { float m = hf * (0.38 + 0.24 * h21(id + 2.2)); if (y > m) { y -= m; hf -= m; id += 0.37; } else hf = m; }
+  vec2 xy = vec2((uu - j0) * an, y), tam = vec2((j1 - j0) * an, hf), bo = min(xy, tam - xy);
+  float r1 = h21(id + 1.7), r2 = h21(id + 9.3), r3 = h21(id + 4.1), nit = smoothstep(0.12, 0.025, fb), dj = min(bo.x, bo.y) + 0.022 * (ruido(q * 13.) - 0.5), ju = 0.003 + 0.011 * r3 * r3, pz = smoothstep(ju - fb, ju + 0.01 + fb, dj);
   vec2 dx = dFdx(q) / 1.6, dy = dFdy(q) / 1.6; vec3 g = max(granoSillar(q / 1.6 + vec2(r2, r1) * 7., 0., dx, dy), vec3(0.4));
-  vec3 to = mix(vec3(0.82, 0.8, 0.77), vec3(1.12, 1.1, 1.05), r1); to = mix(to, vec3(0.8, 0.86, 0.98) * (0.8 + 0.3 * r1), step(0.8, r2)); to = mix(to, vec3(1.08, 0.97, 0.84), step(r2, 0.1));
-  float vieja = smoothstep(0.42, 0.7, nubes(q * 0.33 + 7.)), h = v - a.w;
-  vec3 cl = c * mix(vec3(1.), to, 0.3 + 0.6 * nit) * mix(vec3(1.), g, 0.75) * (0.86 + 0.26 * ruido(q * 4. + r2 * 30.)), mo = c * vec3(0.5, 0.47, 0.44);
-  s.c = mix(cl * 0.95, mix(mo, cl, pz), nit) * mix(vec3(1.05), vec3(0.82, 0.83, 0.85), vieja) * (0.86 + 0.26 * nubes(q * 0.6 + 19.));
+  float vieja = smoothstep(0.35, 0.68, nubes(q * 0.3 + 7.)), torre = step(a.w, 25.), alta = smoothstep(40.5, 41., v), h = v - a.w;
+  c = mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))) * vec3(1.04, 1., 0.92), 0.22 * vieja + 0.3 * alta) * mix(vec3(1.07, 1., 0.84), vec3(1.), alta);
+  vec3 to = mix(vec3(0.78, 0.77, 0.75), vec3(1.14, 1.12, 1.07), r1); to = mix(to, vec3(0.74, 0.79, 0.86) * (0.82 + 0.3 * r1), step(0.74, r2)); to = mix(to, vec3(1.08, 0.97, 0.84), step(r2, 0.12));
+  float lava = smoothstep(0.4, 0.66, nubes(q * 0.55 + 41.)) * (1. - alta);
+  vec3 cl = c * mix(vec3(1.), to, 0.3 + 0.6 * nit) * mix(vec3(1.), g, 0.8) * (0.8 + 0.36 * ruido(q * 5. + r2 * 30.)), mo = mix(c * vec3(0.36, 0.34, 0.32), c * vec3(1.02, 1., 0.95), lava * 0.85);
+  s.c = mix(cl * mix(0.88, 0.97, lava), mix(mo, mix(cl, c * 1.02, lava * 0.22), pz), nit) * mix(vec3(1.06), vec3(0.76, 0.77, 0.79), vieja * 0.7) * (0.84 + 0.3 * nubes(q * 0.6 + 19.)) * (1. - 0.3 * alta);
+  // Chorretones negros bajo las tres impostas de la torre y liquen en el antepecho.
+  float ch = smoothstep(1.3, 0., 32.25 - v) * step(v, 32.3) * step(30.9, v) + smoothstep(1.1, 0., 36.1 - v) * step(v, 36.15) + smoothstep(0.9, 0., 40.6 - v) * step(v, 40.65) + alta * 0.75;
+  s.c *= mix(vec3(1.), vec3(0.5, 0.49, 0.48), clamp(ch, 0., 1.) * torre * smoothstep(0.42, 0.72, ruido(vec2(q.x * 2.3, q.y * 0.35)) * 0.65 + 0.35 * ruido(q * 9.)));
   s.c *= mix(1., 0.74, smoothstep(1.2, 0., h - 0.6 * nubes(q * 0.8)));
-  vec2 b = vec2(xy.x < tam.x * 0.5 ? -1. : 1., y < hf * 0.5 ? -1. : 1.) * step(bo, vec2(0.018)) * nit;
-  s.rel = vec3(0.5 + 0.32 * b + 0.12 * vec2(ruido(q * 24.) - 0.5, ruido(q * 24. + 9.) - 0.5), 0.9); s.fuerza = 1.;
+  vec2 b = vec2(xy.x < tam.x * 0.5 ? -1. : 1., y < hf * 0.5 ? -1. : 1.) * step(bo, vec2(0.016)) * nit * (1. - 0.6 * lava);
+  s.rel = vec3(0.5 + 0.34 * b + 0.2 * vec2(ruido(q * 24.) - 0.5, ruido(q * 24. + 9.) - 0.5), 0.9); s.fuerza = 1.1;
   return s;
 }
 /** Bloque visto del cementerio de Palo (tipo 50): piezas iguales de 40 x 20 cm, gris tostado, con la llaga algo más clara. */

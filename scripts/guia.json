@@ -10,7 +10,7 @@
   {
    "id": "iglesia-de-san-martin",
    "h": "Iglesia parroquial de San Martín",
-   "pos": "-91,28,0&yaw=73&pitch=22",
+   "pos": "-91,36.2,0&yaw=53&pitch=17",
    "alt": "Iglesia parroquial de San Martín recreado en 3D",
    "tipo": "Church",
    "t": [
@@ -21,7 +21,7 @@
   {
    "id": "plaza-mayor",
    "h": "Plaza Mayor y Ayuntamiento",
-   "pos": "-15,15.3,0&yaw=53&pitch=6",
+   "pos": "-22,16,0&yaw=55&pitch=8",
    "alt": "Plaza Mayor y Ayuntamiento recreado en 3D",
    "tipo": "CityHall",
    "t": [

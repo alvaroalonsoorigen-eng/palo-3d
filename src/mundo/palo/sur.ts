@@ -240,7 +240,7 @@ export function mallaSur(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
   }
   // Número 10: piedra, garaje de tablas y gran porche de madera a dos aguas con barandilla.
   {
-    const o: P2 = [9.0, 269.05], r: P2 = [8.4, 257.6], Y = bajo([9.4, 269], [8.9, 257.6]), M = '#6f5240', c = T.casa(o, r, Y, { mat: 2, c: '#a89d88' }, M, TEJA_A), L = c.L, F = 5.8, ac = 7.9, yc = 5.55, pe = 0.43, t = agua2(ac, yc - 0.16, pe), k = '#8a6145';
+    const o: P2 = [9.0, 269.05], r: P2 = [8.4, 257.6], Y = bajo([9.4, 269], [8.9, 257.6]), M = '#6f5240', c = T.casa(o, r, Y, { mat: 2, c: '#9b958a' }, M, TEJA_A), L = c.L, F = 5.8, ac = 7.9, yc = 5.55, pe = 0.43, t = agua2(ac, yc - 0.16, pe), k = '#8a6145';
     c.pared([0, 0], [L, 0], t, [{ s: 1.75, w: 2.4, y1: 2.0, t: 'g', k: '#7f4c3a' }, { s: 6.1, w: 0.95, y0: 0.9, y1: 2.1, t: 'c', k }, { s: 9.05, w: 0.85, y1: 2.1, t: 'p', k }, { s: 10.35, w: 1.0, y0: 0.85, y1: 2.1, t: 'c', k }, { s: 7.0, w: 0.75, y0: 3.35, y1: 4.15, t: 'c', k: '#5f4636' }], [ac]);
     c.pared([L, 0], [L, F], () => t(L), [{ s: 2.0, w: 0.9, y0: 0.9, y1: 2.0, t: 'c', k: '#5f4636' }]); c.pared([L, F], [0, F], t, [], [ac]); c.pared([0, F], [0, 0], () => t(0));
     c.tejado(-0.5, ac, L + 0.45, -0.55, F + 0.4, yc, pe); for (const b of [1.9, 4.6]) c.buhardilla(ac, yc, pe, ac + 1.9, b);
@@ -255,7 +255,7 @@ export function mallaSur(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
   }
   // Número 12: hastial de piedra clara, garaje de tablas retranqueado y verja de dos hojas.
   {
-    const o: P2 = [14.2, 289.8], r: P2 = [13.8, 280.9], Y = bajo([14.5, 289.8], [14.2, 281]), M = '#705443', c = T.casa(o, r, Y, { mat: 2, c: '#b3aa96' }, M, TEJA_G), L = c.L, F = 7.8, ac = 5.4, yc = 4.05, pe = 0.29, t = agua2(ac, yc - 0.16, pe), k = '#8a6248', E = L + 3;
+    const o: P2 = [14.2, 289.8], r: P2 = [13.8, 280.9], Y = bajo([14.5, 289.8], [14.2, 281]), M = '#705443', c = T.casa(o, r, Y, { mat: 2, c: '#a49f94' }, M, TEJA_G), L = c.L, F = 7.8, ac = 5.4, yc = 4.05, pe = 0.29, t = agua2(ac, yc - 0.16, pe), k = '#8a6248', E = L + 3;
     c.pared([0, 0], [L, 0], t, [{ s: 5.6, w: 1.6, y0: 0.85, y1: 2.15, t: 'c', k, din: '#cbbda0' }], [ac]);
     c.pared([L, 0], [L, 1.95], () => t(L), [{ s: 0.95, w: 1.0, y0: 0.85, y1: 2.1, t: 'c', k: '#5f4434' }]); c.pared([L, 1.95], [E, 1.95], (s) => t(L + s), [{ s: 1.2, w: 1.95, y1: 1.95, t: 'g', k: '#5c4233' }, { s: 2.6, w: 0.7, y1: 1.95, t: 'p', k }]);
     c.pared([E, 1.95], [E, F], () => t(E)); c.pared([E, F], [-1.2, F], (s) => t(E - s), [], [E - ac]); c.pared([-1.2, F], [-1.2, 3.65], () => t(-1.2)); c.pared([-1.2, 3.65], [0, 3.65], (s) => t(-1.2 + s)); c.pared([0, 3.65], [0, 0], () => t(0));

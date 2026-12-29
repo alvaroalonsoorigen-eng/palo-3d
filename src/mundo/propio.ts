@@ -1,6 +1,7 @@
 /** Cotas y piezas propias del pueblo. */
 import { sueloIglesia } from './palo/iglesiaEntorno';
 import { mallaPlaza, preparaPlaza } from './palo/suelos-plaza';
+import { mallaMarcas } from './palo/suelos-marcas';
 import { mallaBarrio } from './palo/suelos-barrio';
 import { mallaMobiliarioPalo } from './palo/calle';
 import type { Datos } from '../datos';
@@ -35,4 +36,4 @@ function rendijas(d: Datos, suelo: (x: number, z: number) => number, m: Malla, s
   } });
 }
 
-export function mallaPropia(d: Datos, suelo: (x: number, z: number) => number, m: Malla, segs: Segmento[]) { const K = detalles(suelo, m, segs, (x, z) => enCalle(d, x, z, 0.2)); mallaPlaza(d, m, segs); mallaBarrio(d, m, segs); mallaViario(d, suelo, m, segs, K); rendijas(d, suelo, m, segs); pendiente = () => { mallaCalle(d, suelo, m, segs, K); mallaMobiliarioPalo(d, suelo, m, segs, K); }; }
+export function mallaPropia(d: Datos, suelo: (x: number, z: number) => number, m: Malla, segs: Segmento[]) { const K = detalles(suelo, m, segs, (x, z) => enCalle(d, x, z, 0.2)); mallaPlaza(d, m, segs); mallaBarrio(d, m, segs); mallaMarcas(K); mallaViario(d, suelo, m, segs, K); rendijas(d, suelo, m, segs); pendiente = () => { mallaCalle(d, suelo, m, segs, K); mallaMobiliarioPalo(d, suelo, m, segs, K); }; }

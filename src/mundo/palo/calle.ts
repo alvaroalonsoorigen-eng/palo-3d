@@ -15,7 +15,7 @@ const FORJA = '#1d1e20', VIDRIO = '#e6e2d3', GRIS = '#9aa0a4', AZUL = '#1b2f7e',
 /** Faroles de brazo: x, z leídos, hacia dónde mira la pared y alto del brazo. */
 const FAROLES: [number, number, number, number, number][] = [
   [-26.7, -9.3, -1, 0.2, 3.7], [-15.5, 3.1, 1, 0.2, 3.7], [-13.75, 15.8, -1, 0, 3.3], [-0.6, 9.6, -0.5, -0.8, 3.5], [7.9, 1.8, -0.3, -1, 3.4],
-  [-38.6, -17.4, 1, 0, 3.5], [-33.6, 28.3, -0.4, -0.9, 3.4], [-41, 13, 1, -0.2, 3.6], [-35, -45, 0.9, -0.5, 3.9], [-20.6, -54.4, -0.9, 0.5, 3.6],
+  [-38.6, -17.4, 1, 0, 3.5], [-33.5, 29, 0.9, -0.4, 3.4], [-41, 13, 1, -0.2, 3.6], [-35, -45, 0.9, -0.5, 3.9], [-20.9, -53.3, -0.9, 0.4, 3.6],
   [-8.6, -64.9, 0.6, 0.8, 3.4], [-12.1, -59, 0.8, -0.6, 3.4], [-37.2, -57.6, -0.9, 0.4, 3.7], [33.7, -37.2, 0.8, 0.6, 3.9], [46.3, -59.7, 0.7, 0.7, 3.2],
   [19.5, -3.5, -0.2, -1, 4], [18, -19.6, 1, 0, 3.5],
 ];
@@ -26,7 +26,7 @@ const ALTAS: [number, number, number, number][] = [[2.2, 143.4, -1, 0.1], [6, 16
 /** Placas azules: x, z, cara de la pared, alto y nombre. */
 const PLACAS: [number, number, number, number, number, string, string][] = [
   [-13.2, 15.2, -0.2, -1, 3.0, 'calle', 'Mayor'], [-12.5, 23.5, 0, 1, 3.0, 'calle', 'El Saco'], [-38.6, -17.9, 1, 0, 2.95, 'calle', 'La Virgen'], [-33.7, -7.9, 0.8, 0.5, 2.6, 'calle', 'S. Victorián'],
-  [-43.7, 22.2, 1, 0.1, 2.9, 'calle', 'La Iglesia'], [-31.9, -50.5, 0.5, 0.9, 3.0, 'calle', 'Meca'], [-13.3, -58.8, -0.5, -0.9, 2.6, 'calle', 'Meca'], [19.5, -26.4, -0.9, 0.4, 2.9, 'calle', 'Meca'], [-25, -28.3, -0.9, 0.4, 2.7, '', ''],
+  [-43.7, 22.2, 1, 0.1, 2.9, 'calle', 'La Iglesia'], [-31.9, -50.5, 0.5, 0.9, 2.7, 'calle', 'Meca'], [-13.3, -58.8, -0.5, -0.9, 2.6, 'calle', 'Meca'], [19.5, -26.4, -0.9, 0.4, 2.9, 'calle', 'Meca'], [-25, -28.3, -0.9, 0.4, 2.7, '', ''],
 ];
 
 export function mallaMobiliarioPalo(d: Datos, suelo: Suelo, m: Malla, segs: Segmento[], K: Piezas) {
@@ -76,14 +76,14 @@ export function mallaMobiliarioPalo(d: Datos, suelo: Suelo, m: Malla, segs: Segm
   const placa = (P: Pared, y: number, a: string, b: string) => { const w = b.length > 7 ? 0.29 : 0.24, h = 0.15; caja(P, -w, w, y - h, y + h, 0, 0.022, BLANCO, MAT.plastico); m.con(MAT.plastico, () => P.plano(m, -w + 0.014, w - 0.014, y - h + 0.014, y + h - 0.014, 0.025, AZUL)); if (a) texto(P, a, 0, y + 0.045, 0.05, 0.028, BLANCO, true, w); if (b) texto(P, b, 0, y - 0.085, 0.085, 0.028, BLANCO, true, w * 1.72); };
   for (const [x, z, nx, nz, h, a, b] of PLACAS) { const { P, y } = pared(x, z, nx, nz, h); placa(P, y, a, b); }
   // Sobre muros: la calle Barrio, el pie de la calle La Iglesia y la calle Baja. Solo si el muro está puesto.
-  const muro = (d.terreno.casco as { muro?: { p: number[] } }).muro?.p;
+  const muro = (d.casco as { salto?: { p: number[] } }).salto?.p;
   if (muro) {
     const en = (z: number) => { for (let k = 0; k + 3 < muro.length; k += 2) if (z >= muro[k + 1] && z <= muro[k + 3]) { const [a, b, c, e] = muro.slice(k, k + 4), t = (z - b) / (e - b), l = Math.hypot(c - a, e - b); return { x: a + (c - a) * t, z, n: [(e - b) / l, -(c - a) / l] as P2 }; } return null; };
     const sobre = (z: number, h: number, sal: number) => { const q = en(z)!, arriba = suelo(q.x - q.n[0] * 0.7, q.z - q.n[1] * 0.7), y = Math.min(suelo(q.x + q.n[0] * 0.8, q.z + q.n[1] * 0.8) + h, arriba - 0.12); return { P: mira(q.x + q.n[0] * sal, q.z + q.n[1] * sal, ...q.n), y }; };
     for (const z of [55.2, 89.7]) { const { P, y } = sobre(z, 3.2, 0.1), e = (h0: number, v: number): V3 => P.en(0, y + h0, v); m.con(MAT.metal, () => { P.caja(m, -0.045, 0.045, y - 0.24, y + 0.2, -0.1, 0.07, FORJA); barra(e(0.1, 0.02), e(0.1, 0.74), 0.016, FORJA); tubo([e(-0.18, 0.05), e(-0.1, 0.22), e(0, 0.34), e(0.1, 0.42)], 0.012, FORJA); }); const [lx, ly, lz] = e(0.11, 0.68); linterna(lx, ly, lz, Math.atan2(P.nz, P.nx), 0.86); }
-    for (const [z, h, b] of [[51.6, 2.6, 'Barrio'], [114.6, 2.2, 'Barrio'], [124.4, 1.3, 'La Iglesia']] as const) { const { P, y } = sobre(z, h, 0.19); m.con(MAT.hormigon, () => P.caja(m, -0.2, 0.2, y - 0.12, y + 0.12, -0.2, 0, '#8d8678')); placa(P, y, 'calle', b); }
+    for (const [z, h, b] of [[51.6, 2.6, 'Barrio'], [113.6, 2.2, 'Barrio'], [124.4, 1.3, 'La Iglesia']] as const) { const { P, y } = sobre(z, h, 0.19); m.con(MAT.hormigon, () => P.caja(m, -0.2, 0.2, y - 0.12, y + 0.12, -0.2, 0, '#8d8678')); placa(P, y, 'calle', b); }
   }
-  if ((d.tapias ?? []).some((p) => Math.abs(p[0] - 16.6) < 0.2 && Math.abs(p[1] + 13.6) < 0.2)) { const P = mira(16.2, -11.6, 0.98, -0.19); placa(P, suelo(17.2, -11.8) + 2.3, 'calle', 'Baja'); for (const s of [1]) void s; }
+  if ((d.tapias ?? []).some((p) => Math.abs(p[0] - 16.6) < 0.2 && Math.abs(p[1] + 13.6) < 0.2)) { const P = mira(16.47, -11.55, 0.98, 0.19); placa(P, suelo(17.2, -11.8) + 2.3, 'calle', 'Baja'); }
 
   // ---- bancos y mesas ----
   /** Banco: `t` tronco sin respaldo, madera con respaldo o rojizo de listones. (nx, nz) es hacia dónde se mira sentado. */
@@ -135,7 +135,7 @@ export function mallaMobiliarioPalo(d: Datos, suelo: Suelo, m: Malla, segs: Segm
   const alto = (x: number, z: number, h: number): V3 => [x, suelo(x, z) + h, z];
   const VANOS: [V3 | null, V3 | null, number][] = [
     [garra(-15.4, 3.3, 5.6), garra(-13.75, 15.7, 5.2), 2], [garra(-41.4, 10.5, 7.5), garra(-34.2, 28.2, 6.5), 2], [garra(-33.6, -8.2, 5.8), garra(-26.6, -8.6, 5.2), 2], [garra(-27.2, -12, 5.2), garra(-25, -28.2, 5.4), 2], [garra(-38.6, -17.2, 5.6), garra(-25.4, -29, 6), 1],
-    [garra(-34.6, -44.4, 5.6), garra(-33.6, -50.3, 5.4), 1], [garra(3, 115, 7.5), garra(8.4, 143, 5), 2], [garra(18, -15.8, 4.8), garra(19.4, -3.1, 5.4), 2], [garra(19.6, -25.9, 5), garra(18, -19.8, 4.7), 2],
+    [garra(-34.6, -44.4, 5.6), garra(-33.6, -50.3, 5.4), 1], [garra(3, 115, 7.5), garra(18.6, 147.2, 6), 2], [garra(18, -15.8, 4.8), garra(19.4, -3.1, 5.4), 2], [garra(19.6, -25.9, 5), garra(18, -19.8, 4.7), 2],
     [garra(39.5, -48.6, 6.5), alto(54.7, -66.8, 7), 1], [alto(54.7, -66.8, 6.9), garra(79.2, -74, 5.2), 1],
   ];
   for (const [a, b, n] of VANOS) { if (!a || !b) { console.warn('vano sin agarre', a, b); continue; } const l = Math.hypot(a[0] - b[0], a[2] - b[2]); for (let k = 0; k < n; k++) cable([a[0], a[1] - k * 0.16, a[2]], [b[0], b[1] - k * 0.16, b[2]], Math.min(0.5, l * (0.02 + k * 0.006)), 0.012); }
@@ -145,7 +145,7 @@ export function mallaMobiliarioPalo(d: Datos, suelo: Suelo, m: Malla, segs: Segm
   const chapa = (P: Pared, q: P2[], c: string, v = 0.05) => { m.con(MAT.plastico, () => poli(P, q, v, c)); m.con(MAT.metal, () => poli(reves(P), q.map(([s, y]): P2 => [-s, y]).reverse(), -v + 0.012, DORSO)); };
   const oct = (y: number, r: number): P2[] => Array.from({ length: 8 }, (_, k) => { const a = (k + 0.5) * (Math.PI / 4); return [Math.cos(a) * r, y + Math.sin(a) * r]; });
   const stop = (x: number, z: number, nx: number, nz: number) => { palo(x, z, 2.3); const P = mira(x, z, nx, nz), y = suelo(x, z) + 1.95; chapa(P, oct(y, 0.49), BLANCO); m.con(MAT.plastico, () => poli(P, oct(y, 0.455), 0.055, ROJO)); texto(P, 'STOP', 0, y - 0.13, 0.26, 0.06, BLANCO, true, 0.72); };
-  stop(92.9, 174.3, -0.55, -0.83); stop(103.3, 166.5, 0.75, 0.66); stop(285.4, -156.4, 0.8, 0.6);
+  stop(91.9, 174.2, -0.55, -0.83); stop(103.3, 166.5, 0.75, 0.66); stop(285.4, -156.4, 0.8, 0.6);
   { const x = 86.3, z = 181.4, P = mira(x, z, 0.05, -1), y = suelo(x, z) + 1.95, tri = (r: number): P2[] => [[0, y - r], [r * 0.866, y + r / 2], [-r * 0.866, y + r / 2]]; palo(x, z, 2.2); chapa(P, tri(0.52), ROJO); m.con(MAT.plastico, () => poli(P, tri(0.34), 0.055, BLANCO)); }
   { const x = 132.3, z = 57.8, P = mira(x, z, 0.62, -0.78), y = suelo(x, z) + 1.75, tri = (r: number): P2[] => [[r * 0.866, y - r / 2], [0, y + r], [-r * 0.866, y - r / 2]]; palo(x, z, 2.1); chapa(P, tri(0.58), ROJO); m.con(MAT.plastico, () => { poli(P, tri(0.4), 0.055, BLANCO); P.plano(m, -0.028, 0.028, y - 0.16, y + 0.12, 0.06, NEGRO); poli(P, [[-0.065, y + 0.1], [0.065, y + 0.1], [0, y + 0.22]], 0.06, NEGRO); P.plano(m, -0.12, 0.12, y - 0.045, y - 0.01, 0.061, NEGRO); }); }
   { const x = 126.5, z = 67.3, P = mira(x, z, 0.62, -0.78), y = suelo(x, z) + 1.35; palo(x, z, 1.9); m.con(MAT.plastico, () => { P.caja(m, -0.24, 0.24, y, y + 0.36, 0.035, 0.05, BLANCO); P.caja(m, -0.22, 0.22, y + 0.37, y + 0.56, 0.035, 0.05, '#e39a1f'); }); texto(P, '12', 0, y + 0.07, 0.22, 0.055, NEGRO); texto(P, 'A-2206', 0, y + 0.425, 0.08, 0.055, NEGRO, true, 0.38); }
@@ -162,7 +162,7 @@ export function mallaMobiliarioPalo(d: Datos, suelo: Suelo, m: Malla, segs: Segm
   { const [x, z] = [82.7, 164], y = suelo(x, z); m.con(MAT.metal, () => torno(x, y, z, [[0.14, -0.1], [0.14, 0.08], [0.09, 0.12], [0.09, 0.62], [0.13, 0.66], [0.11, 0.78], [0.001, 0.84]], '#b5573c', 10)); tope(x, z, 0.12); } // boca de riego
 
   // ---- guardarraíl del lado este de la A-2206 ----
-  { const C = d.calles.find((c) => c.id === 211968005); if (C) { const l: P2[] = []; for (let k = 0; k < C.p.length; k += 3) if (C.p[k + 2] < 200 && C.p[k + 2] > -95) l.push([C.p[k], C.p[k + 2]]); if (l.length > 1 && l[0][1] < l[l.length - 1][1]) l.reverse();
+  { const C = d.calles.find((c) => c.id === 9022 || c.id === 211968005); if (C) { const l: P2[] = []; for (let k = 0; k < C.p.length; k += 3) if (C.p[k + 2] < 200 && C.p[k + 2] > -95) l.push([C.p[k], C.p[k + 2]]); if (l.length > 1 && l[0][1] < l[l.length - 1][1]) l.reverse();
     const q: { p: P2; n: P2 }[] = []; for (let k = 0; k + 1 < l.length; k++) { const [a, b] = [l[k], l[k + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 4)), u: P2 = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; for (let i = 0; i < n; i++) { const x = a[0] + (u[0] * L * i) / n, z = a[1] + (u[1] * L * i) / n, o = C.ancho / 2 + 0.9; if (z < 160 && z > -52) q.push({ p: [x - u[1] * o, z + u[0] * o], n: [u[1], -u[0]] }); } }
     const y = q.map(({ p }) => suelo(...p)); m.con(MAT.metal, () => { for (let k = 0; k < q.length; k++) { const { p, n } = q[k], e = (j: number, v: number, h: number): V3 => [q[j].p[0] + q[j].n[0] * v, y[j] + h, q[j].p[1] + q[j].n[1] * v], P = mira(p[0], p[1], ...n); P.caja(m, -0.05, 0.05, y[k] - 0.4, y[k] + 0.68, -0.12, -0.02, '#8f9598', false);
       if (k + 1 < q.length) { const S: [number, number][] = [[0.42, 0], [0.5, 0.08], [0.57, 0], [0.64, 0.08], [0.73, 0]]; for (let i = 0; i < 4; i++) { const [h0, v0] = S[i], [h1, v1] = S[i + 1]; m.quad(e(k, v0, h0), e(k + 1, v0, h0), e(k + 1, v1, h1), e(k, v1, h1), '#b3b8ba', [n[0], (v0 - v1) * 6, n[1]]); } m.quad(e(k, -0.01, 0.42), e(k + 1, -0.01, 0.42), e(k + 1, -0.01, 0.73), e(k, -0.01, 0.73), '#a3a8aa', [-n[0], 0, -n[1]]); segs.push([...p, ...q[k + 1].p]); } } }); } }

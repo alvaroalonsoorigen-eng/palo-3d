@@ -2,7 +2,7 @@
  *  Referencias: foto del Catastro del cementerio, foto libre de Commons de 2010 tomada desde el camino y vuelos PNOA de 2018, 2021, 2023 y 2024.
  *  SIN FOTO de calle: el nicho largo del sur, la caseta y la parte de atrás. Se dejan como volúmenes ciegos, con la planta y la cubierta de la foto aérea.
  *  Sepulturas y lápidas, sin nombres. */
-import { registrarSuelo, dentro, type Datos } from '../../datos';
+import { alturaSuelo, registrarSuelo, dentro, type Datos } from '../../datos';
 import { MAT, type Malla, type V3 } from '../malla';
 import type { Segmento } from '../edificios';
 import { hojas, prisma } from '../piezas';
@@ -14,11 +14,14 @@ export const LOSA = '#b3a99a', HORMIGON = '#b5b0a6', BLOQUE = '#a89d8f', PIEDRA 
 /** Contorno pavimentado de la explanada. */
 export const EXPLANADA: P2[] = [[-107.3, 13.4], [-101.5, 13.6], [-97, 16], [-94.2, 20], [-93, 27], [-92, 33], [-90.6, 37], [-94.6, 37.4], [-96.6, 34.8], [-98.6, 30.4], [-103.7, 30.6], [-107.3, 29.6]];
 /** Patio de hormigón de los nichos y su cota. */
-const YP = 30.5, PATIO: P2[] = [[-151.3, 27.6], [-145.2, 23.3], [-140.3, 26.2], [-139.5, 25.5], [-134.7, 29.5], [-135.9, 34.2], [-147, 38]];
+const YP = 30.5, PATIO: P2[] = [[-151.3, 27.6], [-145.2, 23.3], [-140.3, 26.2], [-139.55, 28.05], [-137.7, 27.0], [-137.2, 27.4], [-134.7, 29.5], [-135.9, 34.2], [-147, 38]];
+/** Escalera: pie, sentido de subida, ancho y fondo. */
+const ESC = { pie: [-139.52, 25.97] as P2, u: [0.49, 0.872] as P2, w: 2, l: 1.8 };
 const plano = (p: P2[]) => p.flat();
 let hecho = false;
 export function sueloIglesia(d: Datos) {
   for (const [p, y] of [[EXPLANADA, Y0], [PATIO, YP]] as [P2[], number][]) { const q = plano(p), X = p.map((v) => v[0]), Z = p.map((v) => v[1]); registrarSuelo(d, { x0: Math.min(...X), x1: Math.max(...X), z0: Math.min(...Z), z1: Math.max(...Z), dentro: (x, z) => dentro(x, z, q), y: () => y }, true); }
+  { const { pie: [x, z], u, w, l } = ESC, y0 = alturaSuelo(d, x, z) + 0.05, s = (a: number, b: number) => (a - x) * u[0] + (b - z) * u[1], v = (a: number, b: number) => (a - x) * u[1] - (b - z) * u[0]; registrarSuelo(d, { x0: x - 2, x1: x + 3, z0: z - 2, z1: z + 3, dentro: (a, b) => s(a, b) >= 0 && s(a, b) <= l && Math.abs(v(a, b)) <= w / 2, y: (a, b) => y0 + ((YP - y0) * s(a, b)) / l }); }
   hecho = true;
 }
 
@@ -37,7 +40,7 @@ export function suelos(m: Malla, suelo: (x: number, z: number) => number) {
     for (let k = 0; k + 1 < p.length; k++) { const [a, b] = [p[k], p[k + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = resto; s < L; s += paso) q.push({ p: [a[0] + ((b[0] - a[0]) * s) / L, a[1] + ((b[1] - a[1]) * s) / L], n: [0, 0] }); resto = (Math.ceil((L - resto) / paso) * paso + resto) - L; }
     q.forEach((v, k) => { const a = q[Math.max(0, k - 1)].p, b = q[Math.min(q.length - 1, k + 1)].p, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; v.n = [(-(b[1] - a[1]) / L) * w / 2, ((b[0] - a[0]) / L) * w / 2]; });
     // Cada orilla lleva su propia cota: el camino se ladea con la cuesta y no deja cantos al aire.
-    const cota = (v: { p: P2; n: P2 }, s: number) => Math.max(suelo(v.p[0] + v.n[0] * s, v.p[1] + v.n[1] * s), suelo(...v.p) - 0.45) + alza;
+    const cota = (v: { p: P2; n: P2 }, s: number) => Math.max(suelo(v.p[0] + v.n[0] * s, v.p[1] + v.n[1] * s), suelo(...v.p) - 0.04) + alza;
     m.con(mat, () => { let ya: [number, number] | null = null; for (let k = 0; k + 1 < q.length; k++) {
       const A = q[k], B = q[k + 1], y = [1, -1].map((s) => (cota(A, s) + cota(B, s)) / 2) as [number, number], e = (v: typeof A, i: number, h: number): V3 => [v.p[0] + v.n[0] * (i ? -1 : 1), h, v.p[1] + v.n[1] * (i ? -1 : 1)], col = tono(c, al(k * 3.3 + p[0][0]), 0.08), u: V3 = [B.p[0] - A.p[0], 0, B.p[1] - A.p[1]];
       m.quad(e(A, 0, y[0]), e(B, 0, y[0]), e(B, 1, y[1]), e(A, 1, y[1]), col, ARRIBA); for (const i of [0, 1]) m.quad(e(A, i, y[i] - 0.4), e(B, i, y[i] - 0.4), e(B, i, y[i]), e(A, i, y[i]), col, [A.n[0] * (i ? -1 : 1), 0, A.n[1] * (i ? -1 : 1)]);
@@ -77,7 +80,7 @@ export function mallaEntornoIglesia(m: Malla, d: Malla, suelo: (x: number, z: nu
     const c0 = en(P0 + 0.46), c1 = en(P1 - 0.46); seg.push([...c0, ...c1] as unknown as Segmento);
   }
   // Rampa de entrada y patio de los nichos, con muro de bloque rugoso, escalones y barandilla.
-  camino([[-143.1, 22.2], [-137.6, 25.4], [-131.8, 29.2]], 2.3, 1.1, HORMIGON, MAT.hormigon, 0.05);
+  camino([[-143.1, 22.2], [-137.6, 25.4], [-131.8, 29.2]], 2.3, 0.7, HORMIGON, MAT.hormigon, 0.1);
   losa(PATIO, YP, HORMIGON, MAT.hormigon, 0.1, 3);
   {
     const a: P2 = [-145.2, 23.3], b: P2 = [-140.3, 26.2], e: P2 = [-134.7, 29.5], f: P2 = [-135.9, 34.2], g = (p: P2) => suelo(p[0] + 0.7, p[1] - 0.7) - 0.8;
@@ -88,7 +91,7 @@ export function mallaEntornoIglesia(m: Malla, d: Malla, suelo: (x: number, z: nu
     };
     bl(a, b); bl(b, E0); bl(E1, [-137.2, 27.4], false); bl([-137.2, 27.4], e); bl(e, f);
     // Seis escalones entre los dos muros.
-    const u: P2 = [-0.5, 0.866], n: P2 = [0.866, 0.5], ba: P2 = [-138.9, 25.95], y0 = suelo(...ba) + 0.05, N = 6, dy = (YP - y0) / N;
+    const u = ESC.u, n: P2 = [u[1], -u[0]], ba = ESC.pie, y0 = suelo(...ba) + 0.05, N = 6, dy = (YP - y0) / N;
     m.con(MAT.hormigon, () => { for (let k = 0; k < N; k++) prisma(m, ba[0] + u[0] * (k * 0.3 + 0.9), ba[1] + u[1] * (k * 0.3 + 0.9), n[0], n[1], 2, 1.8, y0 - 0.6, y0 + dy * (k + 1) - 0.005 * k, tono('#a29a8d', al(k), 0.06)); });
   }
   // Nichos: dos alas en ele, pared azul grisácea, cuatro filas y tejado a un agua hacia fuera.

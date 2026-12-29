@@ -51,9 +51,9 @@ export function mallaIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) =
     piedra(W, cuadro(0, W.L, BAJO, AL), [ve], PIEDRA_O, 0.35); piedra(S, cuadro(0, S.L, BAJO, AL), [sa], PIEDRA, 0.35); piedra(E, cuadro(0, E.L, BAJO, AL), [oc], PIEDRA_B, 0.4); piedra(N, cuadro(0, N.L, BAJO, AL), [], PIEDRA_O);
     negro(W, ve, -0.34); negro(S, sa, -0.34); m.con(MAT.vidrio, () => E.fondo(m, oc, -0.38, '#57606a'));
     // Medio cerco de ladrillo sobre el óculo.
-    E.con(m, LABRADA, () => { for (let k = 0; k < 11; k++) E.moldura(m, arco(2.95, 29.82, 0.42, (Math.PI * (k + 1)) / 11 - 0.02, (Math.PI * k) / 11 + 0.02, 2), [[0, 0], [0.02, 0], [0.02, 0.24], [0, 0.24]], tono('#b98a62', al(k * 3.1), 0.14)); });
+    E.con(m, LABRADA, () => { for (let k = 0; k < 11; k++) E.moldura(m, arco(2.95, 29.82, 0.42, (Math.PI * (k + 1)) / 11 - 0.02, (Math.PI * k) / 11 + 0.02, 2), [[0, 0], [0.02, 0], [0.02, 0.24], [0, 0.24]], tono('#9d7c5c', al(k * 3.1), 0.14)); });
     // Cornisa moldurada de la fachada este; en los demás lados el alero apoya en una hilada saliente.
-    E.con(m, APLANTILLADO, () => E.moldura(m, [[1.2, AL - 0.42], [E.L, AL - 0.42]], [[0, 0], [0.05, 0], [0.05, 0.09], [0.1, 0.12], [0.16, 0.22], [0.16, 0.27], [0.24, 0.3], [0.3, 0.38], [0.3, 0.46], [0, 0.48]], '#b98f62', { esq1: 1, tapas: true }));
+    E.con(m, APLANTILLADO, () => E.moldura(m, [[1.2, AL - 0.42], [E.L, AL - 0.42]], [[0, 0], [0.05, 0], [0.05, 0.09], [0.1, 0.12], [0.16, 0.22], [0.16, 0.27], [0.24, 0.3], [0.3, 0.38], [0.3, 0.46], [0, 0.48]], '#96805f', { esq1: 1, tapas: true }));
     for (const P of [W, S, N]) P.con(m, LABRADA, () => P.caja(m, 0, P.L, AL - 0.12, AL + 0.05, 0, 0.14, LAJA));
     const v = 0.36, y = AL + 0.12, a: V3 = [NO[0] - v, y, NO[1] - v], b: V3 = [SO[0] - v, y, SO[1] + v], c: V3 = [SE[0] + v, y, SE[1] + v], e: V3 = [NE[0] + v, y, NE[1] - v], r1: V3 = [-121.8, 32.95, 20.25], r2: V3 = [-111.7, 32.95, 20.75];
     faldon(m, d, a, b, r1, r1, TEJAS, TEJA_B, 1); faldon(m, d, b, c, r2, r1, TEJAS, TEJA_B, 2); faldon(m, d, c, e, r2, r2, TEJAS, TEJA_B, 3); faldon(m, d, e, a, r1, r2, TEJAS, TEJA_B, 4);
@@ -84,13 +84,11 @@ export function mallaIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) =
     // Cuerpo bajo, con las aspilleras, la ventanita y sus remiendos en la cara este.
     const v1 = cuadro(3.05, 3.27, 26.5, 27.24), a1 = cuadro(3, 3.1, 29.7, 30.12), a2 = cuadro(2.96, 3.06, 33.35, 33.82);
     const B = tramo(0, 20.8, C1, { E: [v1, a1] }, 0.4, col); negro(B.E, v1, -0.39); negro(B.E, a1, -0.39);
-    B.E.con(m, LABRADA, () => { B.E.caja(m, 3.29, 3.62, 26.46, 27.22, 0, 0.012, '#c08d5c', 0.004); B.E.caja(m, 0.98, 1.16, 29.02, 29.3, 0, 0.02, '#d8d2c6', 0.005); B.E.caja(m, 1.0, 1.15, 28.72, 28.92, 0, 0.02, '#d2cbbd', 0.005); B.E.caja(m, 0, B.E.L, 21.7, Y0 + 0.14, 0, 0.16, LAJA, 0.02); });
+    B.E.con(m, LABRADA, () => { B.E.caja(m, 3.29, 3.62, 26.46, 27.22, 0, 0.012, '#a18a66', 0.004); B.E.caja(m, 0.98, 1.16, 29.02, 29.3, 0, 0.02, '#d8d2c6', 0.005); B.E.caja(m, 1.0, 1.15, 28.72, 28.92, 0, 0.02, '#d2cbbd', 0.005); B.E.caja(m, 0, B.E.L, 21.7, Y0 + 0.14, 0, 0.16, LAJA, 0.02); });
     const M = tramo(0.03, C1, C2, { E: [a2] }, 0.4, col); negro(M.E, a2, -0.39);
     // Cuerpo de campanas: huecos de verdad y cámara por dentro.
     const G = 0.95, ho: Partial<Record<Cara, P2[][]>> = { E: [vano(1.72, 1.35, 36.78, 40.42), vano(4.15, 1.35, 36.78, 40.42)], S: [vano(1.82, 1.15, 36.78, 40.3), vano(3.9, 1.15, 36.78, 40.3)], W: [vano(3.04, 1.03, 36.72, 39.5)] };
     tramo(0.06, C2, C3, ho, G, col); // por dentro, dovelas y campanas: iglesiaCampanario.ts
-    // Impostas de laja con la cara de arriba en pendiente.
-    for (const [y, g] of [[C1, 0], [C2, 0.03], [C3, 0.06]]) for (const P of Object.values(caras(g))) P.con(m, LABRADA, () => P.moldura(m, [[0, y - 0.1], [P.L, y - 0.1]], [[0, 0], [0.17, 0.03], [0.19, 0.12], [0, 0.26]], LAJA, { esq0: 1, esq1: 1 }));
     // Antepecho: mechinales en hilera y dos saeteras a poniente.
     const mech = (n: number, s0: number, s1: number, h: number) => Array.from({ length: n }, (_, k) => { const s = s0 + ((s1 - s0) * k) / (n - 1), w = 0.09 + 0.05 * al(k * 3.7 + h); return cuadro(s - w, s + w, h - 0.02, h + 0.11 + 0.04 * al(k * 1.7)); });
     const mW = mech(8, 0.62, 5.1, 42), mE = mech(7, 0.85, 5.35, 41.95), A = tramo(0.09, C3, TOP, { W: [...mW, cuadro(1.27, 1.35, 42.62, 42.85), cuadro(4.5, 4.62, 42.62, 42.88)], E: mE }, 0.3, ['#978a76', PIEDRA_O, '#a99a80', '#978a76']);
@@ -120,10 +118,10 @@ export function mallaIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) =
       });
     }
     // Mata nacida en el antepecho, por el sur (fotos de 2010 y 2015).
-    m.con(MAT.hoja, () => hojas(m, 620, 5.1, 0.24, ['#5d8236', '#74983f', '#4c6e2b'], (a, b) => { const t = a * 6.283, k = Math.sqrt(Math.max(0, 1 - (b * 2 - 1) ** 2)), n: V3 = [Math.cos(t) * k, b * 2 - 1, Math.sin(t) * k], r = 0.72 + 0.28 * al(a * 91 + b * 17); return { p: [-111.9 + n[0] * 0.95 * r, 41.6 + n[1] * 1.45 * r, 30.55 + n[2] * 0.75 * r], n }; }));
+    m.con(MAT.hoja, () => hojas(m, 1100, 5.1, 0.13, ['#5d8236', '#74983f', '#4c6e2b'], (a, b) => { const t = a * 6.283, k = Math.sqrt(Math.max(0, 1 - (b * 2 - 1) ** 2)), n: V3 = [Math.cos(t) * k, b * 2 - 1, Math.sin(t) * k], r = 0.72 + 0.28 * al(a * 91 + b * 17); return { p: [-111.9 + n[0] * 0.95 * r, 41.6 + n[1] * 1.45 * r, 30.55 + n[2] * 0.75 * r], n }; }));
     m.con(MAT.madera, () => { for (const [x, y, z] of [[-112.3, 42.3, 30.6], [-111.6, 42.5, 30.7], [-111.9, 41.2, 30.8]]) tubo(m, [[-112, 40.9, 29.9], [-112, 41.3, 30.3], [x, y, z]], 0.035, '#77695a', 4, 0.012); });
     choca([X0, Z0], [X0, Z1], [X1, Z1], [X1, Z0]);
-    O.farolPared(B.E, 1.5, 25.25, 1);
+    O.farolPared(B.E, 0.6, 25.23, 0.8);
   }
 
   return seg;
