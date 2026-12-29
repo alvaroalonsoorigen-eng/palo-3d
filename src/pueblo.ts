@@ -16,11 +16,12 @@ export const PUEBLO: {
 } = {
   nombre: 'Palo', clave: 'palo', sub: 'Sobrarbe, Huesca', escudo: 'Icono de Palo 3D', creditoEscudo: 'Icono propio de Palo 3D; no es un escudo oficial.',
   guia: './que-ver-en-palo/',
-  saltos: 'la iglesia, la plaza Mayor y las calles del pueblo',
-  inicio: { x: -15, z: 15.3, yaw: 53, pitch: 6 },
+  saltos: 'la iglesia, la plaza Mayor, el lavadero y las calles del pueblo',
+  inicio: { x: -22, z: 16, yaw: 55, pitch: 8 },
   lugares: [
-    { nombre: 'Plaza Mayor y Ayuntamiento', que: 'El centro del pueblo', x: -15, z: 15.3, yaw: 53, pitch: 6 },
-    { nombre: 'Iglesia de San Martín', que: 'Iglesia parroquial', x: -91, z: 28, yaw: 73, pitch: 22 },
+    { nombre: 'Plaza Mayor y Ayuntamiento', que: 'El centro del pueblo', x: -22, z: 16, yaw: 55, pitch: 8 },
+    { nombre: 'Iglesia de San Martín', que: 'Iglesia parroquial', x: -91, z: 36.2, yaw: 53, pitch: 17 },
+    { nombre: 'Lavadero', que: 'Al final de la calle Lavadero', x: 57, z: -64.5, yaw: -58, pitch: 4 },
     { nombre: 'Calle San Victorián', que: 'Hacia el norte', x: -29, z: -24, yaw: 5, pitch: 4 },
     { nombre: 'Calle Barrio', que: 'La entrada desde el sur', x: 2, z: 120, yaw: 14, pitch: 3 },
   ],

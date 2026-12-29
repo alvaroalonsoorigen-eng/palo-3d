@@ -35,12 +35,12 @@ export function suelos(m: Malla, suelo: (x: number, z: number) => number) {
     m.con(MAT.piedra, () => p.forEach((a, k) => { const b = p[(k + 1) % p.length]; m.quad([a[0], y - canto, a[1]], [b[0], y - canto, b[1]], [b[0], y, b[1]], [a[0], y, a[1]], c, [(b[1] - a[1]) * s, 0, -(b[0] - a[0]) * s]); }));
   };
   /** Camino que sigue el terreno a peldaños largos. */
-  const camino = (p: P2[], w: number, paso: number, c: string, mat: number, alza = 0.07, vuelco = 9) => {
+  const camino = (p: P2[], w: number, paso: number, c: string, mat: number, alza = 0.07) => {
     const q: { p: P2; n: P2 }[] = []; let resto = 0;
     for (let k = 0; k + 1 < p.length; k++) { const [a, b] = [p[k], p[k + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = resto; s < L; s += paso) q.push({ p: [a[0] + ((b[0] - a[0]) * s) / L, a[1] + ((b[1] - a[1]) * s) / L], n: [0, 0] }); resto = (Math.ceil((L - resto) / paso) * paso + resto) - L; }
     q.forEach((v, k) => { const a = q[Math.max(0, k - 1)].p, b = q[Math.min(q.length - 1, k + 1)].p, L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; v.n = [(-(b[1] - a[1]) / L) * w / 2, ((b[0] - a[0]) / L) * w / 2]; });
     // Cada orilla lleva su propia cota: el camino se ladea con la cuesta y no deja cantos al aire.
-    const cota = (v: { p: P2; n: P2 }, s: number) => Math.max(Math.min(suelo(v.p[0] + v.n[0] * s, v.p[1] + v.n[1] * s), suelo(...v.p) + vuelco), suelo(...v.p) - 0.04) + alza;
+    const cota = (v: { p: P2; n: P2 }, s: number) => Math.max(suelo(v.p[0] + v.n[0] * s, v.p[1] + v.n[1] * s), suelo(...v.p) - 0.04) + alza;
     m.con(mat, () => { let ya: [number, number] | null = null; for (let k = 0; k + 1 < q.length; k++) {
       const A = q[k], B = q[k + 1], y = [1, -1].map((s) => (cota(A, s) + cota(B, s)) / 2) as [number, number], e = (v: typeof A, i: number, h: number): V3 => [v.p[0] + v.n[0] * (i ? -1 : 1), h, v.p[1] + v.n[1] * (i ? -1 : 1)], col = tono(c, al(k * 3.3 + p[0][0]), 0.08), u: V3 = [B.p[0] - A.p[0], 0, B.p[1] - A.p[1]];
       m.quad(e(A, 0, y[0]), e(B, 0, y[0]), e(B, 1, y[1]), e(A, 1, y[1]), col, ARRIBA); for (const i of [0, 1]) m.quad(e(A, i, y[i] - 0.4), e(B, i, y[i] - 0.4), e(B, i, y[i]), e(A, i, y[i]), col, [A.n[0] * (i ? -1 : 1), 0, A.n[1] * (i ? -1 : 1)]);
@@ -53,7 +53,7 @@ export function suelos(m: Malla, suelo: (x: number, z: number) => number) {
 export function mallaEntornoIglesia(m: Malla, d: Malla, suelo: (x: number, z: number) => number): Segmento[] {
   if (!hecho) console.log('iglesia: falta registrar el suelo');
   const seg: Segmento[] = [], O = obra(m, d), pl = (a: P2, b: P2, y = 0) => new Plano(a, b, 0, y);
-  const { losa, camino } = suelos(m, suelo);
+  const { losa } = suelos(m, suelo);
 
   // ==================== cementerio ====================
   // Tapia de bloque con coronación redonda, escalonada con la cuesta, verja negra y puerta con tejadillo.
@@ -79,8 +79,10 @@ export function mallaEntornoIglesia(m: Malla, d: Malla, suelo: (x: number, z: nu
       for (const [s0, s1] of [[a, c - 0.02], [c + 0.02, b]]) { for (const s of [s0, s1]) tubo(m, [e(s, 0.06), e(s, H)], 0.024, NEGRO, 4); for (const h of [0.1, 0.95, H - 0.4, H]) tubo(m, [e(s0, h), e(s1, h)], 0.018, NEGRO, 4); const N = 6; for (let k = 1; k < N; k++) tubo(m, [e(s0 + ((s1 - s0) * k) / N, 0.1), e(s0 + ((s1 - s0) * k) / N, H)], 0.009, NEGRO, 4); for (const y of [0.35, 0.7]) tubo(d, Array.from({ length: 13 }, (_, k) => { const t = (k / 12) * 6.283; return e((s0 + s1) / 2 + Math.cos(t) * 0.16, y + Math.sin(t) * 0.15); }), 0.008, NEGRO, 4); } });
     const c0 = en(P0 + 0.46), c1 = en(P1 - 0.46); seg.push([...c0, ...c1] as unknown as Segmento);
   }
+  // La rampa mide el terreno natural: el suelo pisable de la escalera la levantaba.
+  const pie = suelo(ESC.pie[0] - ESC.u[0] * 0.3, ESC.pie[1] - ESC.u[1] * 0.3), { camino: rampa } = suelos(m, (x, z) => { const a = x - ESC.pie[0], b = z - ESC.pie[1], s = a * ESC.u[0] + b * ESC.u[1]; return s > -0.05 && s < ESC.l + 0.05 && Math.abs(a * ESC.u[1] - b * ESC.u[0]) < ESC.w / 2 + 0.05 ? pie : suelo(x, z); });
   // Rampa de entrada y patio de los nichos, con muro de bloque rugoso, escalones y barandilla.
-  camino([[-143.1, 22.2], [-137.6, 25.4], [-131.8, 29.2]], 2.3, 0.7, HORMIGON, MAT.hormigon, 0.1, 0.12);
+  rampa([[-143.1, 22.2], [-137.6, 25.4], [-131.8, 29.2]], 2.3, 0.7, HORMIGON, MAT.hormigon, 0.1);
   losa(PATIO, YP, HORMIGON, MAT.hormigon, 0.1, 3);
   {
     const a: P2 = [-145.2, 23.3], b: P2 = [-140.3, 26.2], e: P2 = [-134.7, 29.5], f: P2 = [-135.9, 34.2], g = (p: P2) => suelo(p[0] + 0.7, p[1] - 0.7) - 0.8;
