@@ -241,6 +241,33 @@
    "corto": "Geoparque"
   },
   {
+   "id": "sellos-de-palo",
+   "h": "Los sellos de Palo en 1876",
+   "pos": "",
+   "alt": "",
+   "tipo": "",
+   "corto": "Sellos",
+   "figuras": [
+    [
+     "sello-ayuntamiento-1876",
+     972,
+     "Interpretación digital del sello del Ayuntamiento de Palo de 1876",
+     "Sello del Ayuntamiento. Interpretación digital"
+    ],
+    [
+     "sello-juzgado-1876",
+     1016,
+     "Interpretación digital del sello del Juzgado Municipal de Palo de 1876",
+     "Sello del Juzgado Municipal. Interpretación digital"
+    ]
+   ],
+   "t": [
+    "En 1876 el Ayuntamiento de Palo envió a Madrid una muestra de sus sellos. Junto al suyo anotó: «Se viene usando desde tiempo inmemorial». La hoja se conserva en el Archivo Histórico Nacional, con la signatura SIGIL-TINTA_HUESCA,8,N.227.",
+    "Estos dibujos son una interpretación hecha para Palo 3D a partir de aquellas improntas, no un escudo oficial. En el sello del Ayuntamiento se reconocen el óvalo, la corona, el escudo y la palabra «Palo», pero el interior está borrado: los castillos y leones son una hipótesis, tomada de los sellos de otros pueblos de la zona. El del Juzgado se lee mejor y sus detalles gastados se han completado con el de Olsón.",
+    "De la bandera de Palo no hemos encontrado ninguna imagen. Según García y Adell, en la romería a Bruis los abanderados de los demás pueblos saludaban a la de Palo, que después los encabezaba hasta el santuario. El blog Historias de Palo cuenta que era azul, como el manto de la Virgen."
+   ]
+  },
+  {
    "id": "historia-de-palo",
    "h": "Un poco de historia",
    "pos": "",
@@ -299,6 +326,10 @@
   [
    "¿Qué se puede visitar en el paseo virtual?",
    "La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero, el lavadero, las piscinas y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco, y el embalse de Mediano. El modelo sigue en construcción."
+  ],
+  [
+   "¿Tiene Palo escudo o bandera?",
+   "No hemos encontrado ningún escudo ni bandera oficiales. Sí se conserva una hoja de 1876 con el sello del Ayuntamiento y el del Juzgado Municipal, en el Archivo Histórico Nacional. En las romerías a Bruis, Palo llevaba un estandarte azul, según el blog Historias de Palo."
   ],
   [
    "¿Es una web oficial?",
@@ -413,6 +444,22 @@
   [
    "Historias de Palo: la romería de San Agustín",
    "https://historiasdepalo.blogspot.com/2015/09/la-romeria-de-san-agustin-y-sus-excesos.html"
+  ],
+  [
+   "Archivo Histórico Nacional (Ministerio de Cultura): sellos de Palo, 1876, SIGIL-TINTA_HUESCA,8,N.227",
+   "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/description/4531500"
+  ],
+  [
+   "Archivo Histórico Nacional (Ministerio de Cultura): sello de Olsón, SIGIL-TINTA_HUESCA,8,N.220",
+   "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/show/4531493"
+  ],
+  [
+   "García y Adell: San Jorge, cita clave en el ciclo festivo altoaragonés",
+   "http://garcia-adell.blogspot.com/2008/04/san-jorge-cita-clave-en-el-ciclo.html"
+  ],
+  [
+   "Historias de Palo: la Virgen de Bruis en la Calcografía Nacional",
+   "https://historiasdepalo.blogspot.com/2020/05/la-virgen-de-bruis-en-la-calcografia.html"
   ],
   [
    "Wikipedia: Palo (Huesca)",

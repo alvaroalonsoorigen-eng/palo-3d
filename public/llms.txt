@@ -3,7 +3,7 @@
 > Paseo virtual gratuito en 3D por Palo (Sobrarbe, Huesca, España). Se recorre a pie o se ve desde el aire, en el navegador del móvil o del ordenador, sin instalar nada.
 
 - Autor: Álvaro Alonso Candial. Proyecto personal, no oficial.
-- Publicado: 29 de diciembre de 2026. Última revisión: 29 de diciembre de 2026.
+- Publicado: 29 de diciembre de 2026. Última revisión: 30 de diciembre de 2026.
 - Datos: Catastro, Instituto Geográfico Nacional y OpenStreetMap. Las fachadas son orientativas.
 
 ## Páginas
@@ -30,6 +30,7 @@
 - Ruta a pie por el congosto del Entremón: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#congosto-del-entremon
 - Embalse de Mediano: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#embalse-de-mediano
 - La Fueva y el Geoparque Sobrarbe-Pirineos: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#geoparque
+- Los sellos de Palo en 1876: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#sellos-de-palo
 - Un poco de historia: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#historia-de-palo
 - Cómo llegar a Palo: https://alvaroalonsoorigen-eng.github.io/palo-3d/que-ver-en-palo/#como-llegar
 
@@ -57,6 +58,9 @@ Entra en Palo 3D desde el navegador y pulsa «Entrar en el pueblo». Puedes anda
 
 ### ¿Qué se puede visitar en el paseo virtual?
 La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fuera, el crucero, el lavadero, las piscinas y las calles del pueblo. También las ermitas de San Clemente, Santa Brígida y Santa Bárbara y el santuario de Bruis, que quedan fuera del casco, y el embalse de Mediano. El modelo sigue en construcción.
+
+### ¿Tiene Palo escudo o bandera?
+No hemos encontrado ningún escudo ni bandera oficiales. Sí se conserva una hoja de 1876 con el sello del Ayuntamiento y el del Juzgado Municipal, en el Archivo Histórico Nacional. En las romerías a Bruis, Palo llevaba un estandarte azul, según el blog Historias de Palo.
 
 ### ¿Es una web oficial?
 No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. La web del Ayuntamiento es palo.es: consulta allí horarios y visitas.

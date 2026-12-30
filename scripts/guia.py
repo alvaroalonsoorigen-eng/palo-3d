@@ -84,7 +84,8 @@ def ficha(i, l):
     img = f'<img src="{src(l["id"])}" width="1200" height="675" alt="{e(l["alt"])}"{"" if i == 0 else " loading=lazy"} decoding="async">'
     return f'''<article id="{l["id"]}" data-n="{l["n"]}"{' class="corta"' if corta[i] else ''}><a class="foto" href="{ir}">{img}<span class="ir">Verlo en 3D<span class="oc">: {e(l["h"])}</span></span></a>
 <h3><span class="num">{l["n"]}</span>{e(l["h"])}</h3>{"".join(f"<p>{texto(t)}</p>" for t in l["t"])}</article>'''
-mas = ''.join(f'<section id="{l["id"]}"><h3>{e(l["h"])}</h3>{"".join(f"<p>{texto(t)}</p>" for t in l["t"])}</section>' for l in resto)
+figuras = lambda l: ('<div class="sellos">' + ''.join(f'<figure><img src="{src(a)}" width="900" height="{h}" alt="{e(b)}" loading="lazy" decoding="async"><figcaption>{e(c)}</figcaption></figure>' for a, h, b, c in l['figuras']) + '</div>') if l.get('figuras') else ''
+mas = ''.join(f'<section id="{l["id"]}"><h3>{e(l["h"])}</h3>{figuras(l)}{"".join(f"<p>{texto(t)}</p>" for t in l["t"])}</section>' for l in resto)
 presenta = G['entradilla'].split(' Estos son')[0]
 ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'WebPage', '@id': P, 'url': P, 'name': G['titulo'], 'description': G['descripcion'], 'inLanguage': 'es', 'dateModified': hoy, 'primaryImageOfPage': OG, 'about': {'@id': U + '#pueblo'}},
@@ -137,6 +138,7 @@ article{scroll-margin-top:66px;margin-top:44px}.foto{position:relative;display:b
 .foto:hover .ir{background:var(--c);color:#fff}
 article h3{margin-top:18px;padding-left:44px;position:relative}.num{position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font:700 16px/32px 'Avenir Next','Segoe UI',system-ui,sans-serif;text-align:center}
 .mas{background:#f4f6f1;margin-top:72px;padding:60px 0 64px}.mas .rejilla{display:grid;gap:36px 56px;margin-top:32px}.mas section{scroll-margin-top:66px}
+.sellos{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0 6px;padding:20px;background:#fff;border-radius:10px;align-items:end}.sellos figure{margin:0}.sellos img{max-width:230px;margin:0 auto}.sellos figcaption{margin-top:12px;color:var(--suave);font-size:15px;line-height:1.35;text-align:center}
 .proyecto{padding-top:64px;scroll-margin-top:66px}.proyecto .boton{margin-top:24px}.proyecto dl{margin:28px 0 0}.proyecto dl div{padding:12px 0;border-bottom:1px solid var(--raya)}.proyecto dt{color:var(--suave);font-size:16px}.proyecto dd{margin:2px 0 0;font-weight:600}
 @media(min-width:880px){.proyecto{padding-top:88px}.proyecto .dos{display:grid;grid-template-columns:7fr 5fr;gap:64px;margin-top:8px}.proyecto dl{margin:8px 0 0}}
 .dudas{padding-top:64px;padding-bottom:64px}details{border-bottom:1px solid var(--raya)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:60px;padding:12px 0;font-weight:600;font-size:19px;line-height:1.35}

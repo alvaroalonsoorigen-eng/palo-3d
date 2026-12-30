@@ -1,0 +1,11 @@
+# Sellos de Palo (Huesca), 1876
+- Fuente: Ministerio de Cultura, Archivo Histórico Nacional, SIGIL-TINTA_HUESCA,8,N.227 (Portal de Archivos Españoles, PARES).
+- Ficha: https://pares.cultura.gob.es/ParesBusquedas20/catalogo/description/4531500
+- Imagen: https://pares.cultura.gob.es/ParesBusquedas20/catalogo/show/4531500
+- Condiciones: reproducción libre citando la fuente.
+- Texto del documento: «Ayuntamiento de Palo, provincia de Huesca. Se viene usando desde tiempo inmemorial».
+- Los trazados (.svg y .png) siguen la tinta del original, sin completar nada.
+- No es un escudo oficial. Bandera: Chema Vías recuerda que la de las romerías a Bruis era azul celeste (30-12-2026); su blog ya hablaba de un estandarte azul.
+- Los archivos «-interpretacion» son dibujos nuevos, no el original. Ayuntamiento: óvalo, corona, escudo con volutas y «PALO» se ven en el original; castillos y leones son hipótesis (armas reales, como en Mediano, Olsón y Morillo de Monclús). Juzgado: detalles gastados completados con el de Olsón (N.220).
+- 30-dic-2026, versión 2 de las interpretaciones: grabado al estilo de la época (Higgsfield sobre la impronta), óvalos y encaje ajustados a la medida del original, rayado heráldico (castillos en vertical, gules; leones lisos, argén). La primera, en versiones/interpretacion-v1. El tamaño del SVG (35 y 30 mm de alto) es una propuesta: no se conoce la medida real.
+- Bandera de Palo, búsqueda del 30-dic-2026: sin imagen. García y Adell (http://garcia-adell.blogspot.com/2008/04/san-jorge-cita-clave-en-el-ciclo.html): cada parroquia iba a Bruis con bandera, saludaban a la de Palo y esta las encabezaba. Bizén d'o Río (https://nabatiando.wordpress.com/2009/06/03/bruis/): Palo, «cabecero y abanderado receptor». Por consultar en persona: inventario de bienes de Bruis de 1775, AHPZ J/010213/000008 (ahpz@aragon.es), y fotos de 1994, AHPHU FOT/00006/0007.

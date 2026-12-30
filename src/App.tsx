@@ -9,6 +9,8 @@ import { Flechas } from './ui/Flechas';
 import { PUEBLO } from './pueblo';
 import { insiste } from './baja';
 import escudo from './escudo.webp?inline';
+import selloA from './sello-ayuntamiento.webp?inline';
+import selloJ from './sello-juzgado.webp?inline';
 
 // El motor 3D va en un archivo aparte: la portada se pinta sin esperar a que baje.
 type Motor = typeof import('./mundo/Escena');
@@ -87,6 +89,10 @@ function Entrada({ reintentar }: { reintentar: () => void }) {
         </>}
         <button className="como" onClick={() => abrirAyuda(true)}>Cómo jugar</button>
         {PUEBLO.guia && <a className="como" href={PUEBLO.guia}>Qué ver en {PUEBLO.nombre}</a>}
+        {PUEBLO.guia && <a className="sellos" href={PUEBLO.guia + '#sellos-de-palo'}>
+          <img src={selloA} alt="" /><img src={selloJ} alt="" />
+          <span><b>Los sellos de Palo en 1876</b>Interpretación digital. Ver su historia</span>
+        </a>}
         <p className="nota">{tactil
           ? 'Mando de la derecha para andar. Arrastra el resto de la pantalla para mirar.'
           : <><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> para andar, arrastra para mirar, <kbd>Mayús</kbd> para correr y <kbd>Esc</kbd> para salir.</>}</p>
