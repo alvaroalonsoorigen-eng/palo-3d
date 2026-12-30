@@ -213,12 +213,27 @@ Sup bloque(vec3 c, vec4 a) {
   s.c = mix(cl, mix(c * vec3(1.12, 1.1, 1.08), cl, pz), nit * 0.8) * mix(0.82, 1., smoothstep(0., 0.6, q.y - a.w + 0.3 * nubes(q)));
   s.rel = vec3(0.5 + 0.3 * vec2(xy.x < 0.2 ? -1. : 1., xy.y < 0.1 ? -1. : 1.) * step(bo, vec2(0.012)) * nit, 0.9); s.fuerza = 0.8; return s;
 }
+/** Hormigón viejo del muro de la calle Barrio (tipo 51): costra de liquen ocre y negro, tablas del encofrado, salitre y pie húmedo. */
+Sup muroViejo(vec3 c, vec4 a) {
+  Sup s; s.met = 0.; s.rug = 0.97; vec2 q = a.xy; s.uv = q / 2.1; vec2 dx = dFdx(q) / 2.1, dy = dFdy(q) / 2.1; float h = q.y - a.w;
+  vec3 g = max(granoSillar(q / 2.1, 0., dx, dy), vec3(0.35)); s.c = c * mix(vec3(1.), g, 0.75) * (0.66 + 0.34 * nubes(q * 0.45 + 3.));
+  // El borde de cada costra lo da el grano de la foto a dos escalas: con ruido solo salían cuadros.
+  vec2 r1 = mat2(0.8, 0.6, -0.6, 0.8) * q; float t1 = dot(granoSillar(q / 0.9 + 0.37, 0., dFdx(q) / 0.9, dFdy(q) / 0.9), vec3(0.333)), t2 = dot(granoSillar(r1 / 3.7 + 0.61, 0., dFdx(r1) / 3.7, dFdy(r1) / 3.7), vec3(0.333));
+  float fino = clamp((t1 - 0.72) * 1.5 + (t2 - 0.72) * 1.9 + 0.55, 0., 1.15);
+  float oc = smoothstep(0.43, 0.6, nubes(q * vec2(0.42, 0.62) + 19.) * 0.6 + fino * 0.46), ne = smoothstep(0.54, 0.66, nubes(q * vec2(0.6, 0.8) + 47.) * 0.62 + (1.1 - fino) * 0.42), sal = smoothstep(0.7, 0.8, nubes(vec2(q.x * 0.9, q.y * 0.4) + 83.) * 0.75 + fino * 0.36);
+  s.c = mix(s.c, vec3(0.33, 0.225, 0.085) * (0.7 + 0.5 * fino), oc * 0.6); s.c = mix(s.c, vec3(0.36, 0.34, 0.3) * (0.8 + 0.4 * fino), sal * 0.45);
+  s.c = mix(s.c, vec3(0.085, 0.075, 0.06), ne * 0.62); s.c *= mix(1., 0.62, smoothstep(0.9, 0., h + 0.5 * nubes(q * 1.3)));
+  float tb = fract(h / 0.62), nit = smoothstep(0.1, 0.02, fwidth(q.y)), ra = smoothstep(0.03, 0.008, min(tb, 1. - tb)) * smoothstep(0.35, 0.6, ruido(vec2(q.x * 0.8, floor(h / 0.62) * 7.)));
+  s.c *= 1. - 0.3 * ra * nit; s.c *= 1. - 0.2 * smoothstep(0.5, 0.8, ruido(vec2(q.x * 4., q.y * 0.3)));
+  s.rel = relie(q / 2.6, 8.).rgb; s.rel.y = clamp(s.rel.y + 0.15 * ra, 0., 1.); s.fuerza = 0.8; return s;
+}
 Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   Sup s; s.c = c; s.rel = vec3(0.5, 0.5, 0.9); s.fuerza = 0.; s.rug = 0.9; s.met = 0.; s.uv = vec2(0.);
   float tipo = floor(a.z + 0.5);
   if (tipo > 51.5) return mampuesto(c, a, w);
   if (tipo > 48.5 && tipo < 49.5) return sillarejo(c, a);
   if (tipo > 49.5 && tipo < 50.5) return bloque(c, a);
+  if (tipo > 50.5 && tipo < 51.5) return muroViejo(c, a);
   if (tipo > 40.5) return iglesia(c, a, w, n, tipo);
   if (tipo > 0.5) {
     float u = a.x, v = a.y, pie = a.w, L = 1e3;
