@@ -19,3 +19,15 @@ for a in A:
     else: B.append(a)
 print(len(A),len(B),fuera)
 open(f,'w').write(s[:i]+json.dumps(B)+s[j:])
+
+# --- Final de la calle Nueva: la valla va a mano (rincones.ts), se despejan las explanadas y los árboles de la valla son olivos (Street View P25)
+import json as _j
+_P=__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','public','data','pueblo.json');_d=_j.load(open(_P))
+_i=[k for k,t in enumerate(_d['tapias']) if t[:2]==[17.7,201]]
+for k in _i:
+    _d['tapias'].pop(k)
+    for c in ('tapiaTipos',):
+        if isinstance(_d.get(c),list) and len(_d[c])>k: _d[c].pop(k)
+_libre=lambda x,z: not (3<x<23 and 290<z<304.5 or 11<x<17 and 303<z<306 or 26<x<44 and 289<z<297.5 or 38<x<44 and 296<z<307 or 31<x<40 and 302<z<308 or 23<x<29 and 294<z<308 or abs(x-15.6)<3 and abs(z-272.4)<3.5 or abs(x-21.4)<2.6 and abs(z-262.6)<4)
+_d['arboles']=[([a[0]+1.2 if a[0]<21.5 else a[0],a[1],a[2]*.85,7,min(a[4],5.6)]+a[5:] if a[3]!=7 and 19<a[0]<26 and 234<a[1]<290 else a) for a in _d['arboles'] if _libre(a[0],a[1])]
+_j.dump(_d,open(_P,'w'),ensure_ascii=False,separators=(',',':'))

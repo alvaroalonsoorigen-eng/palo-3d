@@ -124,7 +124,7 @@ export function mallaMobiliarioPalo(d: Datos, suelo: Suelo, m: Malla, segs: Segm
   cubo(-1.9, 164.6, 0.95, -0.3, '#3b5a40', '#3b5a40', 0.9);
 
   // ---- bolas de piedra ----
-  for (const [x, z] of [[-16.5, 38.6], [-16.3, 37.3], [-16.1, 36.0], [1.1, 129.6], [0.8, 128.5]]) { const y = suelo(x, z), r = 0.24; m.con(MAT.hormigon, () => torno(x, y + r * 0.8, z, Array.from({ length: 7 }, (_, k): P2 => { const a = -1.57 + (k * 3.1416) / 6; return [Math.max(0.001, Math.cos(a) * r), Math.sin(a) * r]; }), '#8a867d', 14)); tope(x, z, 0.2); }
+  for (const [x, z] of [[-16.5, 38.6], [-16.3, 37.3], [-16.1, 36.0]]) { const y = suelo(x, z), r = 0.24; m.con(MAT.hormigon, () => torno(x, y + r * 0.8, z, Array.from({ length: 7 }, (_, k): P2 => { const a = -1.57 + (k * 3.1416) / 6; return [Math.max(0.001, Math.cos(a) * r), Math.sin(a) * r]; }), '#8a867d', 14)); tope(x, z, 0.2); }
 
   // ---- postes y tendidos ----
   const posteDe = (x: number, z: number, alto: number, mat: number, c: string, r: number) => { m.con(mat, () => torno(x, suelo(x, z), z, [[r, -0.5], [r * 0.62, alto], [0.001, alto + 0.01]], c, mat === MAT.hormigon ? 4 : 8)); tope(x, z, r); };

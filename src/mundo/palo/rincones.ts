@@ -5,8 +5,9 @@ import { azar } from '../../datos';
 import { MAT, matiz, type Malla, type V3 } from '../malla';
 import type { Segmento } from '../edificios';
 import { hojas, prisma } from '../piezas';
-import { tubo } from '../taller';
-import { podadoBarrio } from './barrioDetalle';
+import { esfera, tubo } from '../taller';
+import { ciruelo, podadoBarrio } from './barrioDetalle';
+import { tira } from './fase2';
 import { anda, ARRIBA, murete, type P2 } from './suelos-kit';
 
 type Suelo = (x: number, z: number) => number;
@@ -73,4 +74,30 @@ function huerto(m: Malla, suelo: Suelo, segs: Segmento[]) {
   { const a: P2 = [3.95, -14.4], y = suelo(...a), n: V3 = [-0.99, 0, 0.11], e = (s: number, h: number): V3 => [a[0] - 0.07 + s * 0.11, y + h, a[1] + s * 0.99], T = '#4d4034'; m.con(MAT.madera, () => { tubo(m, [e(0, -0.1), e(0.12, 0.8), e(-0.08, 1.7), e(0.1, 2.5)], 0.055, T, 6, 0.04); for (let k = 0; k < 9; k++) { const s = (k % 2 ? 1 : -1) * (0.5 + 1.1 * al(k)), h = 1.5 + k * 0.24; tubo(m, [e(0.05, h - 0.3), e(s * 0.5, h + 0.1), e(s, h + 0.05 + 0.4 * al(k * 3))], 0.022, T, 4, 0.01); } }); m.con(MAT.hoja, () => hojas(m, 420, 83, 0.1, ['#6b8038', '#7f9446', '#54692c'], (u, w) => ({ p: e((u - 0.5) * 3.2, 1.6 + w * 2.1), n }))); }
 }
 
-export function mallaRincones(m: Malla, _d: Malla, suelo: Suelo): Segmento[] { const s: Segmento[] = []; solar(m, suelo, s); huerto(m, suelo, s); return s; }
+/** Muro de hormigón entre la calle Barrio y la entrada de la calle Nueva, con barandilla negra y dos bolas de piedra encima (Street View P09, abril de 2025). */
+function muroBolas(m: Malla, suelo: Suelo, segs: Segmento[]) {
+  const l: P2[] = [[0.35, 127.5], [0.75, 128.1], [2.4, 130.2], [4.7, 133.2], [5.7, 134.1], [10, 137.05], [14.9, 140.2], [19.6, 142.4]], alt = (q: { p: P2; n: P2; s: number }) => { const a = suelo(q.p[0] + q.n[0] * 0.7, q.p[1] + q.n[1] * 0.7), b = suelo(q.p[0] - q.n[0] * 0.7, q.p[1] - q.n[1] * 0.7); return Math.max(a, b) + 0.17 + 0.3 * Math.min(1, q.s / 2.2); };
+  murete(m, segs, l, (q) => suelo(...q.p) - 1.2, alt, 0.3, '#a29b8d', 3, '#99927f');
+  const Q = anda(l, 0.13), bola = (s: number, r: number) => { const q = Q.reduce((a, b) => (Math.abs(b.s - s) < Math.abs(a.s - s) ? b : a)), y = alt(q); m.con(MAT.enfoscado, () => esfera(m, [q.p[0], y + r * 0.93, q.p[1]], r, '#a9a394', 18)); };
+  bola(1.15, 0.19); bola(2.15, 0.19);
+  const B = Q.filter((q) => q.s > 3.2), N = '#22252a'; m.con(MAT.metal, () => { const e = (q: (typeof B)[0], h: number): V3 => [q.p[0], alt(q) + h, q.p[1]]; for (const h of [0.1, 0.92]) for (let i = 0; i + 1 < B.length; i++) tubo(m, [e(B[i], h), e(B[i + 1], h)], h > 0.5 ? 0.022 : 0.014, N, 4); B.forEach((q, i) => tubo(m, [e(q, i % 13 ? 0.1 : -0.02), e(q, i % 13 ? 0.92 : 0.98)], i % 13 ? 0.008 : 0.024, N, i % 13 ? 3 : 5)); const z = B[B.length - 1]; tubo(m, [e(z, -0.02), e(z, 0.98)], 0.024, N, 5); });
+  // Parche claro de hormigón y sus dos tapas, a la entrada de la calle.
+  const y = (x: number, z: number) => suelo(x, z) + 0.172; manto(m, [[-0.9, 130.6], [1.7, 130.4], [3.6, 133.2], [3.4, 135.6], [0.6, 135.2], [-0.2, 133.4]], y, MAT.hormigon, '#b3ac9f', 0.02);
+  m.con(MAT.metal, () => { for (const [x, z] of [[1.3, 132.2], [2.2, 134]] as P2[]) { const n = 18, c: V3 = [x, y(x, z) + 0.008, z], e = (k: number): V3 => { const g = (k / n) * 6.2832, a = x + Math.cos(g) * 0.31, b = z + Math.sin(g) * 0.31; return [a, y(a, b) + 0.008, b]; }; for (let k = 0; k < n; k++) m.tri(c, e(k), e(k + 1), k % 2 ? '#5d5148' : '#64584e', ARRIBA); } });
+}
+/** Final de las dos calles Nuevas: explanada y vuelta de grava, sendas de tierra (ortofoto del IGN) y la valla de barrotes de madera gris (Street View P22 y P25). */
+function finNueva(m: Malla, suelo: Suelo, segs: Segmento[]) {
+  const LOT: P2[] = [[17.6, 291.5], [21.9, 291.5], [21.6, 297.5], [19.8, 301], [15, 302.4], [4.6, 303.4], [4.4, 296.6], [10.5, 296.8], [16.6, 295.6]];
+  const canto = (x: number, z: number) => Math.min(...LOT.map((a, k) => { const b = LOT[(k + 1) % LOT.length], u = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((x - a[0]) * u[0] + (z - a[1]) * u[1]) / (u[0] * u[0] + u[1] * u[1]))); return Math.hypot(x - a[0] - u[0] * t, z - a[1] - u[1] * t); }));
+  manto(m, LOT, (x, z) => suelo(x, z) + (Math.abs(x - 19.7) < 2.25 && z < 297.6 ? 0.225 : 0.05 + 0.175 * Math.min(1, canto(x, z) / 1.2)), MAT.enfoscado, '#b5ada0', 0.09);
+  tira(m, suelo, [[18.6, 300], [14.6, 303.6], [13.4, 310], [14.8, 320], [17.2, 331]], [1.8, 1.3, 1.1, 1.1, 1], MAT.enfoscado, '#a39880', 0.07);
+  tira(m, suelo, [[27.4, 290.5], [28.3, 294], [31, 296.4], [36.5, 295.7], [40.6, 297.2], [42, 300.8], [40.2, 304.3], [36.5, 305.6], [33.4, 304]], [3.2, 3.4, 2.8, 2.6, 2.6, 2.6, 2.6, 2.4, 1.6], MAT.enfoscado, '#bbb4a7', 0.225);
+  tira(m, suelo, [[27.4, 294.5], [26.6, 300.5], [24, 307], [25.2, 314]], [3, 3, 2.4, 1.4], MAT.enfoscado, '#a89d88', 0.215);
+  // Valla de barrotes: poste cada dos metros, dos travesaños y barrotes finos, de madera vieja.
+  const Q = anda([[17.7, 201], [18.6, 209], [18.1, 221], [18.1, 238], [18.7, 254], [20.3, 267], [21.5, 278], [22.4, 292]], 0.155), M = ['#8f8573', '#9b917e', '#857a68', '#a39a88'], e = (q: (typeof Q)[0], h: number, v = 0): V3 => [q.p[0] + q.n[0] * v, suelo(...q.p) + 0.12 + h, q.p[1] + q.n[1] * v];
+  m.con(MAT.madera, () => { Q.forEach((q, i) => { const c = M[Math.floor(al(i * 3.1) * 4)]; if (i % 13 === 0 || i === Q.length - 1) tubo(m, [e(q, -0.35), e(q, 1.02)], 0.055, c, 6); else tubo(m, [e(q, 0.14), e(q, 0.86 + 0.02 * al(i))], 0.021, c, 4); }); for (let i = 0; i + 13 <= Q.length + 11; i += 13) { const a = Q[i], b = Q[Math.min(Q.length - 1, i + 13)]; if (a === b) continue; for (const h of [0.18, 0.88]) tubo(m, [e(a, h), e(b, h)], h > 0.5 ? 0.042 : 0.032, M[(i / 13) % 4], 6); } });
+  Q.filter((_, i) => i % 13 === 0).slice(1).forEach((b, k) => { const a = Q[k * 13]; segs.push([...a.p, ...b.p] as Segmento); });
+  for (const [x, z] of [[15.6, 272.4], [21.4, 262.6]] as P2[]) { ciruelo(m, x, suelo(x, z), z); segs.push([x - 0.12, z, x + 0.12, z]); }
+}
+
+export function mallaRincones(m: Malla, _d: Malla, suelo: Suelo): Segmento[] { const s: Segmento[] = []; solar(m, suelo, s); huerto(m, suelo, s); muroBolas(m, suelo, s); finNueva(m, suelo, s); return s; }

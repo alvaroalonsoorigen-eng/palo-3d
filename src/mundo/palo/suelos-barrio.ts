@@ -1,5 +1,6 @@
 /** Muro de contención de la calle Barrio: hormigón viejo con pilastras de piedra, escalonado al bajar, y las aceras estrechas de los dos lados.
  *  Visto en Street View (abril de 2025). La línea y los desniveles los escribe scripts/palo_suelos.py en el terreno, que se parte ahí. ESTIMADO: alto en cada punto (unos 30 cm). */
+import { mata } from '../maceteros';
 import { alturaPartida, azar, type Datos } from '../../datos';
 import { MAT, matiz, type Malla, type V3 } from '../malla';
 import type { Segmento } from '../edificios';
@@ -37,7 +38,7 @@ export function mallaBarrio(d: Datos, m: Malla, segs: Segmento[]) {
   // Sombrillas, jardineras: en la acera, a medio metro largo del muro.
   const junto = (z: number, v: number) => { const q = Q.reduce((a, b) => (Math.abs(b.p[1] - z) < Math.abs(a.p[1] - z) ? b : a)); return { x: q.p[0] + q.n[0] * v, z: q.p[1] + q.n[1] * v, u: [-q.n[1], q.n[0]] as P2, y: q.b + 0.24 }; };
   for (const z of [51.6, 61.2, 71.6, 83, 93, 103, 112]) { const q = junto(z, 0.7); sombrilla(m, q.x, q.y, q.z, z, 1.2 + 0.15 * azar(z)); segs.push([q.x - 0.1, q.z - 0.1, q.x + 0.1, q.z + 0.1]); }
-  for (const z of [57.6, 65.2, 74.6]) { const q = junto(z, 0.62); jardinera(m, q.x, q.y, q.z, q.u); }
+  for (const z of [57.6, 65.2, 74.6]) { const q = junto(z, 0.62); jardinera(m, q.x, q.y, q.z, q.u); if (z > 60) mata(m, m, [q.x, q.y + 0.2, q.z], q.u, 0.4, 0.15, { planta: 'largas', porte: 0.55, densidad: 1.7, sem: z }); } // plantas de hoja larga: Street View P08
   // ---- Aceras: tira al pie del muro y acera de las casas, con bordillo ----
   const h = (x: number, z: number) => alturaPartida(d.casco, S, x, z, false) + 0.13;
   const tira = (l: P2[], de: number, ancho: (z: number) => number, lado: number, z0: number, z1: number) => m.con(MAT.hormigon, () => { const q = anda(l).map((v) => ({ ...v, n: [v.n[0] * lado, v.n[1] * lado] as P2 })); for (let k = 0; k + 1 < q.length; k++) { const A = q[k], B = q[k + 1]; if (A.p[1] < z0 || B.p[1] > z1) continue; const a = 0, e = (v: typeof A, w: number, y: number): V3 => { const f = ancho(v.p[1]), o = w === de ? de : f + w, x = v.p[0] + v.n[0] * o, z = v.p[1] + v.n[1] * o; return [x, h(v.p[0] + v.n[0] * (f + 0.2), v.p[1] + v.n[1] * (f + 0.2)) + y, z]; } /* a nivel de lado a lado: manda la cota de la calzada */, c = matiz('#8b857a', azar(k * 3 + de), 0.11).clone(), b = matiz('#8f897d', azar(k * 5 + de), 0.08).clone(), H = 0.13;

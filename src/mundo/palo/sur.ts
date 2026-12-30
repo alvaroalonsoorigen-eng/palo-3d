@@ -1,5 +1,6 @@
 /** Zona sur de Palo: casas de piedra y madera de la calle Nueva, sus porches y vallas, y la piscina municipal.
  *  Planta del Catastro, cornisas del láser del IGN y huecos leídos en la foto de fachada. Lo que no sale en ninguna foto queda ciego. */
+import { jardinera as macetero } from '../maceteros';
 import { Color } from 'three';
 import { azar } from '../../datos';
 import { MAT, matiz, type Malla, type V3 } from '../malla';
@@ -271,9 +272,7 @@ export function mallaSur(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
   return [...segs, ...mallaBarrio(m, d, suelo)];
 }
 
-/** Jardinera de hormigón blanco con repisa, tierra y mata baja. */
+/** Jardinera de hormigón blanco con repisa: canto con grueso, tierra rehundida y matas con hoja y flor de verdad (maceteros.ts). `flor`, si en la foto se ven flores. */
 export function maceta(m: Malla, d: Malla, [x, z]: P2, u: P2, l: number, suelo: Suelo, sem: number, flor?: string, y = suelo(x, z)) {
-  m.con(MAT.hormigon, () => { prisma(m, x, z, u[0], u[1], l * 0.9, 0.3, y - 0.05, y + 0.26, '#d9d6cd'); prisma(m, x, z, u[0], u[1], l, 0.38, y + 0.26, y + 0.34, '#e2dfd7'); });
-  m.con(MAT.tierra, () => prisma(m, x, z, u[0], u[1], l * 0.86, 0.26, y + 0.33, y + 0.345, '#5b4838'));
-  d.con(MAT.hoja, () => hojas(d, Math.round(l * 110), sem * 9, 0.09, flor ? ['#55703a', flor, flor] : ['#55703a', '#6a8445', '#475f31'], (a, b) => ({ p: [x + u[0] * (a - 0.5) * l * 0.85 - u[1] * (b - 0.5) * 0.26, y + 0.34 + 0.16 * azar(a * 53 + b), z + u[1] * (a - 0.5) * l * 0.85 + u[0] * (b - 0.5) * 0.26], n: [u[1] * (b - 0.5), 1, -u[0] * (b - 0.5)] })));
+  macetero(m, d, [x, y - 0.02, z], [-u[1], u[0]], { w: l, f: 0.36, h: 0.36, c: '#dedbd2', mat: 'piedra' }, flor ? { planta: 'geranio', flor, porte: 0.24, sem } : { planta: 'arbusto', porte: 0.26, sem, verde: ['#55703a', '#6a8445', '#475f31'] });
 }
