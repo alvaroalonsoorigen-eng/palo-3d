@@ -252,19 +252,33 @@
      "sello-ayuntamiento-1876",
      972,
      "Interpretación digital del sello del Ayuntamiento de Palo de 1876",
-     "Sello del Ayuntamiento. Interpretación digital"
+     "Ayuntamiento",
+     "Escudo coronado. Interpretación digital"
     ],
     [
      "sello-juzgado-1876",
      1016,
      "Interpretación digital del sello del Juzgado Municipal de Palo de 1876",
-     "Sello del Juzgado Municipal. Interpretación digital"
+     "Juzgado Municipal",
+     "Armas reales. Interpretación digital"
     ]
    ],
    "t": [
-    "En 1876 el Ayuntamiento de Palo envió a Madrid una muestra de sus sellos. Junto al suyo anotó: «Se viene usando desde tiempo inmemorial». La hoja se conserva en el Archivo Histórico Nacional, con la signatura SIGIL-TINTA_HUESCA,8,N.227.",
-    "Estos dibujos son una interpretación hecha para Palo 3D a partir de aquellas improntas, no un escudo oficial. En el sello del Ayuntamiento se reconocen el óvalo, la corona, el escudo y la palabra «Palo», pero el interior está borrado: los castillos y leones son una hipótesis, tomada de los sellos de otros pueblos de la zona. El del Juzgado se lee mejor y sus detalles gastados se han completado con el de Olsón.",
-    "De la bandera de Palo no hemos encontrado ninguna imagen. Según García y Adell, en la romería a Bruis los abanderados de los demás pueblos saludaban a la de Palo, que después los encabezaba hasta el santuario. El blog Historias de Palo cuenta que era azul, como el manto de la Virgen."
+    "En 1876 el Ayuntamiento de Palo envió a Madrid una muestra de sus sellos. Junto al suyo anotó: «Se viene usando desde tiempo inmemorial». La hoja se conserva en el Archivo Histórico Nacional y aquí puedes ver los dos sellos redibujados a partir de ella."
+   ],
+   "notas": [
+    [
+     "Qué se ve en el original",
+     "En el del Ayuntamiento, el óvalo, la corona, el escudo y la palabra «Palo». El del Juzgado se lee mejor: texto, corona, escudo en cuatro partes y banderas."
+    ],
+    [
+     "Qué es interpretación",
+     "El interior del escudo del Ayuntamiento está borrado: sus castillos y leones son una hipótesis, tomada de los sellos de pueblos vecinos. Los detalles del Juzgado se completan con el de Olsón. No es un escudo oficial de Palo."
+    ],
+    [
+     "Y la bandera",
+     "No hemos encontrado ninguna imagen. Según García y Adell, en la romería a Bruis los demás abanderados saludaban a la de Palo, que los encabezaba. El blog Historias de Palo cuenta que era azul, como el manto de la Virgen."
+    ]
    ]
   },
   {
