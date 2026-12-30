@@ -249,18 +249,32 @@
    "corto": "Sellos",
    "figuras": [
     [
+     "tinta-ayuntamiento-1876",
+     962,
+     "Trazado de la tinta de 1876: ayuntamiento",
+     "Ayuntamiento, en tinta",
+     "Trazado del original"
+    ],
+    [
      "sello-ayuntamiento-1876",
      972,
      "Interpretación digital del sello del Ayuntamiento de Palo de 1876",
-     "Ayuntamiento",
-     "Escudo coronado. Interpretación digital"
+     "Ayuntamiento, redibujado",
+     "Interpretación digital"
+    ],
+    [
+     "tinta-juzgado-1876",
+     1016,
+     "Trazado de la tinta de 1876: juzgado",
+     "Juzgado, en tinta",
+     "Trazado del original"
     ],
     [
      "sello-juzgado-1876",
      1016,
      "Interpretación digital del sello del Juzgado Municipal de Palo de 1876",
-     "Juzgado Municipal",
-     "Armas reales. Interpretación digital"
+     "Juzgado, redibujado",
+     "Interpretación digital"
     ]
    ],
    "t": [
@@ -277,7 +291,7 @@
     ],
     [
      "Y la bandera",
-     "No hemos encontrado ninguna imagen. Según García y Adell, en la romería a Bruis los demás abanderados saludaban a la de Palo, que los encabezaba. El blog Historias de Palo cuenta que era azul, como el manto de la Virgen."
+     "No he encontrado ninguna imagen. Según García y Adell, en la romería a Bruis los demás abanderados saludaban a la de Palo, que los encabezaba. El blog Historias de Palo cuenta que era azul, como el manto de la Virgen."
     ]
    ]
   },
@@ -343,11 +357,11 @@
   ],
   [
    "¿Tiene Palo escudo o bandera?",
-   "No hemos encontrado ningún escudo ni bandera oficiales. Sí se conserva una hoja de 1876 con el sello del Ayuntamiento y el del Juzgado Municipal, en el Archivo Histórico Nacional. En las romerías a Bruis, Palo llevaba un estandarte azul, según el blog Historias de Palo."
+   "No he encontrado ningún escudo ni bandera oficiales. Sí se conserva una hoja de 1876 con el sello del Ayuntamiento y el del Juzgado Municipal, en el Archivo Histórico Nacional. En las romerías a Bruis, Palo llevaba un estandarte azul, según el blog Historias de Palo."
   ],
   [
    "¿Es una web oficial?",
-   "No. Es un proyecto personal hecho con datos abiertos. Las fachadas son una recreación orientativa. La web del Ayuntamiento es palo.es: consulta allí horarios y visitas."
+   "No. Es un proyecto personal de Álvaro Alonso, hecho con datos abiertos y la ayuda de la inteligencia artificial. Las fachadas son una recreación orientativa. La web del Ayuntamiento es palo.es: consulta allí horarios y visitas."
   ]
  ],
  "fuentes": [
