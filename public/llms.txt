@@ -63,4 +63,4 @@ La plaza Mayor con su fuente, el Ayuntamiento, la iglesia de San Martín por fue
 No he encontrado ningún escudo ni bandera oficiales. Sí se conserva una hoja de 1876 con el sello del Ayuntamiento y el del Juzgado Municipal, en el Archivo Histórico Nacional. En las romerías a Bruis, Palo llevaba un estandarte azul, según el blog Historias de Palo.
 
 ### ¿Es una web oficial?
-No. Es un proyecto personal de Álvaro Alonso, hecho con datos abiertos y la ayuda de la inteligencia artificial. Las fachadas son una recreación orientativa. La web del Ayuntamiento es palo.es: consulta allí horarios y visitas.
+No. Es un proyecto personal de Álvaro Alonso Candial, hecho con datos abiertos y la ayuda de la inteligencia artificial. Las fachadas son una recreación orientativa. La web del Ayuntamiento es palo.es: consulta allí horarios y visitas.
