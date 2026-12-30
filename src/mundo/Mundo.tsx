@@ -6,6 +6,7 @@ import { alturaSuelo, caja, dentro, type Datos } from '../datos';
 import { LUGARES, TACTIL, URL_, entrada, getUi } from '../entrada';
 import { Paredes } from './colision';
 import { Arboles } from './verde/Arboles';
+import { ARBOLES_BRUIS } from './palo/bruisArboles';
 import { dePalo } from './palo/suelos-verde';
 import { AytoTela } from './palo/AytoTela';
 import { cargarFina, cargarNitidas, comunes, materialMuros, type Materiales } from './aparejo';
@@ -215,7 +216,7 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
     tira(); tira(); return () => { fin = true; clearInterval(vigila); llegando = false; pendiente = 0; aviso.remove(); };
   }, [fijas, M, pueblo, invalidate, camera, gl]);
 
-  const arboles = useMemo(() => dePalo(datos.arboles ?? []), [datos]);
+  const arboles = useMemo(() => dePalo([...(datos.arboles ?? []), ...ARBOLES_BRUIS]), [datos]);
 
   return (
     <>
