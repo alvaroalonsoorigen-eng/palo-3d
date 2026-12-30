@@ -60,9 +60,9 @@ export function ciruelo(m: Malla, x: number, y: number, z: number) {
 /** Árbol podado a cabeza: tronco grueso, nudo oscuro y varas con los primeros brotes. */
 export function podadoBarrio(m: Malla, x: number, y: number, z: number) {
   const T = '#5e5346', c: V3 = [x + 0.12, y + 2.35, z - 0.05], p: V3[] = [];
-  m.con(MAT.madera, () => { tubo(m, [[x, y - 0.15, z], [x + 0.03, y + 1.2, z], c], 0.17, T, 10, 0.14); esfera(m, c, 0.24, '#4a4138', 9); for (let k = 0; k < 7; k++) esfera(m, [c[0] + Math.cos(k * 0.9) * 0.2, c[1] + 0.05 + al(k) * 0.12, c[2] + Math.sin(k * 0.9) * 0.2], 0.08, '#443b33', 6);
+  m.con(MAT.madera, () => { tubo(m, [[x, y - 0.15, z], [x + 0.03, y + 1.2, z], c], 0.13, T, 10, 0.1); esfera(m, c, 0.19, '#4a4138', 9); for (let k = 0; k < 7; k++) esfera(m, [c[0] + Math.cos(k * 0.9) * 0.2, c[1] + 0.05 + al(k) * 0.12, c[2] + Math.sin(k * 0.9) * 0.16], 0.07, '#443b33', 6);
     for (let k = 0; k < 7; k++) { const a = k * 0.9 + al(k + 3) * 0.4, r = 0.55 + al(k + 13) * 0.55, h = 0.55 + al(k + 23) * 0.6, q: V3 = [c[0] + Math.cos(a) * r, c[1] + h, c[2] + Math.sin(a) * r]; tubo(m, [c, [c[0] + Math.cos(a) * r * 0.6, c[1] + h * 0.35, c[2] + Math.sin(a) * r * 0.6], q], 0.055, T, 6, 0.028); esfera(m, q, 0.05, '#4a4138', 6); p.push(q); for (let j = 0; j < 2; j++) { const w: V3 = [q[0] + (al(k * 3 + j) - 0.5) * 0.3, q[1] + 0.22 + al(k + j) * 0.15, q[2] + (al(k * 5 + j) - 0.5) * 0.3]; tubo(m, [q, w], 0.012, '#6d6a45', 4, 0.006); p.push(w); } } });
-  m.con(MAT.hoja, () => hojas(m, 520, 33, 0.055, ['#8fa648', '#a3b85a', '#7c953c'], (a, b) => { const q = p[Math.min(p.length - 1, Math.floor(a * p.length))], g = al(a * 811) * 6.28, R = 0.03 + 0.13 * b; return { p: [q[0] + Math.cos(g) * R, q[1] + (al(b * 77) - 0.3) * 0.16, q[2] + Math.sin(g) * R], n: [Math.cos(g), 0.7, Math.sin(g)] }; }));
+  m.con(MAT.hoja, () => hojas(m, 260, 33, 0.045, ['#8fa648', '#a3b85a', '#7c953c'], (a, b) => { const q = p[Math.min(p.length - 1, Math.floor(a * p.length))], g = al(a * 811) * 6.28, R = 0.03 + 0.13 * b; return { p: [q[0] + Math.cos(g) * R, q[1] + (al(b * 77) - 0.3) * 0.16, q[2] + Math.sin(g) * R], n: [Math.cos(g), 0.7, Math.sin(g)] }; }));
 }
 
 /** Parterre tupido y bajo al pie de un árbol. */

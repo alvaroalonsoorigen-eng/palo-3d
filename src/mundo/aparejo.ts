@@ -220,8 +220,8 @@ Sup muroViejo(vec3 c, vec4 a) {
   // El borde de cada costra lo da el grano de la foto a dos escalas: con ruido solo salían cuadros.
   vec2 r1 = mat2(0.8, 0.6, -0.6, 0.8) * q; float t1 = dot(granoSillar(q / 0.9 + 0.37, 0., dFdx(q) / 0.9, dFdy(q) / 0.9), vec3(0.333)), t2 = dot(granoSillar(r1 / 3.7 + 0.61, 0., dFdx(r1) / 3.7, dFdy(r1) / 3.7), vec3(0.333));
   float fino = clamp((t1 - 0.72) * 1.5 + (t2 - 0.72) * 1.9 + 0.55, 0., 1.15);
-  float oc = smoothstep(0.43, 0.6, nubes(q * vec2(0.42, 0.62) + 19.) * 0.6 + fino * 0.46), ne = smoothstep(0.54, 0.66, nubes(q * vec2(0.6, 0.8) + 47.) * 0.62 + (1.1 - fino) * 0.42), sal = smoothstep(0.7, 0.8, nubes(vec2(q.x * 0.9, q.y * 0.4) + 83.) * 0.75 + fino * 0.36);
-  s.c = mix(s.c, vec3(0.33, 0.225, 0.085) * (0.7 + 0.5 * fino), oc * 0.6); s.c = mix(s.c, vec3(0.36, 0.34, 0.3) * (0.8 + 0.4 * fino), sal * 0.45);
+  float oc = smoothstep(0.34, 0.54, nubes(q * vec2(0.42, 0.62) + 19.) * 0.6 + fino * 0.46), ne = smoothstep(0.54, 0.66, nubes(q * vec2(0.6, 0.8) + 47.) * 0.62 + (1.1 - fino) * 0.42), sal = smoothstep(0.7, 0.8, nubes(vec2(q.x * 0.9, q.y * 0.4) + 83.) * 0.75 + fino * 0.36);
+  s.c = mix(s.c, vec3(0.42, 0.265, 0.075) * (0.62 + 0.55 * fino), oc * 0.68); s.c = mix(s.c, vec3(0.36, 0.34, 0.3) * (0.8 + 0.4 * fino), sal * 0.45);
   s.c = mix(s.c, vec3(0.085, 0.075, 0.06), ne * 0.62); s.c *= mix(1., 0.62, smoothstep(0.9, 0., h + 0.5 * nubes(q * 1.3)));
   float tb = fract(h / 0.62), nit = smoothstep(0.1, 0.02, fwidth(q.y)), ra = smoothstep(0.03, 0.008, min(tb, 1. - tb)) * smoothstep(0.35, 0.6, ruido(vec2(q.x * 0.8, floor(h / 0.62) * 7.)));
   s.c *= 1. - 0.3 * ra * nit; s.c *= 1. - 0.2 * smoothstep(0.5, 0.8, ruido(vec2(q.x * 4., q.y * 0.3)));
@@ -609,7 +609,8 @@ function hoja(anis: number): Promise<[DataArrayTexture, DataArrayTexture]> {
   return new Promise((ok, mal) => {
     const w = new Apila(); w.onerror = (e) => { w.terminate(); mal(new Error(e.message)); };
     w.onmessage = ({ data }: MessageEvent<ArrayBuffer | string>) => { w.terminate(); if (typeof data === 'string') mal(new Error(data)); else ok([apilada(new Uint8Array(data, 0, n), T, CAPAS, anis), apilada(new Uint8Array(data, n, n), T, CAPAS, anis)]); };
-    w.postMessage({ talla: T, urls: [new URL(ruta('ini/hoja.webp'), location.href).href], hoja: CAPAS * 2 });
+    // La baja la página, que ya la tiene pedida desde el principio, y se la pasa al otro hilo.
+    baja(ruta('ini/hoja.webp')).then((b) => { const u = URL.createObjectURL(new Blob([b])); setTimeout(() => URL.revokeObjectURL(u), 60000); w.postMessage({ talla: T, urls: [u], hoja: CAPAS * 2 }); }, mal);
   });
 }
 function pila(talla: number, letra: string, anis: number, capas = Array.from({ length: CAPAS }, (_, i) => i)): Promise<DataArrayTexture> {

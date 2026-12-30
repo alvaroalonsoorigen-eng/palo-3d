@@ -31,6 +31,12 @@ const dentro = (x: number, z: number) => { let s = 0, y = 0; for (const n of FRA
 
 /** Metros hasta la orilla (negativo dentro del agua) y cota de esa agua. */
 export function agua(x: number, z: number): [number, number] {
+  // Cada punto se pregunta varias veces (vecinos, orilla y color): se recuerda y en el móvil cuesta la mitad.
+  const k = Math.round(x * 20) * 1e6 + Math.round(z * 20), v = YA.get(k); if (v) return v;
+  if (YA.size > 60000) YA.clear(); const r = mideAgua(x, z); YA.set(k, r); return r;
+}
+const YA = new Map<number, [number, number]>();
+function mideAgua(x: number, z: number): [number, number] {
   prepara();
   let m = 1e9, y = 0; const h = dentro(x, z);
   for (const n of CERCA.get(llave(Math.floor(x / C), Math.floor(z / C))) ?? []) {

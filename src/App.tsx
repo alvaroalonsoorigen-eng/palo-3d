@@ -35,6 +35,7 @@ export default function App() {
   return (
     <>
       {datos && mats && pueblo && Escena && <Escena datos={datos} mats={mats} pueblo={pueblo} />}
+      {dentro && !error && <Cargando />}
       {error && dentro && <Fallo reintentar={reintentar} />}
       {tactil ? <MandosTactiles /> : <RatonEscritorio />}
       <Rotulo />
@@ -46,6 +47,13 @@ export default function App() {
       <Entrada reintentar={reintentar} />
     </>
   );
+}
+
+/** Al entrar directo a un lugar, cuánto falta; se quita con la primera imagen. */
+function Cargando() {
+  const [parte, setParte] = useState(0), [puesto, setPuesto] = useState(false);
+  useEffect(() => { const f = () => setPuesto(true), d = avance.oye(setParte); addEventListener('pintado', f); return () => { d(); removeEventListener('pintado', f); }; }, []);
+  return puesto || document.querySelector('canvas') ? null : <div className="llegando" role="status">Cargando el pueblo… {parte} %</div>;
 }
 
 /** Si se corta la descarga cuando ya se está dentro (enlace directo a un lugar): aviso y botón, en vez de una pantalla vacía. */
