@@ -83,7 +83,7 @@ export function mallaMobiliarioPalo(d: Datos, suelo: Suelo, m: Malla, segs: Segm
     for (const z of [55.2, 73.5, 89.7]) { const { P, y } = sobre(z, 3.2, 0.1), e = (h0: number, v: number): V3 => P.en(0, y + h0, v); m.con(MAT.metal, () => { P.caja(m, -0.045, 0.045, y - 0.24, y + 0.2, -0.1, 0.07, FORJA); barra(e(0.1, 0.02), e(0.1, 0.74), 0.016, FORJA); tubo([e(-0.18, 0.05), e(-0.1, 0.22), e(0, 0.34), e(0.1, 0.42)], 0.012, FORJA); }); const [lx, ly, lz] = e(0.11, 0.68); linterna(lx, ly, lz, Math.atan2(P.nz, P.nx), 0.86); }
     for (const [z, h, b] of [[51.6, 2.6, 'Barrio'], [113.6, 2.2, 'Barrio'], [124.4, 1.3, 'La Iglesia']] as const) { const { P, y } = sobre(z, h, 0.19); m.con(MAT.hormigon, () => P.caja(m, -0.2, 0.2, y - 0.12, y + 0.12, -0.2, 0, '#8d8678')); placa(P, y, 'calle', b); }
   }
-  if ((d.tapias ?? []).some((p) => Math.abs(p[0] - 16.6) < 0.2 && Math.abs(p[1] + 13.6) < 0.2)) { const P = mira(16.47, -11.55, 0.98, 0.19); placa(P, suelo(17.2, -11.8) + 2.3, 'calle', 'Baja'); }
+  { const P = mira(16.42, -11.55, 0.98, 0.19); placa(P, suelo(17.2, -11.8) + 2.3, 'calle', 'Baja'); }
 
   // ---- bancos y mesas ----
   /** Banco: `t` tronco sin respaldo, madera con respaldo o rojizo de listones. (nx, nz) es hacia dónde se mira sentado. */

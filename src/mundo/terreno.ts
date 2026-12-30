@@ -1,6 +1,7 @@
 import { Color, SRGBColorSpace } from 'three';
 import { ANCHO_BORDE, SALTO_ENTORNO, alturaPartida, alturaRejilla, alturaTerreno, ladoAlto, parteMuro, azar, caja, cota, dentro, type Datos, type Rejilla, type Zona } from '../datos';
 import { Malla, MAT, matiz, type V3 } from './malla';
+import { conErmitas, enErmitas } from './palo/ermitasRelieve';
 import { CAJA_BRUIS, conPiscinaBruis } from './palo/bruisPiscina';
 import { cuadroConAgua, obrasEmbalse } from './palo/embalse';
 
@@ -136,6 +137,11 @@ export function mallaEntorno(d: Datos): Malla {
       const a = v(i * s, j * s), b = v((i + 1) * s, j * s), e = v(i * s, (j + 1) * s), f = v((i + 1) * s, (j + 1) * s);
       if (a[0] >= X0 && f[0] <= X1 && a[2] >= Z0 && f[2] <= Z1) continue;
       if (cuadroConAgua(m, a[0], a[2], L, seco, colorCampo)) continue;
+      if (enErmitas(a[0], f[0], a[2], f[2])) { // cerros de las dos ermitas: relieve fino del IGN
+        const N = 22, p = (k: number, l: number): V3 => { const x = a[0] + (k * L) / N, z = a[2] + (l * L) / N; return [x, conErmitas(x, z, seco(x, z)), z]; };
+        for (let l = 0; l < N; l++) for (let k = 0; k < N; k++) { const q = p(k, l), u = p(k + 1, l), w = p(k, l + 1), o = p(k + 1, l + 1), t = colorCampo(q, u, w).clone(); m.tri(q, u, w, t, ARRIBA); m.tri(u, o, w, t, ARRIBA); }
+        continue;
+      }
       if (a[0] < CAJA_BRUIS.x1 && f[0] > CAJA_BRUIS.x0 && a[2] < CAJA_BRUIS.z1 && f[2] > CAJA_BRUIS.z0) { // piscina de Bruis: cuadro fino para nivelarla
         const N = 32, p = (k: number, l: number): V3 => { const x = a[0] + (k * L) / N, z = a[2] + (l * L) / N; return [x, conPiscinaBruis(x, z, seco(x, z)), z]; };
         const t = colorCampo(a, b, e).clone(); for (let l = 0; l < N; l++) for (let k = 0; k < N; k++) { const q = p(k, l), u = p(k + 1, l), w = p(k, l + 1), o = p(k + 1, l + 1); m.tri(q, u, w, t, ARRIBA); m.tri(u, o, w, t, ARRIBA); }

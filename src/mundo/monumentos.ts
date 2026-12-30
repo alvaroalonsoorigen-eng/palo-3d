@@ -11,6 +11,7 @@ import { mallaTrasera } from './palo/iglesiaTrasera';
 import { mallaPlazaPalo } from './palo/plaza';
 import { mallaNorte, SUSTITUIDAS_NORTE } from './palo/norte';
 import { mallaSur, SUR_SUSTITUIDAS } from './palo/sur';
+import { mallaRincones } from './palo/rincones';
 import type { Malla } from './malla';
 import type { Segmento } from './edificios';
 
@@ -18,5 +19,5 @@ import type { Segmento } from './edificios';
 const SUSTITUIDAS = new Set<string>(['2994201BG7829S', '22236A00100004', '2994601BG7829S', ...SUSTITUIDAS_NORTE, ...SUR_SUSTITUIDAS]);
 export const esMonumento = (id: string) => SUSTITUIDAS.has(id.split('_')[0]) || SUSTITUIDAS.has(id);
 type Hace = (m: Malla, d: Malla, suelo: (x: number, z: number) => number) => Segmento[];
-const HECHOS: Hace[] = [mallaIglesia, mallaPiedraIglesia, mallaPorticoIglesia, mallaCampanarioIglesia, mallaAtrioIglesia, mallaEntornoIglesia, (m, d) => { mallaTrasera(m, d); return []; }, mallaCalleIglesia, mallaPlazaPalo, mallaNorte, mallaSur, mallaErmitasSur];
+const HECHOS: Hace[] = [mallaIglesia, mallaPiedraIglesia, mallaPorticoIglesia, mallaCampanarioIglesia, mallaAtrioIglesia, mallaEntornoIglesia, (m, d) => { mallaTrasera(m, d); return []; }, mallaCalleIglesia, mallaPlazaPalo, mallaNorte, mallaSur, mallaErmitasSur, mallaRincones];
 export function mallaMonumentos(m: Malla, d: Malla, suelo: (x: number, z: number) => number, fino?: Malla): Segmento[] { return HECHOS.flatMap((hace) => hace(m, fino ?? d, suelo)); }

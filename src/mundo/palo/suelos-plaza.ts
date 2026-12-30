@@ -4,6 +4,7 @@
  *  ESTIMADO: cotas entre los puntos medidos (4,35 y 4,85 al pie del Ayuntamiento; 7,7 junto al Ayuntamiento y 7,3 ante la rampa, leídas en Street View) y suelo del parque. */
 import { alturaTerreno, azar, dentro, registrarSuelo, type Datos } from '../../datos';
 import { MAT, matiz, type Malla, type V3 } from '../malla';
+import { manto } from './rincones';
 import type { Segmento } from '../edificios';
 import { AYTO, MURO_B } from './aytoDatos';
 import { anda, ARRIBA, baranda, murete, perfil, type P2 } from './suelos-kit';
@@ -39,6 +40,9 @@ function cota(d: Datos, x: number, z: number, q = zonaDe(x, z)): number {
 /** Parque de la fuente: explanada al nivel de la calle baja, sostenida por el muro de piedra de la calle Baja. */
 export const MURO_P: P2[] = [[-12.4, 10.6], [-8, 8.6], [-2.2, 4.8], [1.8, 1.9], [3.3, 0.6], [4, -0.9], [4, -2.6], [3.2, -5.4]];
 const PARQUE: P2[] = [[-12.6, 4.2], ...MURO_P, [-3, -7.5], [-9, -7.5], [-12.8, -4]], PLANO = PARQUE.flat(), ALTO_P = 2.45;
+/** Paso entre la casa blanca y el parque, hasta la reja de la casa de la balaustrada: hormigón seguido, sin escalón ni tierra (Street View y Catastro). */
+const PASO: P2[] = [[-15.6, 2.5], [-16.9, -7.2], [-16.6, -8.2], [-9.2, -9.2], [-8.8, -7.4], [-12.7, -4.05], [-12.55, 2.5]], PASO_P = PASO.flat();
+const altoPaso = (d: Datos, x: number, z: number) => Math.max(z > -7.4 || x < -12 ? 2.655 - Math.max(0, -5 - z) * 0.02 : 2.47, alturaTerreno(d, x, z) + 0.06);
 const enPlaza = (x: number, z: number) => {
   if (z < N || z > S) return false; const q = zonaDe(x, z);
   if (q === 'U') return x > perfil(OESTE_U, z); if (q === 'D') return z > 2 && x < perfil(ESTE_D, z);
@@ -54,6 +58,7 @@ const cuesta = (d: Datos, x: number, z: number) => { const y = alturaTerreno(d, 
 export function preparaPlaza(d: Datos) {
   registrarSuelo(d, { x0: -42, x1: -11, z0: N, z1: S, dentro: enPlaza, y: (x, z) => cota(d, x, z) - (zonaDe(x, z) === 'U' ? 0.08 : 0.02) });
   registrarSuelo(d, { x0: -46, x1: -31, z0: -9, z1: 13, dentro: (x, z) => !enPlaza(x, z) && enCuesta(x, z), y: (x, z) => cuesta(d, x, z) - 0.02 });
+  registrarSuelo(d, { x0: -17, x1: -8.7, z0: -9.3, z1: 2.5, dentro: (x, z) => dentro(x, z, PASO_P), y: (x, z) => altoPaso(d, x, z) - 0.02 });
   registrarSuelo(d, { x0: -13, x1: 4.2, z0: -7.6, z1: 10.8, dentro: (x, z) => dentro(x, z, PLANO), y: () => ALTO_P });
 }
 
@@ -110,6 +115,9 @@ export function mallaPlaza(d: Datos, m: Malla, segs: Segmento[]) {
   reparte(MURO_A, 4, 0.1, 0.9, (p, t, n) => { const x = p[0] - n[0] * 0.7, z = p[1] - n[1] * 0.7, y = media(p[1]); for (const w of [-0.125, 0, 0.125]) mueble(x + n[0] * w, z + n[1] * w, t, y + 0.42, 2.1, 0.105, 0.045, matiz('#7a6b5a', azar(x + w * 9), 0.14).getStyle(), MAT.madera); for (const s of [-0.85, 0.85]) { mueble(x + t[0] * s, z + t[1] * s, t, y + 0.385, 0.035, 0.36, 0.035, '#26282a', MAT.metal); for (const w of [-0.155, 0.155]) mueble(x + t[0] * s + n[0] * w, z + t[1] * s + n[1] * w, t, y - 0.02, 0.035, 0.035, 0.41, '#26282a', MAT.metal); } });
   // ---- Umbral de hormigón ante la portada de La Iglesia 1 (2994901), visto en Street View: salva el desnivel del adoquín bajo la puerta ----
   { const top = alturaTerreno(d, -43.8, 15) + 0.17; mueble(-43, 14.66, [0.966, -0.26], top - 0.5, 2.1, 0.55, 0.5, '#98928a', MAT.hormigon); }
+  manto(m, PASO, (x, z) => altoPaso(d, x, z), MAT.hormigon, '#928c81', 0.03);
+  { const l: P2[] = [[-12.55, 2.5], [-12.7, -4.05], [-8.8, -7.4], [-9.2, -9.2]]; m.con(MAT.hormigon, () => anda(l).forEach((A, k, q) => { const B = q[k + 1]; if (B) m.quad([A.p[0], altoPaso(d, ...A.p), A.p[1]], [B.p[0], altoPaso(d, ...B.p), B.p[1]], [B.p[0], 1.2, B.p[1]], [A.p[0], 1.2, A.p[1]], '#99938a', [-A.n[0], 0, -A.n[1]]); })); }
+  m.con(MAT.hormigon, () => { for (let z = 2.4; z < 10.6; z += 0.82) { const b = Math.min(10.6, z + 0.82), xa = perfil(ESTE_D, z) - 0.12, xb = perfil(ESTE_D, b) - 0.12; m.quad([xa, cota(d, xa, z) + 0.012, z], [xb, cota(d, xb, b) + 0.012, b], [-12.2, ALTO_P + 0.012, b], [-12.2, ALTO_P + 0.012, z], '#928c81', ARRIBA); } });
   // ---- Parque de la fuente: suelo y muro de mampostería sobre la calle Baja ----
   m.con(MAT.hormigon, () => { const c = PARQUE.reduce((o, p) => [o[0] + p[0] / PARQUE.length, o[1] + p[1] / PARQUE.length] as P2, [0, 0] as P2); PARQUE.forEach((a, k) => { const b = PARQUE[(k + 1) % PARQUE.length]; m.tri([c[0], ALTO_P, c[1]], [a[0], ALTO_P, a[1]], [b[0], ALTO_P, b[1]], '#8f897c', ARRIBA); }); });
   murete(m, segs, [...MURO_P, [-3, -7.5], [-9, -7.5], [-12.8, -4]], (q) => alturaTerreno(d, q.p[0] + q.n[0] * 0.4, q.p[1] + q.n[1] * 0.4), () => ALTO_P + 0.12, 0.4, '#a8906f', 2, '#8f8674', () => ALTO_P); baranda(m, segs, MURO_P, () => ALTO_P + 0.16, 0.85);

@@ -1,5 +1,6 @@
 import { conOrilla } from './mundo/palo/embalse';
 import { conPiscinaBruis } from './mundo/palo/bruisPiscina';
+import { conErmitas } from './mundo/palo/ermitasRelieve';
 import { baja } from './baja';
 
 export type Edificio = {
@@ -163,7 +164,7 @@ export const SALTO_ENTORNO = 2;
 
 export function alturaTerreno(d: Datos, x: number, z: number): number {
   const y = alturaRejilla(d.casco, x, z); if (y !== null) return y;
-  const g = conPiscinaBruis(x, z, conOrilla(x, z, alturaRejilla(d.entorno, x, z, SALTO_ENTORNO) ?? 0)), c = d.casco;
+  const g = conErmitas(x, z, conPiscinaBruis(x, z, conOrilla(x, z, alturaRejilla(d.entorno, x, z, SALTO_ENTORNO) ?? 0))), c = d.casco;
   const bx = Math.max(c.x0, Math.min(c.x0 + (c.nx - 1) * c.paso, x)), bz = Math.max(c.z0, Math.min(c.z0 + (c.nz - 1) * c.paso, z)), l = Math.hypot(x - bx, z - bz) / ANCHO_BORDE;
   if (l >= 1) return g;
   return g + (alturaRejilla(c, bx, bz)! - (alturaRejilla(d.entorno, bx, bz, SALTO_ENTORNO) ?? 0)) * (1 - l * l * (3 - 2 * l));

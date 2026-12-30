@@ -473,7 +473,11 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
       s.c *= mix(1., 0.84 + 0.32 * h21(floor(h6 * 170.)), smoothstep(8., 1.5, dis));
       rel = 0.9;
     } }
-  else if (m == 8) { capa = 9.; t = 3.; f = 0.7; rel = 0.6; s.c *= 0.88 + 0.22 * nubes(w.xz * 0.2); }
+  else if (m == 8) { capa = 9.; t = 3.; f = 0.7; rel = 0.6; s.c *= 0.88 + 0.22 * nubes(w.xz * 0.2);
+    // Calles del pueblo: asfalto viejo, pardo y pulido, sin las grandes grietas de la foto de carretera; el árido se ve de cerca.
+    if (w.x < 40. && w.x > -60. && w.z > 30. && w.z < 215.) { capa = 8.; t = 2.1; f = 0.6; rel = 0.8;
+      s.c *= vec3(0.86, 0.835, 0.79) * (0.84 + 0.3 * nubes(w.xz * 0.45 + 13.)) * (0.92 + 0.16 * ruido(w.xz * 3.3));
+      s.c *= mix(vec3(1.), grano(mat2(.8, .6, -.6, .8) * w.xz / 0.62, 8., 0.95), smoothstep(16., 3., dis)); s.c *= 1. - 0.2 * smoothstep(0.62, 0.8, nubes(w.xz * 0.23 + 51.)); } }
   else if (m == 9) {
     vec2 uo = (w.xz - uOrto.xy) / uOrto.zw;
     float enO = step(0., uo.x) * step(uo.x, 1.) * step(0., uo.y) * step(uo.y, 1.);
@@ -632,11 +636,24 @@ const FOTOS: Record<string, { value: Texture }> = {};
 const foto = (k: string, t: Texture) => { if (FOTOS[k]) FOTOS[k].value = t; else FOTOS[k] = { value: t }; return FOTOS[k]; };
 /** Subir fotos a la tarjeta gráfica cuesta un tirón: se hace de una en una y mientras la persona está parada (como mucho 20 s de espera). */
 const parada = (quieto: () => boolean) => new Promise<void>((ok) => { const t0 = performance.now(); let n = 0; const mira = () => { n = quieto() ? n + 1 : 0; if (n >= 4 || performance.now() - t0 > 20000) ok(); else setTimeout(mira, 100); }; mira(); });
+/** Con la tarjeta gráfica llena, una foto grande se queda vacía sin avisar y paredes y hierba salían negras. Se lee su nivel más pequeño: si no hay nada, se sigue con la ligera. */
+function llego(gl: WebGLRenderer, t: Texture): boolean {
+  const g = gl.getContext() as WebGL2RenderingContext, w = (gl.properties.get(t) as { __webglTexture?: WebGLTexture }).__webglTexture, im = t.image as { width: number; height: number; depth?: number };
+  if (!w || g.isContextLost()) return false;
+  const fb = g.createFramebuffer(), antes = gl.getRenderTarget(), px = new Uint8Array(4), nivel = Math.floor(Math.log2(Math.max(im.width, im.height))), pila = t instanceof DataArrayTexture; let bien = true;
+  g.bindFramebuffer(g.FRAMEBUFFER, fb);
+  for (let i = 0; i < (pila ? im.depth ?? 1 : 1) && bien; i++) {
+    if (pila) g.framebufferTextureLayer(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, w, nivel, i); else g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, w, nivel);
+    if (g.checkFramebufferStatus(g.FRAMEBUFFER) !== g.FRAMEBUFFER_COMPLETE) break; // no se puede mirar: se da por buena
+    g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); bien = px[0] + px[1] + px[2] > 6;
+  }
+  g.deleteFramebuffer(fb); gl.resetState(); gl.setRenderTarget(antes); return bien;
+}
 export async function cargarNitidas(gl: WebGLRenderer, quieto: () => boolean, pinta: () => void) {
   if (document.getElementById('datos-pueblo')) return;
   for (;;) try {
     const m = await plenas(TACTIL, gl);
-    for (const [k, t] of [['tGrano', m.grano], ['tRelieve', m.relieve], ['tOrto', m.orto], ['tLejos', m.lejos]] as const) { await parada(quieto); gl.initTexture(t); const vieja = FOTOS[k]?.value; foto(k, t); vieja?.dispose(); pinta(); }
+    for (const [k, t] of [['tGrano', m.grano], ['tRelieve', m.relieve], ['tOrto', m.orto], ['tLejos', m.lejos]] as const) { await parada(quieto); gl.initTexture(t); if (!llego(gl, t)) { t.dispose(); continue; } const vieja = FOTOS[k]?.value; foto(k, t); vieja?.dispose(); pinta(); }
     m.cielo.dispose(); return;
   } catch { await new Promise((ok) => setTimeout(ok, 15000)); }
 }
@@ -651,6 +668,7 @@ export function cargarFina(gl: WebGLRenderer, quieto: () => boolean) {
   fina = (async () => {
     const a = await pila(talla, 'c', 8, [2, 3, 8, 0]); await pausa(); gl.initTexture(a);
     const b = await pila(talla, 'n', 8, [2, 3, 8, 0]); await pausa(); gl.initTexture(b);
+    if (!llego(gl, a) || !llego(gl, b)) { a.dispose(); b.dispose(); return; }
     comunes.tGrano2.value = a; comunes.tRelieve2.value = b; comunes.u2k.value = 1;
   })().catch(() => { /* sin alta definición se sigue con la normal */ });
 }

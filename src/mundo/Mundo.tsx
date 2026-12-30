@@ -217,7 +217,7 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
     tira(); tira(); return () => { fin = true; clearInterval(vigila); llegando = false; pendiente = 0; aviso.remove(); };
   }, [fijas, M, pueblo, invalidate, camera, gl]);
 
-  const arboles = useMemo(() => dePalo([...(datos.arboles ?? []), ...ARBOLES_BRUIS, ...ARBOLES_ERMITAS]), [datos]);
+  const arboles = useMemo(() => dePalo([...(datos.arboles ?? []), ...ARBOLES_BRUIS, ...ARBOLES_ERMITAS.map((a) => (a[1] > 1000 ? [a[0], a[1], a[2] * 1.15, 6, a[4] * 1.35] : a))]), [datos]);
 
   return (
     <>
@@ -254,7 +254,11 @@ function Recupera() {
       location.replace(u);
     };
     c.addEventListener('webglcontextrestored', vuelve, true);
-    return () => c.removeEventListener('webglcontextrestored', vuelve, true);
+    // En el ordenador, una pestaña oculta más de un minuto suelta la memoria gráfica: con muchas abiertas se agotaba. Al volver se recarga en el mismo sitio.
+    let reloj = 0, suelta = false;
+    const mira = () => { clearTimeout(reloj); if (document.hidden) { if (!TACTIL) reloj = window.setTimeout(() => { suelta = true; gl.forceContextLoss(); }, 60000); } else if (suelta) { suelta = false; gl.forceContextRestore(); } };
+    document.addEventListener('visibilitychange', mira);
+    return () => { clearTimeout(reloj); document.removeEventListener('visibilitychange', mira); c.removeEventListener('webglcontextrestored', vuelve, true); };
   }, [gl]);
   return null;
 }

@@ -3,6 +3,7 @@
 import { alturaPartida, azar, type Datos } from '../../datos';
 import { MAT, matiz, type Malla, type V3 } from '../malla';
 import type { Segmento } from '../edificios';
+import { hojas } from '../piezas';
 import { anda, ARRIBA, type P2 } from './suelos-kit';
 import { coronaVerde, jardinera, sombrilla } from './barrioDetalle';
 
@@ -39,11 +40,22 @@ export function mallaBarrio(d: Datos, m: Malla, segs: Segmento[]) {
   for (const z of [57.6, 65.2, 74.6]) { const q = junto(z, 0.62); jardinera(m, q.x, q.y, q.z, q.u); }
   // ---- Aceras: tira al pie del muro y acera de las casas, con bordillo ----
   const h = (x: number, z: number) => alturaPartida(d.casco, S, x, z, false) + 0.13;
-  const tira = (l: P2[], de: number, ancho: (z: number) => number, lado: number, z0: number, z1: number) => m.con(MAT.hormigon, () => { const q = anda(l).map((v) => ({ ...v, n: [v.n[0] * lado, v.n[1] * lado] as P2 })); for (let k = 0; k + 1 < q.length; k++) { const A = q[k], B = q[k + 1]; if (A.p[1] < z0 || B.p[1] > z1) continue; const a = 0, e = (v: typeof A, w: number, y: number): V3 => { const f = ancho(v.p[1]), o = w === de ? de : f + w, x = v.p[0] + v.n[0] * o, z = v.p[1] + v.n[1] * o; return [x, h(v.p[0] + v.n[0] * (f + 0.2), v.p[1] + v.n[1] * (f + 0.2)) + y, z]; } /* a nivel de lado a lado: manda la cota de la calzada */, c = matiz('#99938a', azar(k * 3 + de), 0.05), b = '#aba59a', H = 0.13;
+  const tira = (l: P2[], de: number, ancho: (z: number) => number, lado: number, z0: number, z1: number) => m.con(MAT.hormigon, () => { const q = anda(l).map((v) => ({ ...v, n: [v.n[0] * lado, v.n[1] * lado] as P2 })); for (let k = 0; k + 1 < q.length; k++) { const A = q[k], B = q[k + 1]; if (A.p[1] < z0 || B.p[1] > z1) continue; const a = 0, e = (v: typeof A, w: number, y: number): V3 => { const f = ancho(v.p[1]), o = w === de ? de : f + w, x = v.p[0] + v.n[0] * o, z = v.p[1] + v.n[1] * o; return [x, h(v.p[0] + v.n[0] * (f + 0.2), v.p[1] + v.n[1] * (f + 0.2)) + y, z]; } /* a nivel de lado a lado: manda la cota de la calzada */, c = matiz('#8b857a', azar(k * 3 + de), 0.11).clone(), b = matiz('#8f897d', azar(k * 5 + de), 0.08).clone(), H = 0.13;
+    // Junta entre losas, abierta y con tierra; cada dos o tres metros la losa está partida.
+    if (k % 2 === 0) { const g = 0.018 + 0.02 * azar(k * 7 + lado), J = (w: number, s: number): V3 => { const p = e(A, w, H + 0.012), t = [B.p[0] - A.p[0], B.p[1] - A.p[1]]; return [p[0] + t[0] * s, p[1], p[2] + t[1] * s]; }; m.quad(J(de, 0), J(de, g), J(a, g), J(a, 0), '#3f3a31', ARRIBA); if (k % 6 === 0) { const q0 = J(de, 0.9), q1 = J(-0.4, 0.55), q2 = J(a, 0.62), l = 0.012; for (const [u, v] of [[q0, q1], [q1, q2]]) m.quad(u, v, [v[0], v[1], v[2] + l], [u[0], u[1], u[2] + l], '#453f36', ARRIBA); } }
     m.quad(e(A, de, H), e(B, de, H), e(B, a - 0.13, H), e(A, a - 0.13, H), c, ARRIBA); m.quad(e(A, a - 0.13, H + 0.004), e(B, a - 0.13, H + 0.004), e(B, a, H + 0.004), e(A, a, H + 0.004), b, ARRIBA); m.quad(e(A, a, -0.2), e(B, a, -0.2), e(B, a, H + 0.004), e(A, a, H + 0.004), b, [A.n[0], 0, A.n[1]]);
     for (const [v, g] of [[A, -1], [B, 1]] as const) if ((g < 0 && (!k || q[k - 1].p[1] < z0)) || (g > 0 && (k === q.length - 2 || q[k + 2].p[1] > z1))) m.quad(e(v, de, -0.2), e(v, a, -0.2), e(v, a, H), e(v, de, H), b, [(B.p[0] - A.p[0]) * g, 0, (B.p[1] - A.p[1]) * g]); } });
   tira(L, 0.1, () => 0.95, 1, 51.5, 117);
   // La acera de las casas se ensancha delante del cobertizo, donde están el banco y los dos árboles.
   const paso = (a: number, b: number, z: number) => { const t = Math.min(1, Math.max(0, (z - a) / (b - a))); return t * t * (3 - 2 * t); };
-  tira(CASAS, -0.05, (z) => 0.95 + 1.15 * paso(60.5, 63.5, z) * (1 - paso(74, 79, z)), -1, 51.5, 117);
+  tira(CASAS, -0.05, (z) => 0.95 + 1.15 * paso(60.5, 63.5, z) * (1 - paso(74, 79, z)) + (z > 78.6 && z < 87.8 ? Math.min(1.45, (87.8 - z) * 0.185) * paso(78.6, 80, z) : 0), -1, 51.5, 117);
+  // ---- Hojarasca y tierra arrimadas al bordillo, brotes en las juntas y tapa de registro (Street View, abril de 2025) ----
+  const suelo = (x: number, z: number) => alturaPartida(d.casco, S, x, z, false) + 0.155, W = anda(L, 0.5).filter((q) => q.p[1] > 51.5 && q.p[1] < 117), E = anda(CASAS, 0.5).filter((q) => q.p[1] > 53 && q.p[1] < 116);
+  m.con(MAT.hoja, () => {
+    hojas(m, 2600, 311, 0.036, ['#6a5134', '#7d6340', '#54432e', '#8a7550'], (a, b) => { const q = W[Math.floor(a * W.length)], v = 1.08 + b * b * b * 1.5, x = q.p[0] + q.n[0] * v, z = q.p[1] + q.n[1] * v + (a * 977) % 0.5; return { p: [x, suelo(x, z), z], n: [0.22, 1, 0.12] }; });
+    hojas(m, 420, 733, 0.06, ['#4f6b2f', '#64803c', '#7c8f4b'], (a, b) => { const q = W[Math.floor(a * W.length)], v = 0.4 + b * 0.07, x = q.p[0] + q.n[0] * v, z = q.p[1] + q.n[1] * v; return { p: [x, suelo(x, z) + 0.1, z], n: [q.n[0], 0.7, q.n[1]] }; });
+    hojas(m, 260, 947, 0.05, ['#4f6b2f', '#6d8442', '#6a5134'], (a, b) => { const q = E[Math.floor(a * E.length)], v = 0.03 + b * 0.05, x = q.p[0] - q.n[0] * v, z = q.p[1] - q.n[1] * v; return { p: [x, suelo(x, z) + 0.1, z], n: [-q.n[0], 0.8, -q.n[1]] }; });
+  });
+  const tapa = (x: number, z: number, r: number) => { const y = suelo(x, z) + 0.012, disco = (R: number, h: number, c: string) => { for (let i = 0; i < 20; i++) { const a = (i / 20) * 6.2832, b = ((i + 1) / 20) * 6.2832; m.tri([x, y + h, z], [x + Math.cos(b) * R, y + h, z + Math.sin(b) * R], [x + Math.cos(a) * R, y + h, z + Math.sin(a) * R], c, ARRIBA); } }; m.con(MAT.hormigon, () => disco(r + 0.13, 0, '#7f7a70')); m.con(MAT.metal, () => { disco(r, 0.006, '#4c4a46'); disco(r - 0.05, 0.01, '#5a5751'); disco(0.05, 0.014, '#3c3a37'); }); };
+  tapa(-14.1, 64.2, 0.3);
 }
