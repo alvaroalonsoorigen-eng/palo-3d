@@ -35,7 +35,7 @@ export default function App() {
   return (
     <>
       {datos && mats && pueblo && Escena && <Escena datos={datos} mats={mats} pueblo={pueblo} />}
-      {dentro && !error && <Cargando />}
+      {dentro && !error && !URL_.has('foto') && <Cargando />}
       {error && dentro && <Fallo reintentar={reintentar} />}
       {tactil ? <MandosTactiles /> : <RatonEscritorio />}
       <Rotulo />
@@ -52,7 +52,7 @@ export default function App() {
 /** Al entrar directo a un lugar, cuánto falta; se quita con la primera imagen. */
 function Cargando() {
   const [parte, setParte] = useState(0), [puesto, setPuesto] = useState(false);
-  useEffect(() => { const f = () => setPuesto(true), d = avance.oye(setParte); addEventListener('pintado', f); return () => { d(); removeEventListener('pintado', f); }; }, []);
+  useEffect(() => { const f = () => setPuesto(true), d = avance.oye(setParte); addEventListener('pintado', f); const t = setTimeout(f, 40000); return () => { clearTimeout(t); d(); removeEventListener('pintado', f); }; }, []);
   return puesto || document.querySelector('canvas') ? null : <div className="llegando" role="status">Cargando el pueblo… {parte} %</div>;
 }
 

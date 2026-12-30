@@ -7,9 +7,9 @@ const MARCA = '?m=' + Date.now().toString(36)
 const adelanta = (): Plugin => ({
   name: 'adelanta', apply: 'build',
   transformIndexHtml: { order: 'post', handler: (_, { bundle }) => {
-    const motor = Object.values(bundle ?? {}).find((f) => f.type === 'chunk' && f.name === 'Escena')?.fileName; if (!motor) return [];
+    const motor = Object.values(bundle ?? {}).find((f) => f.type === 'chunk' && f.name === 'Escena')?.fileName;
     const { inicio } = JSON.parse(readFileSync(new URL('./src/mundo/sello.json', import.meta.url), 'utf8')), trae = (href: string) => ({ tag: 'link', attrs: { rel: 'preload', as: 'fetch', crossorigin: '', href }, injectTo: 'head' as const });
-    return [{ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: '', href: './' + motor }, injectTo: 'head' as const }, trae('./cocido/' + inicio), ...['ini/hoja', 'ini/orto', 'ini/lejos', '512/cielo'].map((n) => trae(`./mat/${n}.webp${MARCA}`))];
+    return [...(motor ? [{ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: '', href: './' + motor }, injectTo: 'head' as const }] : []), trae('./cocido/' + inicio), ...['ini/hoja', 'ini/orto', 'ini/lejos', '512/cielo'].map((n) => trae(`./mat/${n}.webp${MARCA}`))];
   } },
 })
 
