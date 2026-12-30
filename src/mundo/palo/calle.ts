@@ -25,7 +25,7 @@ const DE_PIE: P2[] = [[5.5, 134.3], [14.5, 132.1], [-4.8, 153.8], [-17.8, 122.7]
 const ALTAS: [number, number, number, number][] = [[3.75, 143.4, -1, 0.1], [8.1, 164.7, -1, 0.3], [18.7, 247.2, -1, 0], [22.3, 284.1, -1, 0]];
 /** Placas azules: x, z, cara de la pared, alto y nombre. */
 const PLACAS: [number, number, number, number, number, string, string][] = [
-  [-13.2, 15.2, -0.2, -1, 3.0, 'calle', 'Mayor'], [-12.5, 23.5, 0, 1, 3.0, 'calle', 'El Saco'], [-38.6, -17.9, 1, 0, 2.95, 'calle', 'La Virgen'], [-33.7, -7.9, 0.8, 0.5, 2.6, 'calle', 'S. Victorián'],
+  [-13.2, 15.2, -0.2, -1, 3.0, 'calle', 'Mayor'], [-12.5, 23.5, 0, 1, 3.0, 'calle', 'El Saco'], [-38.6, -17.9, 1, 0, 2.95, 'calle', 'La Virgen'], [-33.7, -7.9, 0.8, 0.5, 2.6, 'calle', 'La Iglesia'],
   [-43.7, 22.2, 1, 0.1, 2.9, 'calle', 'La Iglesia'], [-31.9, -50.5, 0.5, 0.9, 2.7, 'calle', 'Meca'], [-13.3, -58.8, -0.5, -0.9, 2.6, 'calle', 'Meca'], [19.5, -26.4, -0.9, 0.4, 2.9, 'calle', 'Meca'], [-25, -28.3, -0.9, 0.4, 2.7, '', ''],
 ];
 
@@ -96,13 +96,13 @@ export function mallaMobiliarioPalo(d: Datos, suelo: Suelo, m: Malla, segs: Segm
   const arrimado = (x: number, z: number, nx: number, nz: number, L: number, t: 'tronco' | 'madera' | 'rojo', sep: number) => { const { P } = pared(x, z, nx, nz, 1); banco(P.x + P.nx * sep, P.z + P.nz * sep, P.nx, P.nz, L, t); };
   arrimado(-13.6, 17.6, -1, 0, 1.9, 'tronco', 0.32); arrimado(-13.3, 21.9, -1, 0, 1.9, 'tronco', 0.32); arrimado(-24.9, -1.5, -1, 0.2, 1.8, 'madera', 0.45); arrimado(-26.4, -36.4, -1, -0.1, 1.5, 'rojo', 0.45);
   banco(-27.7, 29.3, 0.93, -0.37, 1.7, 'madera'); banco(-10.3, 69.4, -0.92, 0.38, 1.6, 'rojo'); banco(-20.75, 59.5, 0.95, -0.29, 1.5, 'madera');
-  for (const [x, z, nx, nz] of [[-39.4, 15.6, 0.2, 1], [-34.6, 18.4, 0.85, -0.5]] as const) { const P = mira(x, z, nx, nz), y = Math.max(suelo(x, z), ...[-0.9, 0.9].flatMap((s) => [-0.7, 0.7].map((v) => { const q = P.en(s, 0, v); return suelo(q[0], q[2]); }))), c = '#4c3b30';
+  for (const [x, z, nx, nz] of [[-33.9, 19.5, 0.85, -0.5]] as const) { const P = mira(x, z, nx, nz), y = Math.max(suelo(x, z), ...[-0.9, 0.9].flatMap((s) => [-0.7, 0.7].map((v) => { const q = P.en(s, 0, v); return suelo(q[0], q[2]); }))), c = '#4c3b30';
     m.con(MAT.madera, () => { for (const v of [-0.27, -0.09, 0.09, 0.27]) P.caja(m, -0.9, 0.9, y + 0.7, y + 0.745, v - 0.08, v + 0.08, c); for (const v of [-0.68, 0.68]) P.caja(m, -0.9, 0.9, y + 0.41, y + 0.455, v - 0.13, v + 0.13, c); for (const s of [-0.62, 0.62]) { P.caja(m, s - 0.04, s + 0.04, y + 0.34, y + 0.41, -0.78, 0.78, c); P.caja(m, s - 0.04, s + 0.04, y + 0.63, y + 0.7, -0.35, 0.35, c); for (const v of [-1, 1]) barra(P.en(s, y - 0.12, 0.55 * v), P.en(s, y + 0.66, 0.2 * v), 0.045, c); } });
     const r = [[-0.9, -0.75], [0.9, -0.75], [0.9, 0.75], [-0.9, 0.75]].map(([s, v]) => P.en(s, 0, v)); r.forEach((p, k) => { const q = r[(k + 1) % 4]; segs.push([p[0], p[2], q[0], q[2]]); }); }
 
   // ---- papeleras, tótem azul y tablero ----
   const papelera = (x: number, z: number, nx: number, nz: number, c: string) => { const P = mira(x, z, nx, nz), y = suelo(x, z); m.con(MAT.metal, () => { P.caja(m, -0.025, 0.025, y - 0.1, y + 0.95, -0.2, -0.16, FORJA); }); m.con(MAT.plastico, () => { P.caja(m, -0.2, 0.2, y + 0.35, y + 0.85, -0.15, 0.15, c); P.caja(m, -0.215, 0.215, y + 0.85, y + 0.93, -0.16, 0.165, NEGRO); }); tope(x, z, 0.18); };
-  papelera(-22.85, 8.5, -0.95, -0.25, '#b3262b'); papelera(-28.6, 27.2, 0.93, -0.37, '#33373a');
+  papelera(-23.1, 6.3, -0.95, -0.25, '#b3262b'); papelera(-28.6, 27.2, 0.93, -0.37, '#33373a');
   { const P = mira(-26.3, -13.7, -0.95, -0.3), y = suelo(-26.3, -13.7); m.con(MAT.metal, () => { P.caja(m, -0.2, 0.2, y - 0.1, y + 1.95, -0.05, 0.05, '#1f4fb5'); }); m.con(MAT.plastico, () => { for (const h of [1.68, 1.44, 1.2]) P.plano(m, -0.15, 0.15, y + h, y + h + 0.18, 0.054, '#e9e6dc'); P.plano(m, -0.12, 0.12, y + 1.49, y + 1.58, 0.057, '#d9a32b'); }); tope(-26.3, -13.7, 0.2); }
   { const P = mira(-26.3, -23, -0.98, 0.2), y = suelo(-26.3, -23); m.con(MAT.metal, () => { for (const s of [-0.3, 0.3]) P.caja(m, s - 0.02, s + 0.02, y - 0.1, y + 1.9, -0.02, 0.02, GRIS); P.caja(m, -0.32, 0.32, y + 0.85, y + 1.85, 0.02, 0.04, '#2f9db3'); }); tope(-26.3, -23, 0.3); }
 

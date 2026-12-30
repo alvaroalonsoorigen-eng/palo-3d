@@ -29,6 +29,7 @@ if ((jsUnico + html).includes(guia)) throw new Error('Queda un enlace a la guía
 html = html.replace('</body>', () => `${mats}
 ${cocido}
 <script type="text/plain" id="escudo-letux">${b64('public/escudo.webp', 'image/webp')}</script>
+<script type="text/plain" id="telas-ayto">${b64('public/ayto/telas.webp', 'image/webp')}</script>
 <script type="application/json" id="datos-pueblo">${datos}</script>
 <script type="text/plain" id="datos-terreno">${terreno}</script>
 <!-- Required Notice: Copyright (c) 2026 noentiendox (https://github.com/noentiendox/pueblo-3d), PolyForm Noncommercial 1.0.0 -->

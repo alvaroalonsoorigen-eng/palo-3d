@@ -338,9 +338,9 @@ Sup superficie(vec3 c, vec4 a, vec3 w, vec3 n) {
   float capa = 0., t = 2., f = 0.8, rel = 0.6;
   float gir = a.y / 40., dis = distance(w, cameraPosition);
   if (m == 7) {
-    // Adoquín de doble T a ras de calle: cada pieza con su tono y la junta con tierra.
+    // Adoquín de doble T a ras de calle (rectangular en la calle La Iglesia de Palo, junto a la plaza, como en Street View): cada pieza con su tono y la junta con tierra.
     vec2 p = gira(w.xz, gir); float fila = floor(p.y / 0.1);
-    p.x += mod(fila, 2.) * 0.1 + 0.014 * (abs(fract(p.y / 0.1) - 0.5) * 4. - 1.);
+    p.x += mod(fila, 2.) * 0.1 + (w.x < -20. && w.x > -95. && w.z > 5. && w.z < 48. ? 0. : 0.014) * (abs(fract(p.y / 0.1) - 0.5) * 4. - 1.);
     vec4 z = pieza(p, vec2(0.2, 0.1), 0.007);
     s.uv = w.xz / 1.1;
     vec3 t1 = c * (0.76 + 0.42 * z.w) * mix(vec3(1.), vec3(1.08, 0.97, 0.9), h21(vec2(z.w, 3.)));

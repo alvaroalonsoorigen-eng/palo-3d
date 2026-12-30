@@ -7,6 +7,7 @@ import { LUGARES, TACTIL, URL_, entrada, getUi } from '../entrada';
 import { Paredes } from './colision';
 import { Arboles } from './verde/Arboles';
 import { dePalo } from './palo/suelos-verde';
+import { AytoTela } from './palo/AytoTela';
 import { cargarFina, cargarNitidas, comunes, materialMuros, type Materiales } from './aparejo';
 import type { Segmento } from './edificios';
 import { cargarCelda, cargarZona, malla, type Lejania, type Pieza, type Pueblo } from './cocido';
@@ -227,6 +228,7 @@ export function Mundo({ datos, mats, pueblo }: { datos: Datos; mats: Materiales;
         shadow-camera-near={1} shadow-camera-far={450} />
       <primitive object={fijas} />
       <Detalles pueblo={pueblo} mat={fino} />
+      <AytoTela suelo={suelo} />
       <lineSegments geometry={cables}><lineBasicMaterial color="#2a2623" /></lineSegments>
       <Arboles lista={arboles} suelo={suelo} />
       <Matas lista={pueblo.matas} suelo={suelo} traduce={mataComun} />

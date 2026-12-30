@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Lámina de telas y carteles del Ayuntamiento</title>
+<!-- 2048 x 1366: cuatro cuartos de 1024 x 683. España, Aragón, Unión Europea y carteles. La fotografía scripts/banderas.py. -->
+<style>*{margin:0;box-sizing:border-box}body{width:2048px;height:1366px;position:relative;background:transparent;overflow:hidden}
+img,.c{position:absolute}img{width:1024px;height:683px}
+.placa{left:1034px;top:693px;width:480px;height:320px;background:#e9ecf2;border-radius:26px}.placa i{position:absolute;inset:9px;background:#26356f;border-radius:20px}.placa b,.placa s{position:absolute;left:0;right:0;text-align:center;color:#f3f4f6;font-family:Georgia,'Times New Roman',serif;text-decoration:none}
+.placa s{top:44px;font-size:74px}.placa b{top:122px;font-size:122px;transform:scaleX(.86)}
+.dintel{left:1534px;top:693px;width:504px;height:60px;background:#2f8793;color:#dfeff0;font:600 34px/60px 'Helvetica Neue',Arial,sans-serif}.dintel span{position:absolute;width:252px;text-align:center}
+.logo{left:1534px;top:763px;width:240px;height:240px;background:#4b3d35;color:#d8b48b;text-align:center;font-family:'Helvetica Neue',Arial,sans-serif}
+.pie{left:1784px;top:763px;width:254px;height:80px;background:#1f1a18;color:#d9a878;font:italic 600 34px/80px 'Snell Roundhand','Brush Script MT',cursive;text-align:center}
+.aviso{left:1784px;top:853px;width:254px;height:180px;background:#efeee8;padding:14px}.aviso u,.mapa u{display:block;height:5px;background:#9a9a96;margin:9px 0}
+.esc{width:26px;height:30px;background:repeating-linear-gradient(90deg,#c4262e 0 4px,#e9b93a 4px 8px);border-radius:0 0 12px 12px}
+.mapa{top:1043px;width:220px;height:313px;background:#e8e9e4}
+</style>
+<img src="Flag_of_Spain.svg" style="left:0;top:0"><img src="Flag_of_Aragon.svg" style="left:1024px;top:0"><img src="Flag_of_Europe.svg" style="left:0;top:683px">
+<div class="c placa"><i></i><s>plaza</s><b>Mayor</b></div>
+<div class="c dintel"><span style="left:0">COGE UNO,</span><span style="left:252px">DEJA OTRO</span></div>
+<div class="c logo"><svg width="150" height="120" viewBox="0 0 150 120" fill="none" stroke="#d8b48b" stroke-width="8" style="margin-top:12px"><path d="M75 8a50 50 0 1 0 0 100h45l-12-16A50 50 0 0 0 75 8z"/><path d="M75 44c-10-8-20-8-30-6v38c10-2 20-2 30 5 10-7 20-7 30-5V38c-10-2-20-2-30 6zv37"/></svg><div style="font-size:42px;line-height:42px">Sobrarbe</div><div style="font-size:42px;font-weight:800;line-height:44px">LEE</div></div>
+<div class="c pie">Érase una vez…</div>
+<div class="c aviso"><div class="esc"></div><u style="width:80%"></u><u></u><u style="width:92%"></u><u></u><u style="width:70%"></u><u style="width:85%"></u></div>
+<!-- Tres láminas turísticas del muro: en la foto se distinguen los colores (mapa verde y azul arriba, montaña abajo), no el texto. -->
+<script>for(let k=0;k<3;k++){const d=document.createElement('div');d.className='c mapa';d.style.left=1034+k*235+'px';d.innerHTML=`<svg width="220" height="313" viewBox="0 0 220 313"><rect width="220" height="190" fill="#8fb0c4"/><path d="M${20+k*8} 18 L190 30 L${205-k*14} 120 L120 176 L30 150z" fill="#c9cf63"/><path d="M60 ${60+k*12}L150 80L120 140L70 120z" fill="#aebf4d"/><path d="M40 40Q110 90 180 60M70 150Q100 90 150 40" stroke="#eef0e6" stroke-width="4" fill="none"/><rect y="190" width="220" height="123" fill="#e6e8e6"/><path d="M0 290L55 ${222+k*6}L95 262L140 ${214+k*8}L220 290z" fill="#35577f"/><rect x="16" y="200" width="${120-k*18}" height="8" fill="#7d8388"/><rect y="290" width="220" height="23" fill="#2f4766"/></svg>`;document.body.append(d)}</script>
