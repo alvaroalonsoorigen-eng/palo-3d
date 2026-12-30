@@ -7,6 +7,7 @@ import type { Segmento } from '../edificios';
 import { MAT, type Malla, type V3 } from '../malla';
 import { hojas, prisma } from '../piezas';
 import { torno, tubo } from '../taller';
+import { rama } from './ramaje';
 import { baranda, murete } from './suelos-kit';
 
 type P2 = [number, number];
@@ -81,12 +82,17 @@ export function mallaPiscinas(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
   murete(m, segs, MURO, pie, alto, 0.25, '#948d7f', 3, '#8d8678', (q) => suelo(q.p[0] - q.n[0] * 0.4, q.p[1] - q.n[1] * 0.4));
   const largo = [0]; MURO.slice(1).forEach((b, k) => largo.push(largo[k] + Math.hypot(b[0] - MURO[k][0], b[1] - MURO[k][1])));
   const en = (s: number) => { let k = 1; while (k < MURO.length - 1 && largo[k] < s) k++; const a = MURO[k - 1], b = MURO[k], L = largo[k] - largo[k - 1], t = (s - largo[k - 1]) / L, n: P2 = [(b[1] - a[1]) / L, -(b[0] - a[0]) / L], p: P2 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; return { p, n, s }; };
-  const VERDES = ['#6f8238', '#5d702f', '#4b5d29', '#7f9145', '#546731'], F = 20;
+  const VERDES = ['#8a9a3f', '#74862f', '#5d702b', '#98a64a', '#667a31'], F = 20;
   // Bulto de follaje que se ve de lejos y hojas encima, que se cargan al acercarse. El perfil cae 60 cm por delante del muro.
   const perfil: P2[] = [[0.5, -0.6], [0.55, -0.1], [0.2, 0.3], [-0.6, 0.45], [-1.6, 0.3], [-2.3, -0.3]];
   const mata = (s: number, j: number, o = 0): V3 => { const q = en(s), y = alto(q), r = 0.75 + 0.45 * azar(Math.floor(s * 1.4) * 3.7 + j * 1.9), [v, h] = perfil[j], x = q.p[0] + q.n[0] * v * r, z = q.p[1] + q.n[1] * v * r; return [x, (j > 2 ? Math.max(y, suelo(x, z)) : y) + h * r + o, z]; };
-  m.con(MAT.hoja, () => { for (let i = 0; i < F * 1.4; i++) for (let j = 0; j < 5; j++) { const s = 1.5 + i / 1.4, t = s + 1 / 1.4, q = en(s), n: V3 = [q.n[0] * (2.5 - j), 2, q.n[1] * (2.5 - j)]; m.quad(mata(s, j), mata(t, j), mata(t, j + 1), mata(s, j + 1), ['#4f602b', '#465726', '#586a30'][(i * 3 + j) % 3], n); } });
-  d.con(MAT.hoja, () => hojas(d, 7500, 31, 0.085, VERDES, (a, b) => { const s = 1.4 + a * F, f = b * 4.99, j = Math.floor(f), p = mata(s, j), r = mata(s, j + 1), t = f - j, q = en(s); return { p: [p[0] + (r[0] - p[0]) * t, p[1] + (r[1] - p[1]) * t, p[2] + (r[2] - p[2]) * t], n: [q.n[0] * (1 - f * 0.4), 0.8, q.n[1] * (1 - f * 0.4)] }; }));
+  m.con(MAT.hoja, () => { for (let i = 0; i < F * 1.4; i++) for (let j = 0; j < 5; j++) { const s = 1.5 + i / 1.4, t = s + 1 / 1.4, q = en(s), n: V3 = [q.n[0] * (2.5 - j), 2, q.n[1] * (2.5 - j)]; m.quad(mata(s, j), mata(t, j), mata(t, j + 1), mata(s, j + 1), ['#2f3a1c', '#2a3419', '#36421f'][(i * 3 + j) % 3], n); } });
+  // Ramas tendidas: unas pocas grandes que se ven siempre y muchas finas al acercarse.
+  const sobre = (a: number, b: number): { p: V3; n: V3 } => { const s = 1.4 + a * F, f = b * 4.99, j = Math.floor(f), p = mata(s, j), r = mata(s, j + 1), t = f - j, q = en(s); return { p: [p[0] + (r[0] - p[0]) * t, p[1] + (r[1] - p[1]) * t, p[2] + (r[2] - p[2]) * t], n: [q.n[0] * (1 - f * 0.16), 0.55, q.n[1] * (1 - f * 0.16)] }; };
+  m.con(MAT.hoja, () => { for (let i = 0; i < 620; i++) { const { p, n } = sobre(azar(i * 1.37 + 3), azar(i * 2.71 + 8)); rama(m, p, n, 0.42 + 0.22 * azar(i), i, VERDES, 4); } });
+  d.con(MAT.hoja, () => { for (let i = 0; i < 2600; i++) { const { p, n } = sobre(azar(i * 1.91 + 5), azar(i * 3.33 + 1)); rama(d, p, n, 0.3 + 0.28 * azar(i + 0.5), i + 900, VERDES, 5); }
+    // Hiedra que asoma por debajo y baja por el hormigón.
+    hojas(d, 1500, 77, 0.075, ['#3c5a2a', '#4d7034', '#2f4a22'], (a, b) => { const s = 2 + a * 17, q = en(s), y = alto(q); return { p: [q.p[0] + q.n[0] * 0.16, y - 0.1 - b * b * 0.85 * (0.4 + 0.6 * azar(Math.floor(s * 2.3))), q.p[1] + q.n[1] * 0.16], n: [q.n[0], 0.2, q.n[1]] }; }); });
   { // Hiedra en la esquina del vestuario que mira a la calle (P21).
     const e: P2 = [-7.3, 164.6], a: P2 = [-0.956, 0.297], b: P2 = [0.34, 0.94], g = suelo(...e);
     d.con(MAT.hoja, () => { for (const [u, n, L] of [[a, [-0.297, -0.956], 1.5], [b, [0.94, -0.34], 2.6]] as [P2, P2, number][]) hojas(d, 1100, L * 10, 0.12, ['#4f7034', '#3f5c2b', '#658543', '#38502a'], (s, h) => { const t = s * L * (0.35 + 0.65 * h); return { p: [e[0] + u[0] * t + n[0] * 0.08, g + h * 3.3, e[1] + u[1] * t + n[1] * 0.08], n: [n[0], 0.25, n[1]] }; }); }); }

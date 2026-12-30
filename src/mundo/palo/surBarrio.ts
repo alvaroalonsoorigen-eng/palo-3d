@@ -6,6 +6,7 @@ import { Pared } from '../pared';
 import { torno, tubo } from '../taller';
 import { hojas, prisma } from '../piezas';
 import type { Segmento } from '../edificios';
+import { colgante } from './ramaje';
 import { maceta } from './sur';
 
 type P2 = [number, number];
@@ -40,7 +41,11 @@ export function mallaBarrio(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
     m.con(MAT.hormigon, () => { m.quad(v3(A, y), v3(B, y), v3(D, y), v3(E, y), '#a9a398', ARRIBA); m.quad(v3(A, y - 0.2), v3(B, y - 0.2), v3(D, y - 0.2), v3(E, y - 0.2), '#8f8a80', [0, -1, 0]); esq.forEach((p, i) => { const q = esq[(i + 1) % 4]; if (i < 2) m.quad(v3(p, y - 0.2), v3(q, y - 0.2), v3(q, y), v3(p, y), '#9d978b', i ? [0, 0, 1] : [-1, 0, 0]); }); });
     m.con(MAT.piedra, () => prisma(m, -8.12, 80.8, 1, 0, 0.36, 0.36, y - 3.4, y - 0.2, '#8d8371'));
     baranda([v3([-8.36, 78.9], y), v3([-8.26, 80.95], y), v3([-6.42, 80.62], y)], 0.95);
-    trepadora(1500, 7, (a, b) => { const cae = b < 0.72 ? y + 1.05 - b * 1.7 : y - 0.2 - (b - 0.72) * 6.5, t = a * 2, f = t < 1 ? [-8.42 + 0.1 * t, 78.9 + 2.1 * t] : [-8.32 + 1.9 * (t - 1), 81.06 - 0.36 * (t - 1)]; return { p: [f[0] - (t < 1 ? 0.12 * azar(a * 97) : 0), cae, f[1] + (t < 1 ? 0 : 0.12 * azar(b * 91))], n: t < 1 ? [-1, 0.3, 0] : [0, 0.3, 1] }; }, ['#6d7f34', '#8a8f35', '#c9b22e', '#56702c'], 0.085);
+    { // Tallos arqueados que saltan la barandilla y caen casi hasta el suelo, cargados de flor amarilla (P20).
+      const H = ['#5f7a35', '#6f8a3e', '#4c6a2c', '#82954a'], Fl = ['#e6c62a', '#d9b51f', '#f0d650'];
+      const borde = (t: number): { p: V3; n: V3 } => (t < 1 ? { p: [-8.4 + 0.1 * t, y + 0.5, 78.9 + 2.05 * t], n: [-1, 0, 0] } : { p: [-8.28 + 1.8 * (t - 1), y + 0.5, 81.0 - 0.33 * (t - 1)], n: [0.17, 0, 0.985] });
+      const pon = (M: Malla, k0: number, n: number) => M.con(MAT.hoja, () => { for (let i = 0; i < n; i++) { const k = k0 + i, { p, n: o } = borde(azar(k * 1.7) * 1.75), h = azar(k * 2.3); p[1] += h * 0.5; colgante(M, p, o, 0.12 + 0.45 * azar(k * 3.1), 0.7 + 2.3 * azar(k * 4.7), k, H, Fl); } });
+      pon(m, 0, 50); pon(d, 100, 170); }
     const K = cara([-6.35, 80.15], [-5.05, 87.45]), g = K.g(7.15, 0.7), mad = '#8a8073'; // prensa
     m.con(MAT.madera, () => { for (const s of [6.55, 7.75]) K.caja(m, s - 0.12, s + 0.12, g - 0.15, g + 2.15, 0.55, 0.8, mad); K.caja(m, 6.1, 8.2, g + 2.15, g + 2.5, 0.5, 0.86, mad); K.caja(m, 6.6, 7.7, g + 1.12, g + 1.24, 0.52, 0.84, '#7a7064'); K.caja(m, 6.3, 7.9, g + 0.36, g + 0.5, 1.0, 1.35, '#93897b'); for (const s of [6.5, 7.7]) K.caja(m, s - 0.1, s + 0.1, g - 0.1, g + 0.36, 1.05, 1.3, '#857b6e'); });
     m.con(MAT.piedra, () => torno(m, K.en(7.15, g + 1.24, 0.68), [[0.24, 0], [0.24, 0.12], [0.17, 0.15], [0.2, 0.2], [0.13, 0.26], [0.17, 0.32], [0.12, 0.38], [0.16, 0.44], [0.12, 0.5], [0.15, 0.56], [0.11, 0.62], [0.11, 0.9]], 10, '#b3a892')); segs.push([...[K.en(6.4, 0, 0.7)].flatMap(([x, , z]): [number, number] => [x, z]), ...[K.en(7.9, 0, 0.7)].flatMap(([x, , z]): [number, number] => [x, z])] as unknown as Segmento);
@@ -105,7 +110,7 @@ export function mallaBarrio(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
     d.con(MAT.madera, () => { for (let i = 1; i < 14; i++) C.caja(d, a + (i * (b - a)) / 14 - 0.006, a + (i * (b - a)) / 14 + 0.006, y0 + 0.14, y0 + 0.98, v, v + 0.006, '#54301c'); });
     const p = [C.en(a - 0.2, y1, v + 0.3), C.en(b + 0.2, y1, v + 0.3), C.en(b + 0.2, y1 + 0.5, 0), C.en(a - 0.2, y1 + 0.5, 0)] as [V3, V3, V3, V3]; m.con(MAT.teja, () => m.quad(...p, '#a5745a', ARRIBA)); m.con(MAT.madera, () => { m.quad(...(p.map(([x, y, z]) => [x, y - 0.08, z]) as [V3, V3, V3, V3]), '#6b3c22', [0, -1, 0]); m.quad([p[0][0], p[0][1] - 0.08, p[0][2]], [p[1][0], p[1][1] - 0.08, p[1][2]], p[1], p[0], '#6b3c22', [C.P.nx, 0, C.P.nz]); }); }
   // Vestuario de la piscina: hiedra sobre la esquina y la cumbre.
-  { const C = cara([-7.3, 164.6], [-13.1, 166.4]), g = C.g(1.5); trepadora(1500, 31, (a, b) => { const s = a * a * 3.6, y = g + b * Math.min(3.4, 2.6 + s * 0.35); return { p: C.en(s, y + 0.1, 0.06 + 0.1 * azar(a * 77 + b)), n: [C.P.nx, 0.2, C.P.nz] }; }, VERDES, 0.11); }
+  { const C = cara([-7.3, 164.6], [-13.1, 166.4]), g = C.g(1.5); trepadora(2300, 31, (a, b) => { const alta = a > 0.62, s = alta ? 0.1 + (a - 0.62) * 8.4 : (a / 0.62) ** 1.5 * 1.25, techo = Math.min(3.4, 2.6 + s * 0.35), y = alta ? g + techo - b * 0.65 : g + b * techo; return { p: C.en(s, y + 0.1, 0.06 + 0.1 * azar(a * 77 + b)), n: [C.P.nx, 0.2, C.P.nz] }; }, VERDES, 0.11); }
 
   parque(m, d, suelo, segs, baranda);
   return segs;
