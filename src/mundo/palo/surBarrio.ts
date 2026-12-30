@@ -8,13 +8,14 @@ import { hojas, prisma } from '../piezas';
 import type { Segmento } from '../edificios';
 import { colgante } from './ramaje';
 import { ciruelo, cobertizo, costado3, jardinera, parterre, podadoBarrio } from './barrioDetalle';
+import { casaBalaustrada, cocheraChapa } from './casaBalaustrada';
 import { maceta } from './sur';
 
 type P2 = [number, number];
 type Suelo = (x: number, z: number) => number;
 const ARRIBA: V3 = [0, 1, 0], HIERRO = '#2b2b2d', VERDES = ['#4c6a2c', '#5f7d34', '#3b5524'];
 
-export const BARRIO_SUSTITUIDAS = ['3094103BG7829S_part1', '3093303BG7829S_part3', '000800200BG78G_part1'];
+export const BARRIO_SUSTITUIDAS = ['3095109BG7829S_part2', '3094103BG7829S_part1', '3093303BG7829S_part3', '000800200BG78G_part1'];
 
 export function mallaBarrio(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
   const segs: Segmento[] = [];
@@ -67,6 +68,7 @@ export function mallaBarrio(m: Malla, d: Malla, suelo: Suelo): Segmento[] {
   { cobertizo(m, d, cara([-11.5, 64.4], [-8.9, 72.1]), segs); costado3(m, cara([-11.5, 64.4], [-6.5, 63.1]), suelo(-12.4, 64.8));
     const u: P2 = [0.32, 0.947], h = 0.24; for (const [x, z, k] of [[-12.17, 65.85, 0], [-10.63, 70.4, 1]] as const) { const y = suelo(x - 1.2, z + 0.4) + h; if (k) ciruelo(m, x, y, z); else podadoBarrio(m, x, y, z); parterre(m, x, y, z, u, k ? 0.62 : 0.6, k ? 0.42 : 0.42, 7 + k * 60); segs.push([x - 0.12, z - 0.12, x + 0.12, z + 0.12]); }
     jardinera(m, -11.75, suelo(-13.2, 65) + h, 64.75, u, 0.8, 0.34); }
+  casaBalaustrada(m, d, cara([-17, -8], [-11.7, -8.7]), segs); cocheraChapa(m, d, cara([-35.3, -20.1], [-32.1, -21.3]));
   // Calle Barrio 1: solana abierta sobre el tejado del número 3.
   { const C = cara([-15.5, 55.5], [-9.9, 54.4]), y = suelo(-17.9, 50.4) + 6.55; m.con(MAT.enfoscado, () => { for (const [a, b] of [[0.7, 2.8], [3.2, 5.1]]) { C.caja(m, a, b, y + 0.55, y + 1.45, 0, 0.012, '#2c2622'); C.caja(m, a - 0.05, b + 0.05, y + 0.45, y + 0.55, 0, 0.06, '#d9cba0'); } }); }
 
